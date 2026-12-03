@@ -35,7 +35,7 @@ export default async function Footer() {
               <span>Korok Swap</span>
             </Link>
             <p className="footer__description">
-              Explore les objets d’Hyrule et partage tes créations avec la
+              Explore les objets d’Hyrule et partage bientôt tes créations avec la
               communauté.
             </p>
           </div>

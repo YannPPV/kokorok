@@ -25,7 +25,7 @@ function Home() {
         </div>
         <p className="home__eyebrow">Zelda Notes community hub</p>
         <h1 id="home-title" className="home__title">KOROK SWAP</h1>
-        <p className="home__tagline">Trade items. Share creations. Scan the QR.</p>
+        <p className="home__tagline">Browse items. Trade and share creations soon.</p>
         <div className="home__actions">
           <Link className="home__btn home__btn--primary" href="/encyclopedia">
             <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -35,49 +35,6 @@ function Home() {
             Browse the Encyclopedia
           </Link>
         </div>
-      </section>
-
-      {/* Étapes de partage */}
-      <section className="home__section" aria-labelledby="home-share">
-        <div className="home__section-head">
-          <h2 id="home-share" className="home__label">How to share a creation</h2>
-        </div>
-        <ol className="home__steps">
-          <li className="home__step home__panel">
-            <div className="home__step-head">
-              <span className="home__step-num" aria-hidden="true">1</span>
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="6" y="2" width="12" height="20" rx="2" stroke="#72BFEC" strokeWidth="1.4" />
-                <path d="M12 7 L15 11 L12 15 L9 11 Z" stroke="#4FD8E8" strokeWidth="1.4" />
-              </svg>
-            </div>
-            <h3 className="home__step-title">Create it in Zelda Notes</h3>
-            <p className="home__step-text">Build your creation, then save it with Zelda Notes in the Nintendo Switch app.</p>
-          </li>
-          <li className="home__step home__panel">
-            <div className="home__step-head">
-              <span className="home__step-num" aria-hidden="true">2</span>
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
-                <rect x="14" y="3" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
-                <rect x="3" y="14" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
-                <path d="M14 14 H17 V17 M21 14 V21 H14" stroke="#4FD8E8" strokeWidth="1.4" />
-              </svg>
-            </div>
-            <h3 className="home__step-title">Get the QR code</h3>
-            <p className="home__step-text">Save the QR code image the app gives you.</p>
-          </li>
-          <li className="home__step home__panel">
-            <div className="home__step-head">
-              <span className="home__step-num" aria-hidden="true">3</span>
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 15 V3 M7 8 L12 3 L17 8 M4 14 V20 H20 V14" stroke="#4FD8E8" strokeWidth="1.4" />
-              </svg>
-            </div>
-            <h3 className="home__step-title">Post your creation</h3>
-            <p className="home__step-text">Add the QR and give as many details as you can: what it does, how to use it, tips.</p>
-          </li>
-        </ol>
       </section>
 
       {/* Encyclopédie */}
@@ -143,6 +100,50 @@ function Home() {
             <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M12 29 H44 C44 38 37 44 28 44 C19 44 12 38 12 29 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
           </div>
         </div>
+      </section>
+
+      {/* Étapes de partage */}
+      <section className="home__section" aria-labelledby="home-share">
+        <div className="home__section-head">
+          <h2 id="home-share" className="home__label">How to share a creation</h2>
+          <span className="home__soon-badge">Coming soon</span>
+        </div>
+        <ol className="home__steps">
+          <li className="home__step home__panel">
+            <div className="home__step-head">
+              <span className="home__step-num" aria-hidden="true">1</span>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2" stroke="#72BFEC" strokeWidth="1.4" />
+                <path d="M12 7 L15 11 L12 15 L9 11 Z" stroke="#4FD8E8" strokeWidth="1.4" />
+              </svg>
+            </div>
+            <h3 className="home__step-title">Create it in Zelda Notes</h3>
+            <p className="home__step-text">Build your creation, then save it with Zelda Notes in the Nintendo Switch app.</p>
+          </li>
+          <li className="home__step home__panel">
+            <div className="home__step-head">
+              <span className="home__step-num" aria-hidden="true">2</span>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
+                <rect x="14" y="3" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
+                <rect x="3" y="14" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
+                <path d="M14 14 H17 V17 M21 14 V21 H14" stroke="#4FD8E8" strokeWidth="1.4" />
+              </svg>
+            </div>
+            <h3 className="home__step-title">Get the QR code</h3>
+            <p className="home__step-text">Save the QR code image the app gives you.</p>
+          </li>
+          <li className="home__step home__panel">
+            <div className="home__step-head">
+              <span className="home__step-num" aria-hidden="true">3</span>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 15 V3 M7 8 L12 3 L17 8 M4 14 V20 H20 V14" stroke="#4FD8E8" strokeWidth="1.4" />
+              </svg>
+            </div>
+            <h3 className="home__step-title">Post your creation</h3>
+            <p className="home__step-text">Add the QR and give as many details as you can: what it does, how to use it, tips.</p>
+          </li>
+        </ol>
       </section>
 
       {/* Bientôt disponible */}

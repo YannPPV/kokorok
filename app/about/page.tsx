@@ -15,7 +15,7 @@ function About() {
         <div className="about__intro-text">
           <p className="about__entry">
             A community fan site for Breath of the Wild and Tears of the Kingdom players: look up items, trade with
-            other players and share your creations.
+            other players and, soon, share your creations.
           </p>
           <p className="about__muted">Korok Swap is a student project, built by fans for fans.</p>
         </div>
@@ -69,7 +69,10 @@ function About() {
                 <path d="M4 17 L10 6 L14 13 L20 9 V17 Z" stroke="currentColor" strokeWidth="1.8" />
               </svg>
             </span>
-            <h3 className="about__feat-title">Creations</h3>
+            <div className="about__feat-head">
+              <h3 className="about__feat-title">Creations</h3>
+              <span className="about__soon">Coming soon</span>
+            </div>
             <p className="about__feat-text">Share your Autobuild creations with their Zelda Notes QR code, and discover others.</p>
           </div>
         </div>
@@ -148,11 +151,11 @@ function About() {
           <ol className="about__road-list">
             <li>
               <span className="about__ver about__ver--now"><span>V1</span></span>
-              <span><strong>Encyclopedia &amp; creations</strong><span className="about__when">Now</span></span>
+              <span><strong>Encyclopedia</strong><span className="about__when">Now</span></span>
             </li>
             <li>
               <span className="about__ver about__ver--next"><span>V2</span></span>
-              <span><strong>Trade board &amp; database</strong><span className="about__when">Next</span></span>
+              <span><strong>Creations, trade board &amp; database</strong><span className="about__when">Next</span></span>
             </li>
             <li>
               <span className="about__ver about__ver--later"><span>V3</span></span>
