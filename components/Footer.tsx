@@ -49,6 +49,9 @@ export default async function Footer() {
               <li>
                 <Link href="/encyclopedia">Encyclopédie</Link>
               </li>
+              <li>
+                <Link href="/mentions-legales">Mentions légales</Link>
+              </li>
             </ul>
           </nav>
 
