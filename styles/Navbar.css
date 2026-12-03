@@ -1,0 +1,185 @@
+/* Navbar — maquette Nav.dc.html (.ksn-*) */
+.navbar {
+  position: relative;
+  z-index: 10;
+  padding: 14px 0 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 11, 15, 0.95) 0%,
+    rgba(8, 19, 25, 0.82) 70%,
+    rgba(10, 22, 29, 0) 100%
+  );
+}
+
+.navbar__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.navbar__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 1.5vw + 16px, 34px);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-shadow: 0 0 18px rgba(79, 216, 232, 0.55);
+}
+
+.navbar__logo {
+  flex: none;
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  /* Espace occupé par les pips dans la maquette (14px + 6px) :
+     garde l'infobulle au-dessus de la ligne du bas. */
+  margin-bottom: 20px;
+}
+
+.navbar__tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 3px;
+  text-decoration: none;
+  color: rgba(114, 191, 236, 0.75);
+  background: rgba(6, 15, 20, 0.7);
+  border: 1px solid rgba(114, 191, 236, 0.2);
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+.navbar__tab:hover {
+  color: var(--glow);
+  border-color: rgba(79, 216, 232, 0.6);
+}
+
+.navbar__tab:hover .navbar__icon {
+  filter: drop-shadow(0 0 6px rgba(79, 216, 232, 0.8));
+}
+
+.navbar__tab[aria-current='page'] {
+  color: var(--white);
+  border-color: var(--glow);
+  background: radial-gradient(circle, rgba(79, 216, 232, 0.3), rgba(10, 22, 29, 0.9) 75%);
+  box-shadow:
+    0 0 18px rgba(79, 216, 232, 0.35),
+    inset 0 0 14px rgba(79, 216, 232, 0.25);
+}
+
+.navbar__tab[aria-current='page'] .navbar__icon {
+  filter: drop-shadow(0 0 6px rgba(79, 216, 232, 1));
+}
+
+/* Crochets d'angle (maquette .ks-brackets) */
+.navbar__brackets {
+  --c: var(--glow);
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+  filter: drop-shadow(0 0 4px rgba(79, 216, 232, 0.9));
+  background-image:
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c));
+  background-size:
+    16px 2px, 2px 16px, 16px 2px, 2px 16px,
+    16px 2px, 2px 16px, 16px 2px, 2px 16px;
+  background-position:
+    0 0, 0 0, 100% 0, 100% 0,
+    0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.navbar__tab[aria-current='page'] .navbar__brackets {
+  opacity: 1;
+  transform: none;
+}
+
+/* Libellé du lien, affiché en infobulle (maquette .ksn-tip) */
+.navbar__tip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(6, 15, 20, 0.95);
+  border: 1px solid rgba(114, 191, 236, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.navbar__tab:hover .navbar__tip,
+.navbar__tab:focus-visible .navbar__tip {
+  opacity: 1;
+}
+
+.navbar__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(114, 191, 236, 0.4) 25%,
+    var(--glow) 50%,
+    rgba(114, 191, 236, 0.4) 75%,
+    transparent
+  );
+}
+
+@media (max-width: 860px) {
+  .navbar {
+    padding: 10px 0 14px;
+  }
+
+  .navbar__nav {
+    gap: 5px;
+    margin-top: 10px;
+    margin-bottom: 16px;
+  }
+
+  .navbar__tab {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar__inner {
+    padding: 0 16px;
+  }
+}

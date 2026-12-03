@@ -1,0 +1,295 @@
+/* Page détail d'un item — maquette ItemDetail.dc.html (.ksd-*) */
+
+/* Grille de la page : lien retour en haut, puis image à gauche et
+   titre + fiche à droite. Le lien « Back » est écrit en dernier dans le JSX,
+   c'est grid-template-areas qui le place visuellement en haut. */
+.item-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'back  back'
+    'frame title'
+    'frame content';
+  column-gap: 56px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+/* Lien retour (.ks-back) */
+.item-detail__back {
+  grid-area: back;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 28px 0 20px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Chevron « < » dessiné en CSS : un carré coloré découpé par un masque SVG. */
+.item-detail__back::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M10 3 L5 8 L10 13'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M10 3 L5 8 L10 13'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.item-detail__back:hover {
+  color: var(--glow);
+}
+
+/* Cadre de l'image (.ks-panel.ks-panel-glow.ksd-frame).
+   overflow: hidden découpe l'image et la ligne de balayage aux coins arrondis. */
+.item-detail__frame {
+  grid-area: frame;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(79, 216, 232, 0.75);
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 50%, #133140 0%, var(--abyss) 68%);
+  box-shadow:
+    0 0 28px rgba(79, 216, 232, 0.16),
+    inset 0 0 40px rgba(79, 216, 232, 0.08);
+}
+
+/* Les deux coins lumineux (haut-gauche, bas-droite) dessinés par un seul
+   pseudo-élément : 4 dégradés unis de 14×2px / 2×14px placés dans les coins.
+   z-index les met au-dessus de la photo. */
+.item-detail__frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--glow), var(--glow)) top left / 14px 2px,
+    linear-gradient(var(--glow), var(--glow)) top left / 2px 14px,
+    linear-gradient(var(--glow), var(--glow)) bottom right / 14px 2px,
+    linear-gradient(var(--glow), var(--glow)) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+
+/* Ligne de balayage (.ks-scan) : une bande lumineuse de 60px qui descend
+   du haut (-60px) jusqu'en bas (100%) en boucle. Désactivée par
+   prefers-reduced-motion dans global.css. */
+.item-detail__frame::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -60px;
+  z-index: 1;
+  height: 60px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(79, 216, 232, 0) 0%,
+    rgba(79, 216, 232, 0.12) 85%,
+    rgba(79, 216, 232, 0.35) 100%
+  );
+  animation: item-detail-scan 4.5s linear infinite;
+}
+
+@keyframes item-detail-scan {
+  from {
+    top: -60px;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+/* La photo de l'API remplit tout le cadre ; object-fit: cover la recadre
+   si elle n'est pas carrée, sans la déformer. */
+.item-detail__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Titre (.ks-display) */
+.item-detail__title {
+  grid-area: title;
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 3vw + 22px, 64px);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 22px rgba(79, 216, 232, 0.3);
+  overflow-wrap: anywhere;
+}
+
+/* Fiche de détails (.ksd-sheet). Le fond et les filets sont portés par
+   la liste et ses lignes (voir plus bas) pour que la description puisse
+   sortir visuellement de la fiche. */
+.item-detail__content {
+  grid-area: content;
+}
+
+/* La liste est une colonne flex : la propriété `order` permet de changer
+   l'ordre d'affichage sans toucher au JSX.
+   Ordre visuel : description (-2), filet du haut (-1), lignes (0), filet du bas (1). */
+.item-detail__rows {
+  --row-pad: 24px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Filets haut et bas (.ksd-sheet::before / ::after) : en flex, les
+   pseudo-éléments sont des éléments comme les autres et suivent `order`. */
+.item-detail__rows::before,
+.item-detail__rows::after {
+  content: '';
+  height: 1px;
+  background: linear-gradient(90deg, rgba(114, 191, 236, 0.6), rgba(114, 191, 236, 0.15) 80%, transparent);
+}
+
+.item-detail__rows::before {
+  order: -1;
+}
+
+.item-detail__rows::after {
+  order: 1;
+}
+
+/* Chaque ligne porte deux fonds empilés :
+   1) le séparateur : un trait de 1px en bas, décalé de --row-pad à gauche
+      et à droite (largeur calc(100% - 2 × --row-pad)) ;
+   2) le fond de la fiche, qui s'assombrit à gauche et s'efface vers la droite.
+   Comme ce dégradé est horizontal, il paraît continu d'une ligne à l'autre. */
+.item-detail__rows > li {
+  padding: 16px var(--row-pad);
+  background:
+    linear-gradient(rgba(114, 191, 236, 0.14), rgba(114, 191, 236, 0.14))
+      var(--row-pad) 100% / calc(100% - 2 * var(--row-pad)) 1px no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.18) 70%, transparent);
+}
+
+/* Pas de séparateur sous la dernière ligne (le filet du bas suffit). */
+.item-detail__rows > li:last-child {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.18) 70%, transparent);
+}
+
+/* Description (.ks-entry) : remontée au-dessus de la fiche par order: -2,
+   sans fond ni séparateur, en paragraphe bleu italique. */
+.item-detail__rows > .item-detail__row--description {
+  order: -2;
+  display: block;
+  max-width: 680px;
+  padding: 0 0 34px;
+  background: none;
+  color: var(--blue);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Le libellé « description » est masqué à l'écran mais reste lu
+   par les lecteurs d'écran (technique « visually hidden »). */
+.item-detail__row--description .item-detail__key {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.item-detail__row--description .item-detail__vals {
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Libellé dans une colonne fixe de 170px, valeur dans le reste ;
+   minmax(0, 1fr) autorise la colonne à rétrécir sous la taille de son contenu
+   (sinon une valeur très longue élargirait la page). */
+.item-detail__row {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+}
+
+/* Libellé (.ksd-k) */
+.item-detail__key {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 228, 0.65);
+}
+
+/* Petit losange : un carré de 6px avec bordure, tourné de 45°. */
+.item-detail__key::before {
+  content: '';
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--blue);
+}
+
+/* Valeur (.ksd-vals) */
+.item-detail__vals {
+  min-width: 0;
+  font-size: 18px;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  /* Une seule colonne : retour, image, titre, fiche. */
+  .item-detail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'back'
+      'frame'
+      'title'
+      'content';
+    padding: 0 16px 56px;
+  }
+
+  .item-detail__back {
+    margin: 20px 0 12px;
+  }
+
+  .item-detail__frame {
+    margin-bottom: 24px;
+  }
+
+  .item-detail__rows {
+    --row-pad: 12px;
+  }
+
+  .item-detail__rows > .item-detail__row--description {
+    padding-bottom: 24px;
+    font-size: 18px;
+  }
+
+  /* Libellé au-dessus de la valeur. */
+  .item-detail__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

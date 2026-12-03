@@ -1,0 +1,494 @@
+/* Page About — maquette About.dc.html (.ksa-*, .ks-*).
+   Mêmes proportions que la page d'accueil (largeur 1600px, tailles ~ +20 %). */
+.about {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px 100px;
+}
+
+/* ---------- Panneaux (.ks-panel) ---------- */
+.about__panel {
+  position: relative;
+  background: rgba(16, 37, 48, 0.78);
+  border: 1px solid rgba(114, 191, 236, 0.3);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 22, 29, 0.55),
+    inset 0 0 36px rgba(79, 216, 232, 0.05);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Coins lumineux haut-gauche / bas-droite. */
+.about__panel::before,
+.about__panel::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.about__panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--glow);
+  border-left: 2px solid var(--glow);
+  border-top-left-radius: 4px;
+}
+
+.about__panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--glow);
+  border-right: 2px solid var(--glow);
+  border-bottom-right-radius: 4px;
+}
+
+.about__panel--glow {
+  border-color: rgba(79, 216, 232, 0.75);
+  box-shadow:
+    0 0 28px rgba(79, 216, 232, 0.16),
+    inset 0 0 40px rgba(79, 216, 232, 0.08);
+}
+
+.about__panel--gold {
+  border-color: rgba(217, 182, 90, 0.55);
+}
+
+.about__panel--gold::before,
+.about__panel--gold::after {
+  border-color: var(--gold);
+}
+
+/* ---------- Textes communs ---------- */
+.about__label {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.about__label--gold {
+  margin-bottom: 10px;
+  color: var(--gold);
+}
+
+.about__muted {
+  margin: 20px 0 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* Titre de section + filet qui remplit la ligne (.ks-section-head). */
+.about__section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 26px;
+}
+
+.about__section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background:
+    linear-gradient(90deg, rgba(114, 191, 236, 0.5), rgba(114, 191, 236, 0.05) 85%, transparent),
+    linear-gradient(var(--blue), var(--blue)) right center / 6px 6px no-repeat;
+}
+
+.about__section {
+  margin-top: 68px;
+}
+
+/* ---------- En-tête ---------- */
+.about__head {
+  margin: 44px 0 30px;
+}
+
+.about__head .about__label {
+  margin-bottom: 10px;
+}
+
+.about__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 3vw + 22px, 56px);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 24px rgba(79, 216, 232, 0.25);
+}
+
+/* ---------- Introduction (.ksa-intro) ---------- */
+/* Deux colonnes : texte (1.4 part) et rune (1 part). */
+.about__intro {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px 54px;
+  background: radial-gradient(ellipse at 85% 40%, #13303d 0%, var(--abyss) 60%);
+}
+
+.about__intro-text {
+  position: relative;
+}
+
+.about__entry {
+  margin: 0;
+  font-size: 27px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--blue);
+}
+
+.about__rune {
+  justify-self: center;
+  width: 100%;
+  max-width: 290px;
+}
+
+/* Anneau extérieur qui tourne lentement, cercle qui pulse. */
+.about__spin {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: about-spin 60s linear infinite;
+}
+
+.about__pulse {
+  animation: about-pulse 3s ease-in-out infinite;
+}
+
+@keyframes about-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes about-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Fonctionnalités (.ksa-feats) ---------- */
+.about__feats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.about__feat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px 30px 28px;
+}
+
+/* Icône posée sur un losange : ::before est un carré tourné de 45°
+   placé derrière le SVG (le SVG est en position: relative pour passer devant). */
+.about__ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  color: var(--glow);
+}
+
+.about__ico::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(79, 216, 232, 0.6);
+  background: rgba(10, 22, 29, 0.9);
+  box-shadow: 0 0 12px rgba(79, 216, 232, 0.3);
+}
+
+.about__ico svg {
+  position: relative;
+}
+
+.about__feat-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 27px;
+}
+
+/* Titre + badge « Coming soon » sur la même ligne (le badge passe dessous si la place manque). */
+.about__feat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+/* Badge doré, même style que « In development » sur l'accueil. */
+.about__soon {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: rgba(10, 22, 29, 0.8);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about__feat-text {
+  margin: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* margin-top: auto pousse le lien en bas de la carte, quelle que soit
+   la longueur du texte (les cartes ont la même hauteur dans la grille). */
+.about__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.about__go:hover {
+  color: var(--glow);
+}
+
+/* ---------- FAQ + feuille de route (.ksa-lower) ---------- */
+/* FAQ dans l'espace restant, feuille de route fixée à 380px. */
+.about__lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 34px;
+  align-items: start;
+  margin-top: 68px;
+}
+
+.about__faq {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Question ouverte : bordure lumineuse (.ksa-open). */
+.about__qa[open] {
+  border-color: var(--glow);
+}
+
+/* summary = la question cliquable. list-style: none + ::-webkit-details-marker
+   retirent le triangle natif du navigateur (remplacé par le chevron). */
+.about__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 0 24px;
+  list-style: none;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.about__q::-webkit-details-marker {
+  display: none;
+}
+
+.about__q:hover {
+  color: var(--glow);
+}
+
+/* Chevron qui pivote quand la question est ouverte. */
+.about__chev {
+  flex-shrink: 0;
+  color: var(--blue);
+  transition: transform 200ms ease;
+}
+
+.about__qa[open] .about__chev {
+  transform: rotate(180deg);
+}
+
+/* Réponse : apparition douce (.ks-rise). */
+.about__a {
+  margin: 0;
+  padding: 0 24px 24px;
+  font-size: 18px;
+  color: rgba(244, 241, 228, 0.85);
+  animation: about-rise 180ms ease-out both;
+}
+
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Feuille de route : alignée avec la première question (sous le titre FAQ). */
+.about__road {
+  margin-top: 56px;
+  padding: 28px 30px;
+}
+
+.about__road-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__road-list li {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px dashed rgba(114, 191, 236, 0.3);
+  font-size: 18px;
+}
+
+.about__road-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Badge de version en losange : le carré tourne de 45°,
+   le texte tourne de -45° pour rester droit. */
+.about__ver {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.about__ver span {
+  transform: rotate(-45deg);
+}
+
+.about__ver--now {
+  color: var(--glow);
+}
+
+.about__ver--next {
+  color: var(--blue);
+}
+
+.about__ver--later {
+  color: var(--gold);
+}
+
+.about__when {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- Avertissement ---------- */
+.about__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 68px;
+  padding: 26px 30px;
+  border: 1.5px dashed var(--orange);
+  border-radius: 4px;
+  background: rgba(10, 22, 29, 0.8);
+}
+
+.about__note svg {
+  flex-shrink: 0;
+}
+
+.about__note p {
+  flex: 1;
+  min-width: 240px;
+  margin: 0;
+  font-size: 18px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .about__feats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .about__lower {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .about__road {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .about {
+    padding: 0 16px 64px;
+  }
+
+  .about__head {
+    margin: 28px 0 20px;
+  }
+
+  .about__intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 28px 20px;
+  }
+
+  .about__rune {
+    display: none;
+  }
+
+  .about__entry {
+    font-size: 22px;
+  }
+
+  .about__section,
+  .about__lower,
+  .about__note {
+    margin-top: 48px;
+  }
+
+  .about__q {
+    padding: 0 18px;
+    font-size: 17px;
+  }
+
+  .about__a {
+    padding: 0 18px 18px;
+    font-size: 16px;
+  }
+}

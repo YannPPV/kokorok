@@ -1,0 +1,109 @@
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 70vh;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 32px 24px 80px;
+  text-align: center;
+}
+
+.not-found__scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  width: min(100%, 540px);
+  height: clamp(270px, 48vw, 380px);
+}
+
+.not-found__scene::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 15% 0 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(79, 216, 232, 0.15), transparent 68%);
+}
+
+.not-found__korok {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  width: clamp(230px, 42vw, 340px);
+  height: auto;
+  transform: translateX(-42%);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.3));
+}
+
+.not-found__code {
+  position: relative;
+  margin: 0;
+  color: var(--abyss);
+  font-family: var(--font-display);
+  font-size: clamp(130px, 27vw, 230px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 1px var(--blue);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+}
+
+.not-found__content {
+  max-width: 720px;
+  margin-top: 24px;
+}
+
+.not-found h1 {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.not-found p {
+  max-width: 570px;
+  margin: 22px auto 30px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.not-found__home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 26px;
+  border: 1px solid var(--glow);
+  border-radius: 4px;
+  background: var(--glow);
+  color: var(--abyss);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.not-found__home:hover {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--abyss);
+}
+
+@media (max-width: 480px) {
+  .not-found {
+    padding: 24px 20px 56px;
+  }
+
+  .not-found p {
+    font-size: 16px;
+  }
+
+  .not-found__home {
+    width: 100%;
+  }
+}

@@ -1,0 +1,333 @@
+/* Page Encyclopedia — maquette Items.dc.html (.ksi-*, .ks-*) */
+.encyclopedia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label .'
+    'title game'
+    'categories categories'
+    'search search'
+    'loading loading'
+    'grid grid'
+    'pages pages';
+  align-items: end;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px 72px;
+}
+
+/* En-tête (.ksi-head) */
+/* Sur-titre orange (.ks-label) */
+.encyclopedia__label {
+  grid-area: label;
+  margin: 36px 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.encyclopedia__title {
+  grid-area: title;
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  /* 60px sur grand écran, descend progressivement jusqu'à 34px */
+  font-size: clamp(34px, 3vw + 18px, 60px);
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 24px rgba(79, 216, 232, 0.25);
+}
+
+/* Sélecteur de jeu : conteneur segmenté (.ks-seg) */
+.encyclopedia__game {
+  grid-area: game;
+  justify-self: end;
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  margin: 0 0 22px 24px;
+  border: 1px solid rgba(114, 191, 236, 0.6);
+  border-radius: 4px;
+  background: rgba(10, 22, 29, 0.7);
+}
+
+/* Barre des catégories (.ksi-tabs) */
+.encyclopedia__categories {
+  grid-area: categories;
+  display: flex;
+  align-items: stretch;
+  /* Centré tant que ça tient, sinon défilement horizontal sans couper le début */
+  justify-content: center;
+  justify-content: safe center;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  gap: 4px;
+  padding: 0 4px;
+  border-top: 1px solid rgba(114, 191, 236, 0.25);
+  border-bottom: 1px solid rgba(114, 191, 236, 0.25);
+  background: linear-gradient(180deg, rgba(16, 37, 48, 0.55), rgba(10, 22, 29, 0.3));
+}
+
+/* Recherche (.ks-search / .ks-input) */
+.encyclopedia__search {
+  grid-area: search;
+  position: relative;
+  margin: 22px 0;
+}
+
+.encyclopedia__search-icon {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--blue);
+  pointer-events: none;
+}
+
+.encyclopedia__input {
+  width: 100%;
+  min-height: 60px;
+  padding: 0 20px 0 62px;
+  border-radius: 3px;
+  border: 1px solid var(--blue);
+  background: rgba(10, 22, 29, 0.82);
+  color: var(--white);
+  font: 18px var(--font-body);
+  box-shadow: inset 0 0 18px rgba(79, 216, 232, 0.05);
+}
+
+.encyclopedia__input:focus {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+  border-color: var(--glow);
+  box-shadow: 0 0 18px rgba(79, 216, 232, 0.25);
+}
+
+/* Texte de chargement */
+.encyclopedia__loading {
+  grid-area: loading;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+/* Grille d'items (.ksi-grid) */
+.encyclopedia__grid {
+  grid-area: grid;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.encyclopedia__grid:empty {
+  display: none;
+}
+
+/* Pagination (.ksi-pages) */
+.encyclopedia__pages {
+  grid-area: pages;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 30px;
+}
+
+.encyclopedia__page-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(114, 191, 236, 0.3);
+  background: rgba(10, 22, 29, 0.6);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.encyclopedia__page-btn:hover {
+  border-color: var(--glow);
+  color: var(--glow);
+}
+
+/* « page / total » : style de la page courante (.ksi-pages a[aria-current]) */
+.encyclopedia__status:not(:empty) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 54px;
+  height: 54px;
+  padding: 0 18px;
+  border-radius: 3px;
+  border: 1px solid var(--glow);
+  color: var(--glow);
+  font-weight: 800;
+  font-size: 17px;
+  box-shadow:
+    inset 0 0 12px rgba(79, 216, 232, 0.25),
+    0 0 12px rgba(79, 216, 232, 0.25);
+}
+
+/* Aucun résultat : la grille est vide alors que le statut contient un texte
+   → panneau vide de la maquette (.ks-panel). */
+.encyclopedia__grid:empty ~ .encyclopedia__pages {
+  margin-top: 0;
+}
+
+.encyclopedia__grid:empty ~ .encyclopedia__pages .encyclopedia__status:not(:empty) {
+  position: relative;
+  display: block;
+  flex: 1 1 100%;
+  height: auto;
+  padding: 148px 24px 64px;
+  text-align: center;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  border: 1px solid rgba(114, 191, 236, 0.3);
+  border-radius: 4px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none'%3E%3Ccircle cx='22' cy='22' r='20' stroke='%234FD8E8' stroke-opacity='.6'/%3E%3Ccircle cx='22' cy='22' r='15' stroke='%232A5868' stroke-width='1.2' stroke-dasharray='2 4'/%3E%3Cpath d='M22 8 L34 22 L22 36 L10 22 Z' stroke='%2372BFEC' stroke-width='1.4'/%3E%3Cpath d='M17 22 H27' stroke='%234FD8E8' stroke-width='1.6'/%3E%3C/svg%3E")
+      center 64px / 72px 72px no-repeat,
+    rgba(16, 37, 48, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 22, 29, 0.55),
+    inset 0 0 36px rgba(79, 216, 232, 0.05);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.encyclopedia__grid:empty ~ .encyclopedia__pages .encyclopedia__status:not(:empty)::before,
+.encyclopedia__grid:empty ~ .encyclopedia__pages .encyclopedia__status:not(:empty)::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.encyclopedia__grid:empty ~ .encyclopedia__pages .encyclopedia__status:not(:empty)::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--glow);
+  border-left: 2px solid var(--glow);
+  border-top-left-radius: 4px;
+}
+
+.encyclopedia__grid:empty ~ .encyclopedia__pages .encyclopedia__status:not(:empty)::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--glow);
+  border-right: 2px solid var(--glow);
+  border-bottom-right-radius: 4px;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Grand écran → laptop */
+@media (max-width: 1100px) {
+  .encyclopedia__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Tablette */
+@media (max-width: 860px) {
+  .encyclopedia {
+    padding: 0 24px 64px;
+  }
+
+  .encyclopedia__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* Mobile : en-tête empilé */
+@media (max-width: 700px) {
+  .encyclopedia {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'label'
+      'title'
+      'game'
+      'categories'
+      'search'
+      'loading'
+      'grid'
+      'pages';
+    padding: 0 16px 56px;
+  }
+
+  .encyclopedia__label {
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+
+  .encyclopedia__title {
+    margin: 0 0 12px;
+  }
+
+  .encyclopedia__game {
+    justify-self: start;
+    margin: 0 0 16px;
+  }
+
+  .encyclopedia__categories {
+    padding: 0;
+  }
+
+  .encyclopedia__search {
+    margin: 16px 0;
+  }
+
+  .encyclopedia__input {
+    min-height: 52px;
+    padding-left: 54px;
+    font-size: 16px; /* ≥ 16px : évite le zoom automatique sur iOS */
+  }
+
+  .encyclopedia__search-icon {
+    left: 18px;
+  }
+
+  .encyclopedia__grid {
+    gap: 10px;
+    row-gap: 14px;
+  }
+
+  .encyclopedia__pages {
+    margin-top: 24px;
+  }
+
+  .encyclopedia__page-btn,
+  .encyclopedia__status:not(:empty) {
+    min-width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .encyclopedia__grid:empty ~ .encyclopedia__pages .encyclopedia__status:not(:empty) {
+    padding: 112px 16px 40px;
+    font-size: 18px;
+    background-position: center 32px, 0 0;
+    background-size: 64px 64px, auto;
+  }
+}
+
+/* Petit téléphone */
+@media (max-width: 420px) {
+  .encyclopedia__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

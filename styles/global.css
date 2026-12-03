@@ -1,0 +1,78 @@
+/* Korok Swap — styles globaux (variables, reset, fond).
+   Repris de :root et .ks de la maquette (ks.css). Importé une seule fois dans main.tsx. */
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap');
+
+:root {
+  --abyss: #0a161d;
+  --panel: #102530;
+  --raised: #16323f;
+  --line: #2a5868;
+  --blue: #72bfec;
+  --glow: #4fd8e8;
+  --orange: #f29a2e;
+  --white: #f4f1e4;
+  --gold: #d9b65a;
+  --muted: rgba(244, 241, 228, 0.72);
+
+  --font-display: Marcellus, Georgia, serif;
+  --font-body: 'Nunito Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--abyss);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(79, 216, 232, 0.09), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(42, 88, 104, 0.28), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px),
+    linear-gradient(rgba(114, 191, 236, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(114, 191, 236, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, auto, 40px 40px, 40px 40px;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:hover {
+  color: var(--glow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
