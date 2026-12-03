@@ -18,7 +18,7 @@ function DetailsItem({ item }: { item: Item }) {
       value === null ||
       value === '' ||
       (Array.isArray(value) && value.length === 0) ||
-      ['image', 'name', 'id', 'edible'].includes(key)
+      ['image', 'name', 'id', 'slug', 'edible'].includes(key)
     ) {
       continue;
     } else if (Array.isArray(value)) {
@@ -57,7 +57,7 @@ function DetailsItem({ item }: { item: Item }) {
 }
 
 function ItemDetail() {
-  const { game, id } = useParams();
+  const { game, slug } = useParams();
   const [gameItems, setGameItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -74,7 +74,7 @@ function ItemDetail() {
     }
     renderItem();
   }, [game]);
-  const item: Item | undefined = gameItems.find((elt) => elt.id === Number(id));
+  const item: Item | undefined = gameItems.find((elt) => elt.slug === slug);
   if (item === undefined && loading === false) {
     return <NotFound />;
   } else if (item === undefined) {

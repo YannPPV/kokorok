@@ -95,7 +95,7 @@ function Encyclopedia() {
         {itemsSort
           .slice((numPage - 1) * nbItems, (numPage - 1) * nbItems + nbItems)
           .map((item) => (
-            <ItemCard item={item} key={item.id} />
+            <ItemCard item={item} key={item.slug} />
           ))}
       </div>
 
