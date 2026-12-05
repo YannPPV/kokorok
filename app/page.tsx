@@ -1,69 +1,208 @@
-import Image from "next/image";
+import Link from 'next/link'
+import '@/styles/Home.css'
 
-export default function Home() {
+function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="home">
+      {/* Héros */}
+      <section className="home__hero home__panel home__panel--glow" aria-labelledby="home-title">
+        <svg className="home__rune" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+          <g className="home__spin">
+            <circle cx="310" cy="310" r="300" stroke="#2A5868" strokeWidth="1" strokeDasharray="2 10" />
+            <path d="M310 4 V26 M310 594 V616 M4 310 H26 M594 310 H616" stroke="#D9B65A" strokeWidth="1.5" />
+          </g>
+          <circle className="home__pulse" cx="310" cy="310" r="240" stroke="#4FD8E8" strokeWidth="1" />
+          <g className="home__spin home__spin--reverse">
+            <circle cx="310" cy="310" r="185" stroke="#72BFEC" strokeWidth="1" strokeDasharray="40 12 4 12" />
+          </g>
+          <circle cx="310" cy="310" r="130" stroke="#2A5868" strokeWidth="1" />
+          <path d="M310 200 L420 310 L310 420 L200 310 Z" stroke="#4FD8E8" strokeWidth="1.4" opacity=".55" />
+        </svg>
+
+        <div className="home__tags">
+          <span className="home__badge home__badge--botw">BOTW</span>
+          <span className="home__badge home__badge--totk">TOTK</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <p className="home__eyebrow">Zelda Notes community hub</p>
+        <h1 id="home-title" className="home__title">KOKOROK</h1>
+        <p className="home__tagline">Browse items. Trade and share creations soon.</p>
+        <div className="home__actions">
+          <Link className="home__btn home__btn--primary" href="/encyclopedia">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M13 13 L17.5 17.5" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+            Browse the Encyclopedia
+          </Link>
         </div>
-      </main>
-    </div>
-  );
+      </section>
+
+      {/* Encyclopédie */}
+      <section className="home__section" aria-labelledby="home-enc">
+        <div className="home__section-head">
+          <h2 id="home-enc" className="home__label">The Encyclopedia</h2>
+        </div>
+        <div className="home__enc home__panel">
+          <div>
+            <h3 className="home__h2">Every item of Hyrule, in one place</h3>
+            <p className="home__entry">All the items of Breath of the Wild and Tears of the Kingdom, ready to look up before you trade.</p>
+            <ul className="home__feat">
+              <li>
+                <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.6" />
+                  <path d="M13 13 L17.5 17.5" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
+                <div>
+                  <strong>Search by name</strong>
+                  <span className="home__muted">Find any item in a few letters.</span>
+                </div>
+              </li>
+              <li>
+                <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3 5 H17 M5.5 10 H14.5 M8 15 H12" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
+                <div>
+                  <strong>Filter by game and category</strong>
+                  <span className="home__muted">BOTW or TOTK, materials, equipment, creatures and more.</span>
+                </div>
+              </li>
+              <li>
+                <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 2 L18 10 L10 18 L2 10 Z M7 10 H13" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
+                <div>
+                  <strong>Open a full entry</strong>
+                  <span className="home__muted">Description, locations, effects and drops.</span>
+                </div>
+              </li>
+            </ul>
+            <Link className="home__btn home__btn--secondary" href="/encyclopedia">
+              Open the Encyclopedia
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3 L11 8 L6 13" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </Link>
+          </div>
+
+          {/* Mini inventaire décoratif (12 cases écrites en dur, sans boucle) */}
+          <div className="home__mini" aria-hidden="true">
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 12 L37 23 L28 44 L19 23 Z M19 23 H37 M28 12 V44" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 8 L31 13 V35 H25 V13 Z M19 35 H37 M28 35 V45 M25 45 H31" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 10 L42 15 C42 30 37 40 28 46 C19 40 14 30 14 15 Z M28 17 V39" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M20 10 C38 16 38 40 20 46 M20 10 V46 M20 28 H40 M36 24 L40 28 L36 32" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M10 30 C18 18 34 18 42 28 L48 22 V38 L42 32 C34 42 18 42 10 30 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot home__slot--on"><svg viewBox="0 0 56 56" fill="none"><path d="M12 29 H44 C44 38 37 44 28 44 C19 44 12 38 12 29 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 12 L37 23 L28 44 L19 23 Z M19 23 H37 M28 12 V44" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 8 L31 13 V35 H25 V13 Z M19 35 H37 M28 35 V45 M25 45 H31" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 10 L42 15 C42 30 37 40 28 46 C19 40 14 30 14 15 Z M28 17 V39" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M20 10 C38 16 38 40 20 46 M20 10 V46 M20 28 H40 M36 24 L40 28 L36 32" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M10 30 C18 18 34 18 42 28 L48 22 V38 L42 32 C34 42 18 42 10 30 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M12 29 H44 C44 38 37 44 28 44 C19 44 12 38 12 29 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+          </div>
+        </div>
+      </section>
+
+      {/* Étapes de partage */}
+      <section className="home__section" aria-labelledby="home-share">
+        <div className="home__section-head">
+          <h2 id="home-share" className="home__label">How to share a creation</h2>
+          <span className="home__soon-badge">Coming soon</span>
+        </div>
+        <ol className="home__steps">
+          <li className="home__step home__panel">
+            <div className="home__step-head">
+              <span className="home__step-num" aria-hidden="true">1</span>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2" stroke="#72BFEC" strokeWidth="1.4" />
+                <path d="M12 7 L15 11 L12 15 L9 11 Z" stroke="#4FD8E8" strokeWidth="1.4" />
+              </svg>
+            </div>
+            <h3 className="home__step-title">Create it in Zelda Notes</h3>
+            <p className="home__step-text">Build your creation, then save it with Zelda Notes in the Nintendo Switch app.</p>
+          </li>
+          <li className="home__step home__panel">
+            <div className="home__step-head">
+              <span className="home__step-num" aria-hidden="true">2</span>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
+                <rect x="14" y="3" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
+                <rect x="3" y="14" width="7" height="7" stroke="#72BFEC" strokeWidth="1.4" />
+                <path d="M14 14 H17 V17 M21 14 V21 H14" stroke="#4FD8E8" strokeWidth="1.4" />
+              </svg>
+            </div>
+            <h3 className="home__step-title">Get the QR code</h3>
+            <p className="home__step-text">Save the QR code image the app gives you.</p>
+          </li>
+          <li className="home__step home__panel">
+            <div className="home__step-head">
+              <span className="home__step-num" aria-hidden="true">3</span>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 15 V3 M7 8 L12 3 L17 8 M4 14 V20 H20 V14" stroke="#4FD8E8" strokeWidth="1.4" />
+              </svg>
+            </div>
+            <h3 className="home__step-title">Post your creation</h3>
+            <p className="home__step-text">Add the QR and give as many details as you can: what it does, how to use it, tips.</p>
+          </li>
+        </ol>
+      </section>
+
+      {/* Bientôt disponible */}
+      <section className="home__section home__section--last" aria-labelledby="home-soon">
+        <div className="home__section-head">
+          <h2 id="home-soon" className="home__label">Coming soon</h2>
+        </div>
+        <div className="home__soon home__panel home__panel--gold">
+          <div>
+            <span className="home__pill">
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M5 1 L9 5 L5 9 L1 5 Z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+              In development
+            </span>
+            <h3 className="home__h2 home__h2--gold">Trade matching</h3>
+            <p className="home__entry">Soon, kokorok will find the right trade partner for you.</p>
+            <p className="home__soon-text">
+              Tell us what you have and what you need. We will connect you with players whose offers match yours,
+              so you spend less time searching and more time exploring.
+            </p>
+          </div>
+
+          <div className="home__match" aria-hidden="true">
+            <div className="home__card">
+              <div className="home__player">
+                <span className="home__avatar"><span>YOU</span></span>
+                <strong>You</strong>
+              </div>
+              <div className="home__card-label">Offering</div>
+              <div className="home__row">
+                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M28 12 L37 23 L28 44 L19 23 Z M19 23 H37 M28 12 V44" stroke="#72BFEC" strokeWidth="2.6" /></svg></span>
+                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M28 8 L31 13 V35 H25 V13 Z M19 35 H37 M28 35 V45 M25 45 H31" stroke="#72BFEC" strokeWidth="2.6" /></svg></span>
+              </div>
+            </div>
+
+            <div className="home__link">
+              <svg className="home__flow" width="50" height="35" viewBox="0 0 40 28" fill="none">
+                <path d="M2 9 H34 M28 3 L34 9 L28 15 M38 19 H6 M12 13 L6 19 L12 25" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+              <span>MATCH</span>
+            </div>
+
+            <div className="home__card home__card--hidden">
+              <div className="home__player">
+                <span className="home__avatar home__avatar--gold"><span>?</span></span>
+                <strong className="home__blur">Hidden player</strong>
+              </div>
+              <div className="home__card-label">Has what you need</div>
+              <div className="home__row home__blur">
+                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M28 10 L42 15 C42 30 37 40 28 46 C19 40 14 30 14 15 Z" stroke="#D9B65A" strokeWidth="2.6" /></svg></span>
+                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M20 10 C38 16 38 40 20 46 M20 10 V46" stroke="#D9B65A" strokeWidth="2.6" /></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
+
+export default Home

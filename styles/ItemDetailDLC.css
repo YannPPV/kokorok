@@ -1,0 +1,18 @@
+/* Message DLC : ligne de la fiche en doré (couleur DLC de la maquette),
+   précédée du même losange que les libellés. */
+.item-detail-dlc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.item-detail-dlc::before {
+  content: '';
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold);
+}

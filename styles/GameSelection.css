@@ -1,0 +1,49 @@
+/* Sélecteur de jeu — options du contrôle segmenté de la maquette (.ks-seg button).
+   La case à cocher reste dans le DOM (clavier, lecteurs d'écran) mais est masquée ;
+   le libellé prend l'apparence du segment. */
+.game-selection__option {
+  position: relative;
+  display: inline-flex;
+}
+
+.game-selection__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.game-selection__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 96px;
+  padding: 0 20px;
+  border-radius: 2px;
+  color: var(--white);
+  font: 800 15px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.game-selection__label:hover,
+.game-selection__input:hover + .game-selection__label {
+  color: var(--glow);
+}
+
+.game-selection__input:checked + .game-selection__label {
+  background: var(--blue);
+  color: var(--abyss);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.game-selection__input:focus-visible + .game-selection__label {
+  outline: 2px solid var(--glow);
+  outline-offset: 3px;
+}

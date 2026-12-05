@@ -1,0 +1,16 @@
+/* Liste de valeurs (drops, common locations) — maquette .ksd-vals :
+   valeurs côte à côte, qui passent à la ligne si besoin. */
+.detail-array {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-array__unknown {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}

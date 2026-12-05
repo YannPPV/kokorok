@@ -1,0 +1,32 @@
+/* Sous-liste « properties » (attack, defense, effect, type) :
+   paires côte à côte, la clé en petites majuscules comme les libellés de la fiche. */
+.detail-properties {
+  display: flex;
+  flex-wrap: wrap;
+  /* Aligne les paires sur la ligne de base du texte, même si une valeur est vide. */
+  align-items: baseline;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-properties__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.detail-properties__key {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 228, 0.65);
+}
+
+.detail-properties__unknown {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
