@@ -7,7 +7,7 @@ function About() {
       {/* En-tête */}
       <div className="about__head">
         <p className="about__label">About &amp; FAQ</p>
-        <h1 className="about__title">About Korok Swap</h1>
+        <h1 className="about__title">About kokorok</h1>
       </div>
 
       {/* Introduction */}
@@ -17,7 +17,7 @@ function About() {
             A community fan site for Breath of the Wild and Tears of the Kingdom players: look up items, trade with
             other players and, soon, share your creations.
           </p>
-          <p className="about__muted">Korok Swap is a student project, built by fans for fans.</p>
+          <p className="about__muted">kokorok is a student project, built by fans for fans.</p>
         </div>
         <svg className="about__rune" viewBox="0 0 220 220" fill="none" aria-hidden="true">
           <g className="about__spin">
@@ -129,7 +129,7 @@ function About() {
                 </svg>
               </summary>
               <p className="about__a">
-                No. Korok Swap is a fan project. It is not made, approved or supported by Nintendo.
+                No. kokorok is a fan project. It is not made, approved or supported by Nintendo.
               </p>
             </details>
             <details className="about__qa about__panel">

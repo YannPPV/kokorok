@@ -1,6 +1,6 @@
 ## Contexte du projet
 
-**Korok Swap** (dépôt `kokorok`) est un site communautaire autour de *Zelda : Breath of the Wild* (BOTW) et *Tears of the Kingdom* (TOTK). Pour l'instant, il propose une encyclopédie des objets (matériaux, monstres, trésors, équipements, créatures). Les fonctionnalités d'échange et de partage de créations sont annoncées comme « à venir ».
+**kokorok** (dépôt `kokorok`) est un site communautaire autour de *Zelda : Breath of the Wild* (BOTW) et *Tears of the Kingdom* (TOTK). Pour l'instant, il propose une encyclopédie des objets (matériaux, monstres, trésors, équipements, créatures). Les fonctionnalités d'échange et de partage de créations sont annoncées comme « à venir ».
 
 **Objectif actuel : mettre le site en ligne pour un devoir de web design.** Le rendu visuel, l'accessibilité, le responsive et un déploiement fonctionnel comptent plus que l'ajout de nouvelles fonctionnalités.
 

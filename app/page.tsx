@@ -24,7 +24,7 @@ function Home() {
           <span className="home__badge home__badge--totk">TOTK</span>
         </div>
         <p className="home__eyebrow">Zelda Notes community hub</p>
-        <h1 id="home-title" className="home__title">KOROK SWAP</h1>
+        <h1 id="home-title" className="home__title">KOKOROK</h1>
         <p className="home__tagline">Browse items. Trade and share creations soon.</p>
         <div className="home__actions">
           <Link className="home__btn home__btn--primary" href="/encyclopedia">
@@ -160,7 +160,7 @@ function Home() {
               In development
             </span>
             <h3 className="home__h2 home__h2--gold">Trade matching</h3>
-            <p className="home__entry">Soon, Korok Swap will find the right trade partner for you.</p>
+            <p className="home__entry">Soon, kokorok will find the right trade partner for you.</p>
             <p className="home__soon-text">
               Tell us what you have and what you need. We will connect you with players whose offers match yours,
               so you spend less time searching and more time exploring.

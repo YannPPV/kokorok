@@ -32,7 +32,7 @@ export function NavBar() {
             />
             <circle cx="17" cy="17" r="2.2" fill="#D9B65A" />
           </svg>
-          Korok Swap
+          kokorok
         </span>
         <nav className="navbar__nav" aria-label="Main">
           <Link href="/" className={cls('/', true)}>

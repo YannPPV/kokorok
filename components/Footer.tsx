@@ -11,7 +11,7 @@ export default async function Footer() {
             <Link
               className="footer__logo"
               href="/"
-              aria-label="Korok Swap, accueil"
+              aria-label="kokorok, accueil"
             >
               <svg
                 width="30"
@@ -32,7 +32,7 @@ export default async function Footer() {
                 />
                 <circle cx="17" cy="17" r="2.2" fill="var(--gold)" />
               </svg>
-              <span>Korok Swap</span>
+              <span>kokorok</span>
             </Link>
             <p className="footer__description">
               Explore les objets d’Hyrule et partage bientôt tes créations avec la
@@ -58,7 +58,7 @@ export default async function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <small>© {new Date().getFullYear()} Korok Swap</small>
+          <small>© {new Date().getFullYear()} kokorok</small>
           <span>Breath of the Wild · Tears of the Kingdom</span>
         </div>
       </div>

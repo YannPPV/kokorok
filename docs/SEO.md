@@ -2,7 +2,7 @@
 
 Dernière mise à jour : 2026-12-05
 
-Ce fichier suit l'état du référencement de Korok Swap. Il est basé sur une lecture du code, pas sur un audit du site en ligne (le site n'est pas encore déployé). À mettre à jour dès qu'un point change.
+Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (le site n'est pas encore déployé). À mettre à jour dès qu'un point change.
 
 Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 
@@ -25,7 +25,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 ## Détail par point
 
 ### Titres et descriptions
-- `app/layout.tsx` définit seulement `title: 'Korok Swap'`, sans description ni modèle de titre.
+- `app/layout.tsx` définit seulement `title: 'kokorok'`, sans description ni modèle de titre.
 - `app/mentions-legales/page.tsx` a un `title` et une `description`. C'est le seul exemple correct.
 - Manque : `metadata` pour `/`, `/about`, `/encyclopedia`.
 - Manque : `generateMetadata` pour les fiches (titre = nom de l'objet, description = description de l'objet). Impossible tant que la fiche est un composant client.
@@ -54,7 +54,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 
 ## À faire (par priorité)
 
-1. [ ] Ajouter `metadata` (titre + description) à `/`, `/about`, `/encyclopedia` et un modèle de titre dans le layout (`%s | Korok Swap`).
+1. [ ] Ajouter `metadata` (titre + description) à `/`, `/about`, `/encyclopedia` et un modèle de titre dans le layout (`%s | kokorok`).
 2. [ ] Décider de la langue du site et corriger `lang`.
 3. [ ] Passer la fiche détaillée en rendu serveur avec `generateStaticParams` et `generateMetadata`.
 4. [ ] Créer `app/sitemap.ts` et `app/robots.ts`.

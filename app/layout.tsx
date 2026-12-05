@@ -4,7 +4,7 @@ import { NavBar } from '../components/navbar'
 import Footer from '../components/Footer'
 import '../styles/global.css'
 
-export const metadata: Metadata = { title: 'Korok Swap' }
+export const metadata: Metadata = { title: 'kokorok' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

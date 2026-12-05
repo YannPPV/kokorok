@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import '@/styles/Legal.css'
 
 export const metadata: Metadata = {
-  title: 'Mentions légales · Korok Swap',
-  description: 'Mentions légales du site Korok Swap : éditeur, hébergeur, propriété intellectuelle et données personnelles.',
+  title: 'Mentions légales · kokorok',
+  description: 'Mentions légales du site kokorok : éditeur, hébergeur, propriété intellectuelle et données personnelles.',
 }
 
 function MentionsLegales() {
@@ -19,7 +19,7 @@ function MentionsLegales() {
         <section className="legal__panel" aria-labelledby="legal-editeur">
           <h2 id="legal-editeur" className="legal__heading">Éditeur du site</h2>
           <p>
-            Korok Swap est un projet de fans, non commercial, réalisé dans un cadre personnel et étudiant.
+            kokorok est un projet de fans, non commercial, réalisé dans un cadre personnel et étudiant.
           </p>
           <ul className="legal__list">
             <li>
@@ -50,7 +50,7 @@ function MentionsLegales() {
       <section className="legal__panel legal__panel--wide" aria-labelledby="legal-ip">
         <h2 id="legal-ip" className="legal__heading">Propriété intellectuelle</h2>
         <p>
-          Korok Swap est un projet de fans, <strong>non affilié à Nintendo</strong> et non approuvé par
+          kokorok est un projet de fans, <strong>non affilié à Nintendo</strong> et non approuvé par
           celle-ci. <em>The Legend of Zelda</em>, <em>Breath of the Wild</em>, <em>Tears of the Kingdom</em> et
           les noms, personnages, objets et visuels associés sont la propriété de Nintendo Co., Ltd. et de leurs
           ayants droit. Ils sont cités à titre informatif, sans but lucratif.
@@ -69,7 +69,7 @@ function MentionsLegales() {
       <section className="legal__panel legal__panel--wide" aria-labelledby="legal-data">
         <h2 id="legal-data" className="legal__heading">Données personnelles et cookies</h2>
         <p>
-          Korok Swap ne demande aucun compte et ne collecte aucune donnée personnelle via un formulaire.
+          kokorok ne demande aucun compte et ne collecte aucune donnée personnelle via un formulaire.
           Le site n’utilise ni cookie de suivi ni outil publicitaire.
         </p>
         <p>

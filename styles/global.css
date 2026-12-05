@@ -1,4 +1,4 @@
-/* Korok Swap — styles globaux (variables, reset, fond).
+/* kokorok — styles globaux (variables, reset, fond).
    Repris de :root et .ks de la maquette (ks.css). Importé une seule fois dans main.tsx. */
 @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap');
 

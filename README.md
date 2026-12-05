@@ -1,4 +1,4 @@
-# Korok Swap
+# kokorok
 
 Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et *Tears of the Kingdom* (TOTK). Projet individuel du module Responsive Web Design.
 
@@ -9,7 +9,7 @@ Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et
 
 | Élément | Contenu |
 |---|---|
-| Nom | Korok Swap |
+| Nom | kokorok |
 | Objectif | Consulter et rechercher les objets des deux jeux : description, lieux, effets, drops. À terme, partager des créations (annoncé « à venir » sur le site). |
 | Public | Joueurs de BOTW et TOTK _(à confirmer / préciser)_ |
 | API | [Hyrule Compendium](https://api.hyrule-compendium.com) v3, publique, sans clé |

@@ -2,7 +2,7 @@
 
 Dernière mise à jour : 2026-12-05
 
-**Objectif : mettre en ligne Korok Swap pour le devoir de web design.**
+**Objectif : mettre en ligne kokorok pour le devoir de web design.**
 
 ## Reprendre le projet
 

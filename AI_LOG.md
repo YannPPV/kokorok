@@ -1,6 +1,6 @@
 # AI_LOG — journal d'usage de l'IA générative
 
-Projet : Korok Swap (devoir Responsive Web Design, rendu le 20 décembre 2026).
+Projet : kokorok (devoir Responsive Web Design, rendu le 20 décembre 2026).
 
 ## Règles (rappel)
 
