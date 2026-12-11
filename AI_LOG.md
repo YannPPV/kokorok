@@ -41,55 +41,30 @@ Projet : kokorok (devoir Responsive Web Design, rendu le 20 décembre 2026).
   - `npm run lint` et `npm run build` passent sans erreur.
 
 ### 2. Prompt
-_À remplir par Yann (le message exact envoyé pour lancer le code)._
+Pas de prompt unique : le code est issu d'**échanges en plusieurs messages** avec l'IA (spécification, puis précisions et corrections de Yann au fil de la discussion). Les messages exacts n'ont pas été conservés (l'historique de la session n'est pas consultable).
 
 ### 3. Analyse du résultat
 
-**Résultat obtenu (relecture du code non commité, 2026-12-11)** : les données ne viennent plus du JSON local mais de l'API Hyrule Compendium, via `data/api.ts` (2 endpoints : `all` et `category`, avec cache `days`). Le jeu et la catégorie sont dans l'adresse (`/encyclopedia?game=…&category=…`) et sont changés par des liens. La recherche et la pagination restent dans le navigateur (`components/EncyclopediaList.tsx`). La fiche est un composant serveur pré-généré (`generateStaticParams`), avec `notFound()` si le jeu ou le slug est inconnu. En cas de panne de l'API, `app/encyclopedia/error.tsx` affiche le message prévu. 16 fichiers modifiés, 3 nouveaux (`data/api.ts`, `components/EncyclopediaList.tsx`, `app/encyclopedia/error.tsx`). Je n'ai pas relancé `lint` ni `build` pour cette relecture : les résultats cochés en section 4 datent de la session d'écriture.
+Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiquées).
 
-Constats de la relecture, à connaître avant de décider :
-- **Texte « Item catalog · N entries »** : il se trouvait avant le `<h1>` ; il est maintenant dans `EncyclopediaList`, donc **après** le `<h1>` et les boutons de catégorie, et il disparaît pendant le « Loading... ». Changement de place visible non demandé dans la spécification.
-- **`nbItems`** reste à 20 par page (le passage à 12 appartient à l'entrée 2, annulée).
-- **Lien « Back »** de la fiche : toujours `/encyclopedia` (hors périmètre, voir spécification).
-- **Fichiers gardés mais inutilisés** : `data/item.tsx` et `script/fetch-items.mts` ont un commentaire en tête, sans code commenté, comme demandé.
-- **Un seul changement de balise** : `<h3>` devenu `<h2>` dans `ItemCard` (la spécification demandait de proposer ce genre de changement avant : à valider par Yann).
-
-**Les colonnes « Décision » et « Justification » sont à remplir par Yann.**
-
-| Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
+| Élément proposé | Décision | Justification |
 | --- | --- | --- |
-| `data/api.ts` : `getItemsByGame` (`all`) et `getItemsByCategory` (`category`), `'use cache'` + `cacheLife('days')`, `response.ok` vérifié, réponse typée, ajout de `game` et `slug` | _à remplir_ | _à remplir_ |
-| `app/encyclopedia/page.tsx` en composant serveur : lit `game` et `category` dans l'adresse, valeurs inconnues = défaut (`botw`, toutes les catégories), liste derrière un `<Suspense>` | _à remplir_ | _à remplir_ |
-| `components/EncyclopediaList.tsx` (client) : recherche, pagination, grille ; remise à la page 1 par une `key` et le `onChange` (plus de `useEffect`) | _à remplir_ | _à remplir_ |
-| Catégories et jeux en `<Link>` avec `aria-current="page"` ; `role="toolbar"` devenu `role="group"` | _à remplir_ | _à remplir_ |
-| CSS adaptés aux liens (`data-category` au lieu de `value`, `aria-current` au lieu de `aria-pressed`, case à cocher du jeu retirée, `text-decoration: none`) | _à remplir_ | _à remplir_ |
-| Fiche en composant serveur : `generateStaticParams` (deux jeux), `find` par slug, `notFound()` | _à remplir_ | _à remplir_ |
-| `app/encyclopedia/error.tsx` avec le message en anglais et `role="alert"` | _à remplir_ | _à remplir_ |
-| `<h3>` devenu `<h2>` dans `ItemCard` | _à remplir_ | _à remplir_ |
-| Commentaires en haut de `data/item.tsx` et `script/fetch-items.mts` (fichiers non utilisés, code gardé) | _à remplir_ | _à remplir_ |
+| `data/api.ts` : appels `all` et `category`, `'use cache'` + `cacheLife('days')`, réponse typée, `game` et `slug` ajoutés | Conservé | Pas de back à héberger, cache pour la rapidité, données qui changent rarement (§2, §3). |
+| Page de l'encyclopédie en composant serveur, recherche et pagination dans un composant client (`EncyclopediaList.tsx`) | Conservé | Le serveur ne voit que l'adresse : le jeu et la catégorie y sont, la pagination reste dans le navigateur (§2, §4). |
+| Jeux et catégories en `<Link>` (`aria-current`), `role="toolbar"` devenu `group` | Conservé | `toolbar` promet une navigation aux flèches que le code n'a pas (§4). |
+| Fiche en composant serveur (`generateStaticParams`, `find` par slug, `notFound()`) | Conservé | Pas d'appel en plus : l'objet est cherché dans la liste du jeu déjà en cache (§2). |
+| `error.tsx` avec message en anglais | Conservé | Panne de l'API visible, sans repli sur le JSON (§2). |
+| `<h3>` devenu `<h2>` dans `ItemCard` | Conservé | Correction de sémantique validée (§4). |
+| Fichiers inutilisés gardés avec un commentaire en tête, sans code commenté | Conservé | Décision de Yann du 2026-12-11 (§1). |
 
-Points à connaître (faits constatés pendant la session) :
-- **Liste non pré-générée** : elle lit `searchParams`, donc son contenu est rendu à la demande (la coque est statique). Seules les fiches sont pré-générées au build.
-- **Fiche inconnue** : la page 404 s'affiche (avec `noindex`) mais le code HTTP reste 200, à cause du flux lié à `loading.tsx`.
-- **Message d'erreur** : avec une URL d'API volontairement cassée (essai en dev, puis remise en place), l'erreur est bien levée côté serveur. L'affichage du message dans le navigateur n'a pas été vu.
-- Dans cette version de Next, `error.tsx` reçoit `retry` (pas `reset`). Le composant écrit n'utilise aucune des deux props.
+Écarts connus : une fiche inconnue affiche la 404 avec le code HTTP 200 (le flux a déjà démarré quand `notFound()` s'exécute, avec Cache Components). Yann a choisi de ne pas le corriger : Next ajoute `noindex`, comportement documenté dans ses guides ; la liste est rendue à la demande car elle lit l'adresse (§3).
 
 ### 4. Vérification
-À cocher par Yann, uniquement ce qui a été réellement testé :
-- [ ] Testé à 320px, 768px, 1280px : non fait ici, volontairement. Le responsive est géré et testé dans l'entrée 2.
-- [x] Testé au clavier (Tab fonctionne, constaté par Yann le 2026-12-11 ; éléments parcourus non détaillés)
-- [ ] Testé avec agrandissement à 200 %
-- [x] `npm run build` sans erreur (relancé le 2026-12-11 pour la vérification : 907 pages)
-- [x] `npm run lint` : 0 erreur, 3 avertissements `<img>` (hors périmètre de cette entrée ; relancé le 2026-12-11)
-
-Vérifications propres à cette entrée (critères d'acceptation). Tests faits par l'agent avec `curl` sur `next start` (port 3100), **sans navigateur** ; les cases restent décochées tant que Yann n'a pas vu le résultat lui-même :
-- [ ] Les items s'affichent en fonction des filtres. Yann a aussi constaté que l'adresse change quand on clique sur un jeu ou une catégorie (2026-12-11). Constat de l'agent : `?game=totk&category=monsters` ne marque que « monsters » et « totk » en `aria-current`, les liens des fiches pointent vers `/encyclopedia/totk/…`. Les compteurs affichés égalent le nombre d'objets renvoyés directement par l'API : botw 389/389, totk monsters 110/110, botw treasure 4/4. Une page affiche 20 cartes (4 sur la catégorie à 4 objets). Rendu visuel non vu.
-- [ ] Cliquer sur un item mène à ses détails. Constat : `/encyclopedia/botw/horse` répond 200 avec `<h1>horse</h1>`. Le clic lui-même n'a pas été testé.
-- [ ] Le message d'erreur s'affiche quand l'API est coupée. **Non retesté** dans cette vérification (l'erreur est levée côté serveur d'après un essai précédent ; l'affichage de `error.tsx` dans le navigateur n'a jamais été vu).
-- [ ] Un jeu ou une catégorie inconnu dans l'adresse ne plante pas la page. Constat : `?game=zzz&category=nope` répond 200 et retombe sur « botw » et « All ».
-- [ ] Un slug inconnu renvoie la 404. Constat : `/encyclopedia/totk/inconnu-xyz` et `/encyclopedia/zzz/horse` affichent la page 404 (avec `noindex` pour le premier) mais le code HTTP reste **200** : la page s'affiche bien, le code attendu pour un robot (404) n'est pas respecté.
-
-**Bilan voulu / obtenu** : 4 critères sur 5 sont atteints d'après les tests serveur (filtres, fiche, valeurs inconnues, build et lint). Écarts : (1) code HTTP 200 au lieu de 404 sur une fiche inconnue ; (2) message d'erreur jamais vu à l'écran ; (3) clavier, responsive et zoom 200 % non testés.
+- [ ] Testé à 320px, 768px, 1280px : non fait ici, volontairement (sera vu à l'entrée suivante, responsive)
+- [x] Testé au clavier (Yann, 2026-12-11)
+- [x] Testé avec agrandissement à 200 % (Yann, 2026-12-11)
+- [x] `npm run build` sans erreur (907 pages, relancé le 2026-12-11)
+- [x] Critères d'acceptation de la spécification : Yann a testé dans le navigateur et indique que tout est OK, sauf le responsive (2026-12-11)
 
 ## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
 
