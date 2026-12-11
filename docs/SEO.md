@@ -1,6 +1,6 @@
 # SEO — état actuel
 
-Dernière mise à jour : 2026-12-11 (code de la migration API écrit : fiche et liste en composants serveur, `<h3>` passé en `<h2>`)
+Dernière mise à jour : 2026-12-11 (nettoyage ; fiche et liste en composants serveur, `<h3>` passé en `<h2>`)
 
 Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (le site n'est pas encore déployé). À mettre à jour dès qu'un point change.
 
@@ -28,16 +28,16 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - `app/layout.tsx` définit seulement `title: 'kokorok'`, sans description ni modèle de titre.
 - `app/mentions-legales/page.tsx` a un `title` et une `description`. C'est le seul exemple correct.
 - Manque : `metadata` pour `/`, `/about`, `/encyclopedia`.
-- Manque : `generateMetadata` pour les fiches (titre = nom de l'objet, description = description de l'objet). Impossible tant que la fiche est un composant client.
+- Manque : `generateMetadata` pour les fiches (titre = nom de l'objet, description = description de l'objet). Possible : la fiche est maintenant un composant serveur.
 
 ### Langue
 - `<html lang="fr">` dans `app/layout.tsx`, mais les pages d'accueil, « à propos » et l'encyclopédie sont rédigées en anglais. Les mentions légales et la page 404 sont en français.
 - À décider : passer le site en anglais (`lang="en"`) ou traduire le contenu. Pour un devoir noté en France, le français peut être attendu.
 
 ### Rendu côté serveur (le plus gros chantier)
-- Fait (2026-12-11) : `app/encyclopedia/page.tsx` et la fiche sont des composants serveur. La fiche est pré-générée pour les deux jeux (`generateStaticParams`), les données viennent de l'API avec `'use cache'` + `cacheLife('days')` (`data/api.ts`). La liste lit le jeu et la catégorie dans l'adresse (`?game=botw&category=creatures`).
-- À noter : la liste dépend de `searchParams`, donc son contenu est envoyé à la demande (la coque et le titre sont statiques). Les moteurs voient le contenu dans le HTML envoyé, mais ce n'est pas du statique pur. Vérifié avec `curl` sur `next start` : le HTML contient bien les cartes.
-- Une fiche inconnue affiche la page 404 avec `noindex`, mais le code HTTP est 200 (le contenu est envoyé en flux à cause de `loading.tsx`). À surveiller pour le référencement.
+- Fait : `app/encyclopedia/page.tsx` et la fiche sont des composants serveur. La fiche est pré-générée pour les deux jeux (`generateStaticParams`). Choix et appels API : `docs/CHOIX_TECHNIQUES.md` §2 à §4.
+- La liste dépend de `searchParams` : son contenu est envoyé à la demande (coque et titre statiques). Le HTML envoyé contient bien les cartes (vérifié avec `curl` sur `next start`), mais ce n'est pas du statique pur.
+- Une fiche inconnue affiche la page 404 avec `noindex`, mais le code HTTP est 200 (flux dû à `loading.tsx`). À surveiller pour le référencement.
 
 ### Indexation
 - Pas de `app/robots.ts` ni de `app/sitemap.ts`. À créer, avec les URLs de toutes les fiches une fois `generateStaticParams` en place.
@@ -47,7 +47,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - Pas de balises Open Graph ni Twitter. Ajouter `openGraph` dans `metadata` (titre, description, image) pour un bel aperçu au partage.
 
 ### Performance (influence le SEO)
-- Les images des objets sont des `<img>` simples venant de l'API externe : pas d'optimisation, pas de `width`/`height`. Risque de décalage de mise en page. Piste : `next/image`. En réserve (Yann décidera) : les images font 280 × 280 px en PNG (8 mesurées sur 898), détail et limites Vercel dans `docs/CURRENTS.md`, section « En réserve ».
+- Les images des objets sont des `<img>` simples venant de l'API externe : pas d'optimisation, pas de `width`/`height`. Risque de décalage de mise en page. Piste : `next/image`, en réserve (Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5.
 
 ### Accessibilité (proche du SEO)
 - Bon point : `alt` renseignés, `h1` uniques, sections avec `aria-labelledby`.
@@ -74,4 +74,4 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 ## Historique
 
 - 2026-12-05 : création du fichier à partir d'une lecture du code.
-- 2026-12-11 : plan de rendu serveur avec l'API validé (non codé), `<h3>` des cartes à passer en `<h2>`, `next/image` mis en réserve.
+- 2026-12-11 : rendu serveur de la fiche et de la liste (migration API), `<h3>` des cartes passé en `<h2>`, `next/image` mis en réserve.

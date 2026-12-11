@@ -1,8 +1,8 @@
 # CHOIX TECHNIQUES — options étudiées et décisions
 
-Dernière mise à jour : 2026-12-11
+Dernière mise à jour : 2026-12-11 (nettoyage des doublons)
 
-Ce fichier garde les choix techniques du projet : les options comparées, ce qui a été décidé, et pourquoi. Les décisions sont prises par Yann. Les tâches restent dans `docs/CURRENTS.md`, les notes de conversation dans `docs/MEMORY.md`, et les spécifications de chaque génération de code dans `AI_LOG.md`.
+Ce fichier garde les choix techniques du projet : les options comparées, ce qui a été décidé, et pourquoi. Les décisions sont prises par Yann. Les tâches restent dans `docs/CURRENTS.md`, les notes de conversation dans `docs/MEMORY.md`, et les spécifications de chaque génération de code dans `AI_LOG.md` (voir la répartition dans `AGENTS.md`).
 
 Chaque choix suit le même plan : contexte, options, décision, conséquences.
 
@@ -13,15 +13,13 @@ Chaque choix suit le même plan : contexte, options, décision, conséquences.
 **Date :** 2026-12-10 — **Statut :** décidé et codé le 2026-12-11 (`data/api.ts`)
 
 ### Contexte
-- Aujourd'hui, `data/item.tsx` lit `public/data/botw.json` et `totk.json` avec `fetch('/data/${game}.json')`, côté client, dans des `useEffect`.
-- `script/fetch-items.mts` télécharge ces JSON depuis `https://api.hyrule-compendium.com/v3/compendium/all?game=botw|totk` et ajoute `game` et `slug` à chaque objet.
-- Le devoir exige au moins 3 endpoints d'une même API exploités par l'application. Seul `/compendium/all` est utilisé, et par le script, pas par l'application.
-- Yann veut remplacer la lecture du JSON par un appel à l'API, en gardant l'ancien code en commentaire (retour en arrière possible, et historique « données simulées puis API réelle »).
+- Avant la migration, `data/item.tsx` lisait `public/data/botw.json` et `totk.json` avec `fetch('/data/${game}.json')`, côté client, dans des `useEffect`.
+- `script/fetch-items.mts` télécharge ces JSON depuis l'API et ajoute `game` et `slug` à chaque objet.
+- Le devoir exige au moins 3 endpoints d'une même API exploités par l'application. Seul `/compendium/all` était utilisé, et par le script, pas par l'application.
+- Yann voulait remplacer la lecture du JSON par un appel à l'API (retour en arrière possible, et historique « données simulées puis API réelle »).
 
 ### Décision
-Passer à l'API, dans un commit séparé.
-
-Mise à jour du 2026-12-11 : l'ancien code **n'est pas mis en commentaire** (décision de Yann). Les fichiers qui ne servent plus gardent leur code, avec un commentaire en haut qui explique pourquoi ils ne sont plus utilisés. L'historique « données simulées puis API réelle » se lit alors dans les commits.
+Passer à l'API, dans un commit séparé. L'ancien code **n'est pas mis en commentaire** (décision de Yann, 2026-12-11) : les fichiers qui ne servent plus (`data/item.tsx`, `script/fetch-items.mts`) gardent leur code, avec un commentaire en haut qui explique pourquoi. L'historique « données simulées puis API réelle » se lit dans les commits.
 
 ---
 
@@ -51,7 +49,6 @@ Remarque : l'option B n'est pas un back. Le code serveur ne tourne qu'au build, 
 - Les données sont lues par une fonction serveur dans `data/` avec `'use cache'`. Elle est appelée depuis des composants serveur, plus depuis des `useEffect`.
 - La fiche `app/encyclopedia/[game]/[slug]/page.tsx` devient un composant serveur avec `generateStaticParams` (cela remplace le `'use client'` + `useEffect` actuel et règle aussi un point de `docs/CURRENTS.md`).
 - Les données ne se rafraîchissent qu'au prochain déploiement. C'est acceptable : le compendium change très rarement.
-- La fonction qui ajoute `game` et `slug` doit être partagée avec `script/fetch-items.mts` (ou le script abandonné) pour que les deux ne divergent pas.
 - Il faudra typer la réponse (`{ data: ApiItem[] }`), ce qui règle l'exigence « réponses d'API typées ».
 
 ### Décisions complémentaires (2026-12-10)
@@ -85,9 +82,7 @@ Les deux renvoient `{ data: [...] }`. Les 5 catégories sont identiques dans les
 - Choix : la fiche cherche l'objet par `find` sur la liste du jeu (`all`), en cache. Pas d'appel supplémentaire.
 - Alternative écartée : `entry/{id}` en passant par la liste pour retrouver l'id. Plus d'appels pour les mêmes données.
 
-Points à vérifier au moment de coder :
-- Si un nouveau nom d'objet donnait le même slug dans un même jeu (l'API changeant), le `find` renverrait le premier : à surveiller si les données changent.
-- Les réponses de `all` et `category` n'ont pas `game` ni `slug` : les ajouter comme le fait aujourd'hui le script.
+À surveiller : si un nouveau nom d'objet donnait le même slug dans un même jeu (l'API changeant), le `find` renverrait le premier.
 
 **Filtre par catégorie : un appel `category` par catégorie** (décision de Yann, 2026-12-10).
 - Alternative écartée : charger `all` et filtrer dans le navigateur.
@@ -96,9 +91,6 @@ Points à vérifier au moment de coder :
 - **La pagination (page 2, 3…) reste dans le navigateur**, pas dans l'adresse (décision de Yann : jeu et catégorie suffisent). Le bouton « Retour » depuis une fiche pourra donc ramener au bon jeu et à la bonne catégorie, mais pas à la bonne page.
 - Les entrées de `category` sont mises en cache par couple (jeu, catégorie), car les arguments font partie de la clé.
 - Quand aucune catégorie n'est choisie (toutes les catégories), on utilise `all`.
-
-### Reste à décider (à écrire dans la spécification de `AI_LOG.md`)
-- **Comportement de l'interface** : petit / moyen / grand écran avec seuils justifiés (y compris chargement et erreur), accessibilité, performance, typage, critères d'acceptation. C'est le rôle de la spécification de Yann.
 
 ---
 
@@ -113,7 +105,7 @@ Base : `https://api.hyrule-compendium.com/v3`
 | 1 | `/compendium/all` | `game=botw` ou `totk` | Liste de l'encyclopédie quand aucune catégorie n'est choisie. Sert aussi à retrouver un objet par son slug dans la fiche. | `'use cache'` + `cacheLife('days')`, une entrée par jeu |
 | 2 | `/compendium/category/{catégorie}` | `game=botw` ou `totk`. Catégories : `creatures`, `equipment`, `materials`, `monsters`, `treasure` | Liste de l'encyclopédie quand une catégorie est choisie. | `'use cache'` + `cacheLife('days')`, une entrée par couple (jeu, catégorie) |
 
-Les deux renvoient `{ data: [...] }`. À chaque réponse, on ajoute `game` et `slug` (via `slugify`) à chaque objet, comme le fait aujourd'hui `script/fetch-items.mts`.
+Les deux renvoient `{ data: [...] }`. À chaque réponse, on ajoute `game` et `slug` (via `slugify`) à chaque objet, comme le faisait `script/fetch-items.mts`.
 
 Parcours :
 - `/encyclopedia?game=botw` : appel #1.
@@ -124,7 +116,7 @@ Si l'API est en panne : message d'erreur (`error.tsx`), sans repli sur le JSON l
 
 Non utilisé : `/compendium/entry/{nom ou id}`. L'exigence « 3 endpoints » du devoir reste donc non remplie (décision de Yann, à revoir plus tard).
 
-Testé le 2026-12-10 : les trois endpoints répondent en 200. Après le code (2026-12-11) : le build passe avec l'API en marche ; une URL d'API cassée lève bien l'erreur côté serveur (essai en dev). Non testés : la panne de l'API pendant `npm run build`, et l'expiration du cache `days`.
+Vérifié : les trois endpoints répondent en 200 (2026-12-10) ; le build passe avec l'API en marche ; une URL d'API cassée lève l'erreur côté serveur (essai en dev). Non testés : la panne de l'API pendant `npm run build`, et l'expiration du cache `days`. Les tests de l'interface sont dans `AI_LOG.md`, entrée 1.
 
 **Écart constaté au codage (2026-12-11) :** la liste de l'encyclopédie lit `searchParams` (jeu et catégorie dans l'adresse), donc elle est rendue à la demande avec une coque statique, et non pré-générée au build. Seules les fiches (`generateStaticParams`, 898 pages) sont pré-générées. Une fiche inconnue affiche la 404 avec le code HTTP 200 (flux dû à `loading.tsx`).
 
@@ -145,9 +137,22 @@ Décisions :
 
 ## 5. Images : `next/image` (en réserve)
 
-**Date :** 2026-12-11 — **Statut :** non décidé, Yann verra plus tard
+**Date :** 2026-12-11 — **Statut :** non décidé (Yann : « on verra si je l'ajoute »). Rien n'est codé. Hors du plan API : ce serait une entrée `AI_LOG.md` à part (la 3e).
 
-Les `<img>` produisent 3 avertissements de lint. Le passage à `next/image` est possible mais pas inclus dans l'API. Les mesures (280 × 280 px, PNG, 898 images), la proposition de dimensions et les limites Vercel Hobby sont dans `docs/CURRENTS.md`, section « En réserve ».
+### Contexte
+- `npm run lint` signale 3 avertissements `@next/next/no-img-element` sur `components/ItemCard.tsx`, `app/encyclopedia/[game]/[slug]/page.tsx` et `app/not-found.tsx`. `next/image` redimensionne, convertit en format moderne, charge à la demande et réserve la place (pas de décalage de mise en page). Utile pour Lighthouse (LCP, CLS) et l'éco-conception (3 points du barème).
+- Mesures du 2026-12-11 : les 898 images (botw + totk) viennent toutes de `https://api.hyrule-compendium.com` et sont toutes différentes. Sur 8 images prises dans les deux jeux et les 5 catégories : toutes en **PNG de 280 × 280 px**, de 67 à 140 Ko. Les 898 n'ont pas toutes été mesurées. Les URLs d'images n'ont pas d'extension (`/v3/compendium/entry/{nom}/image`).
+
+### Proposition (non validée)
+- `width={280}` et `height={280}` (taille d'origine). Le CSS reste maître de la taille affichée (`styles/ItemCard.css` lignes 57-60, `styles/ItemDetail.css` lignes 57 et 116-119).
+- `sizes` à régler selon la vraie grille, donc après l'entrée 2. `priority` sur l'image de la fiche, pas sur la grille. L'image de `not-found.tsx` (`alt=""`, décorative) est à regarder.
+- À faire : déclarer l'hôte dans `next.config.ts` (`images.remotePatterns`) ; limiter formats et largeurs (`images.formats`, `deviceSizes`, `imageSizes`) ; remplacer les 3 `<img>` ; mesurer le gain avec Lighthouse une fois en ligne (aucun gain mesuré à ce jour).
+
+### Limites Vercel, offre Hobby (pages officielles, consultées le 2026-12-11)
+- 5 000 transformations d'image par mois, 300 000 lectures du cache d'images, 100 000 écritures du cache. Une transformation est comptée à chaque image, taille et format générés pour la première fois.
+- Au-delà : les nouvelles images renvoient une erreur HTTP 402, bloquée environ 30 jours : images cassées, sans repli automatique.
+- L'offre Hobby est réservée à un usage non commercial (un devoir convient). Sources : https://vercel.com/docs/image-optimization/limits-and-pricing et https://vercel.com/changelog/increased-hobby-usage-limits-for-image-optimization . Compte Vercel de Yann non vérifié (onglet Usage).
+- Risque : environ 898 transformations si chaque image n'est demandée que dans une taille et un format ; plus si Next génère plusieurs largeurs et formats. Les robots d'indexation peuvent en déclencher d'autres.
 
 ---
 

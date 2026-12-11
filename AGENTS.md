@@ -18,18 +18,45 @@ Règles qui changent ma façon de travailler (usage de l'IA) :
 ### Stack
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind 4 (via `@tailwindcss/turbopack`).
 - Le style est surtout dans des fichiers CSS (un par composant) dans `styles/`.
-- Les données viennent de l'API Hyrule Compendium. `script/fetch-items.mts` les télécharge dans `public/data/botw.json` et `public/data/totk.json` (avec un `slug` par objet, calculé par `data/slug.ts`).
+- Les données viennent de l'API Hyrule Compendium, appelée côté serveur par `data/api.ts` (cache `'use cache'`). Chaque objet reçoit `game` et un `slug` (calculé par `data/slug.ts`). Détail des appels et des choix : `docs/CHOIX_TECHNIQUES.md`.
+- `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés par l'application (gardés pour l'historique).
 
 ### Structure
-- `app/` : pages (`/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`, `not-found`).
-- `components/` : composants réutilisables. `types/` : types TypeScript. `data/` : chargement des données et slug.
+- `app/` : pages (`/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`, `not-found`) et `app/encyclopedia/error.tsx`.
+- `components/` : composants réutilisables. `types/` : types TypeScript. `data/` : appels API (`api.ts`) et slug.
+
+### Documents du projet : un sujet = un seul fichier
+
+Chaque information vit à **un seul endroit**. Les autres fichiers la citent en une phrase et renvoient vers lui, sans la recopier.
+
+| Fichier | Contient | Ne contient pas |
+|---|---|---|
+| `AGENTS.md` | Règles de travail, stack, structure, carte des documents | État du projet, décisions détaillées |
+| `docs/EVALUATION.md` | Sujet du devoir (ne pas modifier sans demande de Yann) | Notre avancement |
+| `docs/CURRENTS.md` | État : comment reprendre, fait / en cours / à faire, état des exigences du devoir | Raisonnements, comparaisons d'options, détail du code |
+| `docs/CHOIX_TECHNIQUES.md` | Décisions techniques : contexte, options, choix, conséquences, récap des appels API, idées en réserve | Tâches et avancement |
+| `docs/SEO.md` | État du référencement, liste SEO à faire, mesures | Le reste du projet |
+| `docs/MEMORY.md` | Journal bref daté : demandes de Yann et décisions de session, avec renvoi vers le fichier qui les détaille | Tout ce qui est déjà dans un autre fichier |
+| `AI_LOG.md` | Journal de l'usage de l'IA (spécification de Yann, prompt, analyse, vérification) | Plan technique, état du projet |
+| `README.md` | Présentation publique du projet (rendu du devoir) | Notes de travail, choix en discussion |
+
+Règles pour éviter les doublons :
+- **Avant d'écrire**, chercher si l'information existe déjà (`grep` sur le sujet). Si oui, la modifier là-bas, ne pas la recopier ailleurs.
+- **Une décision** s'écrit dans `docs/CHOIX_TECHNIQUES.md` seulement. `CURRENTS.md` et `MEMORY.md` renvoient vers sa section (« voir `docs/CHOIX_TECHNIQUES.md` §2 »).
+- **Un état** (fait, en cours, à faire) s'écrit dans `docs/CURRENTS.md` seulement. Une tâche en cours tient en 1 à 3 lignes ; le détail va dans `CHOIX_TECHNIQUES.md` ou `AI_LOG.md`.
+- **Un constat de test** s'écrit dans `AI_LOG.md` (section 4 de l'entrée concernée). `CURRENTS.md` indique seulement s'il reste des tests à faire.
+- **Un résultat qui change** (par exemple un appel d'API, un score) : corriger l'ancienne valeur partout où elle apparaît (`grep`), ne pas ajouter une phrase « mise à jour » à côté de l'ancienne.
+- **Pas d'historique dans les fichiers d'état** : `CURRENTS.md` et `SEO.md` décrivent le présent. Ce qui est terminé passe en une ligne dans « Fait ». Seul `MEMORY.md` garde le déroulé daté.
+- **Pas de texte barré** (`~~...~~`) ni de décision « en attente » déjà tranchée : supprimer la ligne.
+- **Un document par sujet**, pas de nouveau fichier si un existant convient. Si un nouveau fichier est nécessaire, l'ajouter au tableau ci-dessus.
+- En fin de tâche, relire les fichiers touchés : une même information ne doit pas apparaître dans deux d'entre eux.
 
 ### Conventions de travail
 - Répondre et commenter en français.
 - Faire des changements ciblés, sans refactorer ce qui n'est pas demandé.
 - Branche de travail : `dev` (`main` sert à la mise en ligne). Ne commiter que sur demande.
-- Avant de reprendre le travail, lire `docs/CURRENTS.md` (à faire, en cours, comment reprendre), `docs/SEO.md` (état du SEO) et `docs/EVALUATION.md` (règles du devoir).
-- **Mise à jour de `docs/CURRENTS.md`** : dès qu'une modification change l'état du projet (tâche terminée, nouvelle tâche, travail en cours, changement de procédure pour reprendre le projet), mettre à jour `docs/CURRENTS.md` dans la foulée, sans attendre la fin de la session. Ne pas le modifier si rien n'a changé dans son contenu. Mettre aussi à jour la date « Dernière mise à jour ».
+- Avant de reprendre le travail, lire `docs/CURRENTS.md` (à faire, en cours, comment reprendre), `docs/SEO.md` (état du SEO) et `docs/EVALUATION.md` (règles du devoir). `docs/CHOIX_TECHNIQUES.md` et `docs/MEMORY.md` se lisent au besoin.
+- **Mise à jour de `docs/CURRENTS.md`** : dès qu'une modification change l'état du projet (tâche terminée, nouvelle tâche, travail en cours, changement de procédure pour reprendre le projet), mettre à jour `docs/CURRENTS.md` dans la foulée, sans attendre la fin de la session. Ne pas le modifier si rien n'a changé dans son contenu. Mettre aussi à jour la date « Dernière mise à jour ». Respecter la répartition du tableau ci-dessus.
 - **Mise à jour de `docs/SEO.md`** : même principe pour le SEO. Dès qu'une modification touche au référencement (métadonnées, `lang`, sitemap, robots, rendu serveur/client, images, données structurées), mettre à jour `docs/SEO.md` (tableau de résumé, liste à faire, historique, date).
 - **Début de chaque session** : commencer par un court résumé de la gestion de mémoire (ce qui est enregistré en mémoire et l'état de `docs/CURRENTS.md`), puis indiquer le pourcentage de contexte **restant** (« Contexte restant : ~X % »). Si le chiffre exact n'est pas disponible, donner une estimation en le précisant.
 

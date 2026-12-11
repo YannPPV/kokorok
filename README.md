@@ -13,7 +13,7 @@ Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et
 | Objectif | Consulter et rechercher les objets des deux jeux : description, lieux, effets, drops. À terme, partager des créations (annoncé « à venir » sur le site). |
 | Public | Joueurs de BOTW et TOTK _(à confirmer / préciser)_ |
 | API | [Hyrule Compendium](https://api.hyrule-compendium.com) v3, publique, sans clé |
-| Endpoints | `GET /v3/compendium/all?game=botw` et `?game=totk` (liste complète d'un jeu) ; `GET /v3/compendium/entry/{nom}/image` (image d'un objet) |
+| Endpoints | `GET /v3/compendium/all?game=botw|totk` (liste complète d'un jeu) ; `GET /v3/compendium/category/{catégorie}?game=botw|totk` (liste d'une catégorie) ; `GET /v3/compendium/entry/{nom}/image` (image d'un objet, chargée par le navigateur) |
 | Parcours principal | Accueil → Encyclopédie → choix du jeu et de la catégorie, filtre par nom → fiche détaillée d'un objet |
 
 > Les modalités du devoir sont résumées dans `docs/EVALUATION.md`.
@@ -22,7 +22,7 @@ Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et
 
 - **Next.js 16** (App Router), **React 19**, **TypeScript**.
 - **Tailwind CSS 4** via `@tailwindcss/turbopack`, complété par des fichiers CSS par composant dans `styles/`.
-- `fetch()` natif.
+- `fetch()` natif côté serveur, avec le cache de Next (`'use cache'`).
 - Hébergement prévu : Vercel.
 
 _Justification du choix CSS : à compléter._
@@ -37,13 +37,7 @@ npm run start    # sert la version compilée
 npm run lint
 ```
 
-Pour rafraîchir les données depuis l'API (réécrit `public/data/botw.json` et `public/data/totk.json`) :
-
-```bash
-node --experimental-strip-types script/fetch-items.mts
-```
-
-Aucune clé d'API n'est nécessaire : il n'y a donc pas de fichier `.env`.
+Les données sont lues directement depuis l'API, mises en cache un jour. Aucune clé d'API n'est nécessaire : il n'y a donc pas de fichier `.env`.
 
 ## 4. Architecture
 
@@ -51,26 +45,31 @@ Aucune clé d'API n'est nécessaire : il n'y a donc pas de fichier `.env`.
 app/
   page.tsx                          accueil
   about/page.tsx                    à propos (fonctionnalités, FAQ, roadmap)
-  encyclopedia/page.tsx             liste, filtres, pagination
+  encyclopedia/page.tsx             liste (jeu et catégorie lus dans l'adresse)
+  encyclopedia/error.tsx            message d'erreur si l'API est indisponible
   encyclopedia/[game]/[slug]/       fiche détaillée (page.tsx + loading.tsx)
   mentions-legales/page.tsx         mentions légales
   not-found.tsx                     page 404
-components/                         Navbar, Footer, ItemCard, gameSelection, buttonCategory,
-                                    detailArray, detailProperties, itemDetailDLC
+components/                         Navbar, Footer, ItemCard, EncyclopediaList (recherche, pagination),
+                                    gameSelection, buttonCategory, detailArray, detailProperties,
+                                    itemDetailDLC
 data/
-  item.tsx                          chargement du JSON d'un jeu
+  api.ts                            appels à l'API (avec cache) et ajout de `game` et `slug`
   slug.ts                           génération des slugs
-script/fetch-items.mts              récupération des données depuis l'API
 styles/                             un fichier CSS par composant ou page
 types/                              types des objets de l'API et props
-public/data/                        botw.json, totk.json
 ```
+
+Fichiers gardés mais non utilisés : `data/item.tsx`, `script/fetch-items.mts` et `public/data/*.json` (lecture d'un JSON local, avant la migration vers l'API).
 
 ### Flux de données
 
-1. `script/fetch-items.mts` appelle l'API pour chaque jeu, ajoute `game` et `slug` à chaque objet, puis écrit un JSON statique dans `public/data/`.
-2. Les pages de l'encyclopédie chargent ce JSON dans le navigateur (`data/item.tsx`) puis filtrent, trient et paginent côté client.
-3. Les images des objets sont servies directement par l'API.
+1. `data/api.ts` appelle l'API côté serveur (`all` ou `category`), ajoute `game` et `slug` à chaque objet et met le résultat en cache.
+2. La page de l'encyclopédie lit le jeu et la catégorie dans l'adresse, puis `EncyclopediaList` (composant client) gère la recherche par nom et la pagination.
+3. La fiche est pré-générée au build (`generateStaticParams`) à partir de la liste en cache.
+4. Les images des objets sont servies directement par l'API.
+
+Les raisons de ces choix sont dans `docs/CHOIX_TECHNIQUES.md`.
 
 ### Types
 
@@ -97,10 +96,10 @@ Le suivi SEO est dans `docs/SEO.md`.
 
 ## 8. Limites connues
 
-- Un seul endpoint de l'API est appelé (`/compendium/all`), par le script et non par l'application.
-- Les pages de l'encyclopédie sont des composants clients qui chargent le JSON dans le navigateur.
-- Pas encore de `error.tsx`.
-- `npm run lint` signale 1 erreur (`setState` dans un `useEffect`, `app/encyclopedia/page.tsx`) et 3 avertissements (`<img>` au lieu de `next/image`).
+- Deux endpoints de l'API sont appelés (`all` et `category`) ; le sujet en demande trois.
+- La liste est rendue à la demande (elle lit l'adresse) ; seules les fiches sont pré-générées.
+- Une fiche inconnue affiche la page 404 avec le code HTTP 200.
+- `npm run lint` : 0 erreur, 3 avertissements (`<img>` au lieu de `next/image`).
 
 ## 9. Démarche
 
