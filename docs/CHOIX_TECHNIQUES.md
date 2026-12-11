@@ -1,6 +1,6 @@
 # CHOIX TECHNIQUES — options étudiées et décisions
 
-Dernière mise à jour : 2026-12-11 (nettoyage des doublons)
+Dernière mise à jour : 2026-12-11 (3e endpoint : régions de BOTW)
 
 Ce fichier garde les choix techniques du projet : les options comparées, ce qui a été décidé, et pourquoi. Les décisions sont prises par Yann. Les tâches restent dans `docs/CURRENTS.md`, les notes de conversation dans `docs/MEMORY.md`, et les spécifications de chaque génération de code dans `AI_LOG.md` (voir la répartition dans `AGENTS.md`).
 
@@ -74,7 +74,18 @@ Les deux renvoient `{ data: [...] }`. Les 5 catégories sont identiques dans les
 **Endpoint `entry` (détail d'un objet) : non utilisé pour l'instant.**
 - Il renvoie les mêmes données que la liste, donc un appel en plus n'apporterait rien à la fiche.
 - Il n'accepte pas notre slug : `entry/hylian-shroom` donne 404, `entry/hylian%20shroom` donne 200, `entry/165` (id) donne 200. `slugify` perd de l'information (tirets, apostrophes, `+`), donc on ne peut pas reconstruire le nom depuis le slug.
-- Conséquence assumée : **l'exigence « au moins 3 endpoints d'une même API » du devoir n'est pas remplie** avec 2 endpoints. Décision de Yann (2026-12-10) : on reste à 2, et on cherchera un troisième plus tard (par exemple `entry` avec un vrai usage, si on en trouve un). Aucun autre endpoint public n'a été trouvé (`/v3/`, `/compendium/master`, `/compendium/category` sans nom donnent 404), sans documentation officielle consultée.
+- Conséquence : `entry` n'apporte rien à la fiche, donc il reste inutilisé. Le 3e endpoint exigé par le devoir vient des régions (voir ci-dessous).
+
+**3e endpoint : les régions de BOTW** (décision de Yann, 2026-12-11).
+- L'API a un second jeu d'endpoints, hors `compendium` : `GET /v3/regions/all` (15 régions) et `GET /v3/regions/{nom}` (200 pour `lanayru`). Chaque région a `name`, `shrines` et `dlc_shrines` (`name`, `puzzle`) et `settlements` (liste de noms). Vérifié le 2026-12-11.
+- Choix : **une page à part**, sans lien avec les objets de l'encyclopédie. Adresse, contenu et comportement responsive : à fixer dans la spécification de `AI_LOG.md`, entrée 3.
+- Pourquoi à part : les `common_locations` des objets (« Hyrule Field », « West Necluda ») ne portent pas les mêmes noms que les régions (`lanayru`, `central`…). Les relier demanderait une table de correspondance écrite à la main.
+- Contenu réel (vérifié le 2026-12-11 sur les 15 régions) : seulement ces 4 champs, rien d'autre. Pas de description, d'image, de coordonnées ni de quêtes secondaires, et aucun lien avec les objets. `regions/{nom}` renvoie les mêmes champs que `regions/all`, pour une seule région : il n'apporte pas de données en plus.
+  - `shrines` et `dlc_shrines` : des sanctuaires. Leur `puzzle` est le nom de l'épreuve ou de la quête du sanctuaire (`magnesis trial`, `twin memories`…), en anglais. Plusieurs régions n'ont aucun `dlc_shrines`.
+  - `settlements` : 9 villages au total (`kakariko village`, `goron city`…), de simples noms sans détail ; 8 régions sur 15 n'en ont aucun.
+  - Une image de région devrait venir de Yann (carte de BOTW) : vérifier les droits.
+- Limite : BOTW seulement. `regions/all?game=totk` renvoie une erreur 500 et le paramètre `game` est ignoré. La page doit donc dire qu'elle ne couvre que BOTW.
+- Pas encore tranché : utiliser seulement `regions/all` (3 endpoints, suffisant pour le devoir ; recommandé car `regions/{nom}` n'ajoute pas de données) ou aussi `regions/{nom}` pour une fiche de région (route dynamique en plus, justifiée seulement par la navigation).
 
 **Retrouver un objet depuis l'URL `/encyclopedia/[game]/[slug]`.**
 - Le jeu vient de l'URL. Il est nécessaire : 274 slugs existent dans les deux jeux.
@@ -114,7 +125,7 @@ Parcours :
 
 Si l'API est en panne : message d'erreur (`error.tsx`), sans repli sur le JSON local. Une panne pendant `npm run build` fait échouer le build.
 
-Non utilisé : `/compendium/entry/{nom ou id}`. L'exigence « 3 endpoints » du devoir reste donc non remplie (décision de Yann, à revoir plus tard).
+Non utilisé : `/compendium/entry/{nom ou id}`. Prévu mais pas codé : `/regions/all` (3e endpoint, voir §2).
 
 Vérifié : les trois endpoints répondent en 200 (2026-12-10) ; le build passe avec l'API en marche ; une URL d'API cassée lève l'erreur côté serveur (essai en dev). Non testés : la panne de l'API pendant `npm run build`, et l'expiration du cache `days`. Les tests de l'interface sont dans `AI_LOG.md`, entrée 1.
 

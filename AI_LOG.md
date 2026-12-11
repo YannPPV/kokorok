@@ -148,6 +148,36 @@ Trois fichiers modifiés, tous remis à l'état du dernier commit le 2026-12-11.
 
 Pour reprendre : appliquer ces changements, puis `npm run build`, puis vider `.next` et relancer `next dev` (le serveur de dev avait servi un CSS Tailwind périmé), puis faire les tests de la section 4.
 
+## Entrée 3 : Page des régions de BOTW (3e endpoint de l'API)
+
+> Entrée ouverte le 2026-12-11. **La spécification (section 1) est à rédiger par Yann avant tout code.** Rien n'est codé pour l'instant.
+>
+> Contexte (voir `docs/CHOIX_TECHNIQUES.md` §2) : l'API propose `GET /v3/regions/all` (15 régions de BOTW : sanctuaires, sanctuaires du DLC, villages) et `GET /v3/regions/{nom}`. Yann a validé une page à part, sans lien avec les objets de l'encyclopédie.
+
+### 1. Spécification (rédigée avant le prompt)
+- **Objectif** :
+- **Comportement responsive** :
+  - Petit écran :
+  - Moyen écran :
+  - Grand écran :
+  - Justification des seuils :
+- **Contraintes** (accessibilité, performance, sémantique, typage) :
+- **Critères d'acceptation** :
+
+### 2. Prompt
+> (à remplir après la spécification)
+
+### 3. Analyse du résultat
+| Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
+| --- | --- | --- |
+|  |  |  |
+
+### 4. Vérification
+- [ ] Testé à 320px, 768px, 1280px
+- [ ] Testé au clavier
+- [ ] Testé avec agrandissement à 200 %
+- [ ] `npm run build` sans erreur
+
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
 
 ## Entrée N : [composant / fonctionnalité]

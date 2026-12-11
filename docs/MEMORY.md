@@ -1,6 +1,6 @@
 # MEMORY — journal des conversations
 
-Dernière mise à jour : 2026-12-11 (nettoyage des documents)
+Dernière mise à jour : 2026-12-11 (choix du 3e endpoint)
 
 Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions avec l'agent IA. Il ne recopie pas le contenu des autres fichiers, il renvoie vers eux (répartition dans `AGENTS.md`). Les tâches sont dans `docs/CURRENTS.md`, les décisions détaillées dans `docs/CHOIX_TECHNIQUES.md`, les tests dans `AI_LOG.md`.
 
@@ -20,4 +20,5 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Entrée 2 (grille Tailwind)** : code annulé à la demande de Yann, à rejouer sur un autre PC depuis `AI_LOG.md`.
 - **Mises en forme d'`AI_LOG.md`** : toute la mise en forme de l'entrée 1 (orthographe, reformulations) a été faite à la demande de Yann.
 - **Nettoyage des documents** : doublons supprimés entre `CURRENTS`, `CHOIX_TECHNIQUES`, `MEMORY`, `README` ; règles anti-doublon ajoutées à `AGENTS.md`.
+- **3e endpoint** : Yann valide une page à part pour les régions de BOTW (`/v3/regions/all`), sans lien avec les objets. Entrée 3 ouverte dans `AI_LOG.md`, spécification à écrire par Yann (`docs/CHOIX_TECHNIQUES.md` §2).
 - **Remarque** : le pourcentage de contexte donné en début de session est une estimation ; la ligne de statut de Yann fait foi.

@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-11 (migration API terminée et testée, entrée 1 d'`AI_LOG.md` terminée ; reste le responsive)
+Dernière mise à jour : 2026-12-11 (3e endpoint : page des régions de BOTW validée, entrée 3 d'`AI_LOG.md` ouverte ; reste le responsive)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -27,6 +27,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## En cours
 
+- **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
 - **Grille responsive en Tailwind** : annulée, à reprendre plus tard sur un autre PC. La spécification et le code à rejouer sont dans `AI_LOG.md`, entrée 2, section 5. Le code actuel est la grille CSS d'origine (5/4/3/2 colonnes, seuils 1100/860/420 px), jamais testée.
 
 ## À faire
@@ -42,13 +43,13 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 | Exigence | État | Constat |
 |---|---|---|
 | Mise en page qui change de structure sur au moins 2 supports | ⚠️ à tester | Grille CSS d'origine jamais testée ; grille Tailwind annulée (voir « En cours »). |
-| Au moins 3 endpoints d'une même API exploités | ⚠️ 2 sur 3 | `all` et `category` (`data/api.ts`). Le 3e (`entry`) est repoussé : voir `docs/CHOIX_TECHNIQUES.md` §2. |
+| Au moins 3 endpoints d'une même API exploités | ⚠️ 2 sur 3 | `all` et `category` (`data/api.ts`). Le 3e sera `regions/all` (page des régions de BOTW) : voir « En cours » et `docs/CHOIX_TECHNIQUES.md` §2. |
 | Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`. |
 | Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
 | `npm run build` sans erreur | ✅ | Relancé le 2026-12-11. |
 | Déploiement Vercel public | ⚠️ | Projet Vercel branché sur `main` (selon Yann), qui ne contient que le commit initial : le site en ligne n'est pas le vrai site. URL à noter ici. |
-| `AI_LOG.md`, 3 entrées minimum | ⚠️ | 1 entrée terminée (API), l'entrée 2 (responsive) est à reprendre. Une 3e est possible avec `next/image`. |
+| `AI_LOG.md`, 3 entrées minimum | ⚠️ | 1 entrée terminée (API) ; entrée 2 (responsive) à reprendre ; entrée 3 (régions) ouverte, spécification à écrire. `next/image` reste possible comme 4e. |
 
 Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
 
