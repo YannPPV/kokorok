@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ButtonCategoryType } from "../types/button";
 import "../styles/ButtonCategory.css";
 
@@ -6,27 +7,24 @@ function ButtonCategory(
 ) {
   return (
     <>
-      <button
+      <Link
         className="button-category"
-        value={''}
-        onClick={(e) => button.setSelectCategorie(e.currentTarget.value)}
-        aria-pressed={button.selectCategorie === ''}
+        href={`/encyclopedia?game=${button.selectGame}`}
+        aria-current={button.selectCategorie === '' ? 'page' : undefined}
       >
         All
-      </button>
+      </Link>
 
       {button.categories.map((categorie) => (
         <span className="button-category__item" key={categorie}>
-          <button
+          <Link
             className="button-category"
-            value={categorie}
-            id={categorie}
-            onClick={(e) => button.setSelectCategorie(e.currentTarget.value)}
-            aria-pressed={button.selectCategorie === categorie}
+            data-category={categorie}
+            href={`/encyclopedia?game=${button.selectGame}&category=${categorie}`}
+            aria-current={button.selectCategorie === categorie ? 'page' : undefined}
           >
-            {' '}
             {categorie}
-          </button>
+          </Link>
         </span>
       ))}
     </>

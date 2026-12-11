@@ -10,7 +10,7 @@ Chaque choix suit le même plan : contexte, options, décision, conséquences.
 
 ## 1. Source des données : API Hyrule Compendium au lieu du JSON local
 
-**Date :** 2026-12-10 — **Statut :** décidé (mise en œuvre non commencée)
+**Date :** 2026-12-10 — **Statut :** décidé et codé le 2026-12-11 (`data/api.ts`)
 
 ### Contexte
 - Aujourd'hui, `data/item.tsx` lit `public/data/botw.json` et `totk.json` avec `fetch('/data/${game}.json')`, côté client, dans des `useEffect`.
@@ -104,7 +104,7 @@ Points à vérifier au moment de coder :
 
 ## 3. Récapitulatif des appels API
 
-**Date :** 2026-12-10 — **Statut :** décidé, rien n'est encore codé
+**Date :** 2026-12-10 — **Statut :** décidé et codé le 2026-12-11
 
 Base : `https://api.hyrule-compendium.com/v3`
 
@@ -124,13 +124,15 @@ Si l'API est en panne : message d'erreur (`error.tsx`), sans repli sur le JSON l
 
 Non utilisé : `/compendium/entry/{nom ou id}`. L'exigence « 3 endpoints » du devoir reste donc non remplie (décision de Yann, à revoir plus tard).
 
-Testé le 2026-12-10 : les trois endpoints répondent en 200. Pas encore testé : le fonctionnement du cache et la panne au build, qui ne peuvent l'être qu'une fois le code écrit.
+Testé le 2026-12-10 : les trois endpoints répondent en 200. Après le code (2026-12-11) : le build passe avec l'API en marche ; une URL d'API cassée lève bien l'erreur côté serveur (essai en dev). Non testés : la panne de l'API pendant `npm run build`, et l'expiration du cache `days`.
+
+**Écart constaté au codage (2026-12-11) :** la liste de l'encyclopédie lit `searchParams` (jeu et catégorie dans l'adresse), donc elle est rendue à la demande avec une coque statique, et non pré-générée au build. Seules les fiches (`generateStaticParams`, 898 pages) sont pré-générées. Une fiche inconnue affiche la 404 avec le code HTTP 200 (flux dû à `loading.tsx`).
 
 ---
 
 ## 4. Structure du code pour l'option B
 
-**Date :** 2026-12-11 — **Statut :** validé par Yann, pas encore codé
+**Date :** 2026-12-11 — **Statut :** validé par Yann et codé le 2026-12-11
 
 Décisions :
 - `app/encyclopedia/page.tsx` devient un composant **serveur** qui lit `game` et `category` dans l'adresse. La recherche par nom et la pagination vont dans un composant **client** (`components/EncyclopediaList.tsx`) qui reçoit la liste.

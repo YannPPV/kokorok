@@ -1,6 +1,6 @@
 # MEMORY — notes des conversations
 
-Dernière mise à jour : 2026-12-11
+Dernière mise à jour : 2026-12-11 (code de la migration API écrit)
 
 Ce fichier garde ce qui a été décidé ou analysé pendant les conversations avec l'agent IA, pour pouvoir reprendre sans tout réexpliquer. Les tâches et leur état restent dans `docs/CURRENTS.md`.
 
@@ -40,9 +40,13 @@ Ce fichier garde ce qui a été décidé ou analysé pendant les conversations a
 - **2026-12-11** : ancien code non mis en commentaire, commentaire explicatif en haut des fichiers devenus inutiles ; bouton « Retour » de la fiche repoussé ; performance = cache, mesurée une fois en ligne ; message d'erreur voulu par Yann (formulation en discussion).
 - **2026-12-11 — plan des fichiers validé** (détail dans `docs/CURRENTS.md`, section « En cours ») : page serveur + composant client de liste, filtres en `<Link>`, `error.tsx`, fiche serveur, `<h3>` en `<h2>`, `role="toolbar"` en `role="group"`. Pas de code écrit. Yann dira « code » pour lancer.
 - **2026-12-11 — `next/image` en réserve** : décidé de ne pas l'inclure maintenant ; informations complètes dans `docs/CURRENTS.md`, section « En réserve ». Images mesurées : 280 × 280 px PNG (8 sur 898 testées), un seul hôte. Limites Vercel Hobby : 5 000 transformations par mois, 402 au-delà.
-- **Écrits de la session** : toutes les mises en forme de l'Entrée 2 d'`AI_LOG.md` (orthographe corrigée, phrases reformulées) l'ont été à la demande de Yann.
+- **Écrits de la session** : toutes les mises en forme de l'Entrée 1 d'`AI_LOG.md` (orthographe corrigée, phrases reformulées) l'ont été à la demande de Yann.
 - (Ancienne question) Ajouter les endpoints `entry` / `category` dans ce travail, ou seulement `all` ?
 - Si l'API échoue : message d'erreur, ou repli sur le JSON local ?
 
 ### Avancement
-- Explication des problèmes donnée à Yann. Spécification dans `AI_LOG.md` : **pas encore écrite**. Aucun code modifié pour cette tâche.
+- **2026-12-11 : code écrit** (non commité). Fichiers : `data/api.ts`, `components/EncyclopediaList.tsx`, `app/encyclopedia/error.tsx` (nouveaux) ; `app/encyclopedia/page.tsx`, fiche `[game]/[slug]/page.tsx`, `buttonCategory.tsx`, `gameSelection.tsx`, `ItemCard.tsx`, `types/*`, deux CSS (modifiés) ; `data/item.tsx` et `script/fetch-items.mts` (commentaire en haut). `npm run lint` : 0 erreur ; `npm run build` : OK.
+- Testé par l'agent avec `curl` seulement : filtres, valeurs inconnues, fiche existante, fiche inconnue (404 avec HTTP 200). **Non testé** : clavier, rendu visuel des liens, responsive, message d'erreur dans le navigateur.
+- Écarts : liste rendue à la demande (lit `searchParams`) ; `error.tsx` reçoit `retry` et non `reset` dans cette version de Next.
+- **Pour reprendre** : Yann complète l'entrée 1 d'`AI_LOG.md` (prompt, décisions conservé/corrigé/rejeté, tests réels). Ensuite : tests dans le navigateur, commit séparé « passage à l'API », puis entrée 2 (grille Tailwind, code à rejouer depuis `AI_LOG.md`, section 5). Le 3e endpoint du devoir reste à trouver.
+- Anecdote de session : le pourcentage de contexte donné en début de session était une estimation, pas une mesure (la ligne de statut de Yann fait foi).

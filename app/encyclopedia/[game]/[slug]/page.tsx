@@ -1,13 +1,11 @@
-'use client'
-import { useEffect, useState, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import DetailArray from '@/components/detailArray';
 import DetailProperties from '@/components/detailProperties';
 import ItemDetailDLC from '@/components/itemDetailDLC';
-import items from '@/data/item';
+import { games, getItemsByGame } from '@/data/api';
 import type { Item } from '@/types/items';
-import NotFound from '@/app/not-found';
 import '@/styles/ItemDetail.css';
 
 function DetailsItem({ item }: { item: Item }) {
@@ -56,45 +54,39 @@ function DetailsItem({ item }: { item: Item }) {
   return <ul className="item-detail__rows"> {details} </ul>;
 }
 
-function ItemDetail() {
-  const { game, slug } = useParams();
-  const [gameItems, setGameItems] = useState<Item[]>([]);
-  const [loading, setLoading] = useState(true);
+// Pré-génère au build une fiche par objet, pour les deux jeux.
+export async function generateStaticParams() {
+  const lists = await Promise.all(games.map((game) => getItemsByGame(game)));
+  return lists.flat().map((item) => ({ game: item.game, slug: item.slug }));
+}
 
-  useEffect(() => {
-    async function renderItem() {
-      setLoading(true);
-      if (game === undefined || (game !== 'totk' && game !== 'botw')) {
-        setLoading(false);
-      } else {
-        const Allitems = await items(game);
-        setGameItems(Allitems);
-        setLoading(false);
-      }
-    }
-    renderItem();
-  }, [game]);
-  const item: Item | undefined = gameItems.find((elt) => elt.slug === slug);
-  if (item === undefined && loading === false) {
-    return <NotFound />;
-  } else if (item === undefined) {
-    return (
-      loading === true && <p className="encyclopedia__loading"> Loading... </p>
-    );
-  } else {
-    return (
-      <main className="item-detail">
-        <h1 className="item-detail__title">{item.name}</h1>
-        <div className="item-detail__frame">
-          <img className="item-detail__img" src={item.image} alt={item.name} />
-        </div>
-        <section className="item-detail__content">
-          <DetailsItem item={item} />
-        </section>
-        <Link className="item-detail__back" href={'/encyclopedia'}> Back </Link>
-      </main>
-    );
+async function ItemDetail({
+  params,
+}: {
+  params: Promise<{ game: string; slug: string }>;
+}) {
+  const { game, slug } = await params;
+  const selectGame = games.find((elt) => elt === game);
+  if (selectGame === undefined) {
+    notFound();
   }
+  const gameItems = await getItemsByGame(selectGame);
+  const item = gameItems.find((elt) => elt.slug === slug);
+  if (item === undefined) {
+    notFound();
+  }
+  return (
+    <main className="item-detail">
+      <h1 className="item-detail__title">{item.name}</h1>
+      <div className="item-detail__frame">
+        <img className="item-detail__img" src={item.image} alt={item.name} />
+      </div>
+      <section className="item-detail__content">
+        <DetailsItem item={item} />
+      </section>
+      <Link className="item-detail__back" href={'/encyclopedia'}> Back </Link>
+    </main>
+  );
 }
 
 export default ItemDetail;

@@ -1,11 +1,13 @@
+import type { Category, Game } from './items';
+
 export type ButtonCategoryType = {
-  categories: string[];
-  setSelectCategorie: React.Dispatch<React.SetStateAction<string>>;
-  selectCategorie: string;
+  categories: Category[];
+  selectCategorie: Category | '';
+  selectGame: Game;
 };
 
 export type ButtonGameSelectionType = {
-  games: string[];
-  selectGame: string;
-  setSelectGame: React.Dispatch<React.SetStateAction<string>>
+  games: Game[];
+  selectGame: Game;
+  selectCategorie: Category | '';
 };

@@ -1,85 +1,48 @@
-'use client'
-import { useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import ButtonCategory from '@/components/buttonCategory';
+import EncyclopediaList from '@/components/EncyclopediaList';
 import GameSelection from '@/components/gameSelection';
-import ItemCard from '@/components/ItemCard';
-import items from '@/data/item';
+import {
+  categories,
+  games,
+  getItemsByCategory,
+  getItemsByGame,
+} from '@/data/api';
 import '@/styles/Encyclopedia.css';
-import type { Item } from '@/types/items';
+import type { Category, Game } from '@/types/items';
 
-function Encyclopedia() {
-  const [gameItems, setGameItems] = useState<Item[]>([]);
-  const [inputFilter, setInputFilter] = useState('');
-  const [selectGame, setSelectGame] = useState('botw');
-  const [selectCategorie, setSelectCategorie] = useState('');
-  const [numPage, setNumPage] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const games = ['botw', 'totk'];
-  const nbItems = 20;
-  const categories = [
-    'creatures',
-    'equipment',
-    'materials',
-    'monsters',
-    'treasure',
-  ];
+type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
-  useEffect(() => {
-    async function setItems() {
-      setLoading(true);
-      const Allitems = await items(selectGame);
-      setGameItems(Allitems);
-      setLoading(false);
-    }
-    setItems();
-  }, [selectGame]);
+// Valide les valeurs de l'adresse : une valeur inconnue donne le choix par défaut.
+function toGame(value: string | string[] | undefined): Game {
+  return games.find((game) => game === value) ?? 'botw';
+}
 
-  useEffect(() => {
-    setNumPage(1);
-  }, [selectCategorie, selectGame, inputFilter]);
+function toCategory(value: string | string[] | undefined): Category | '' {
+  return categories.find((category) => category === value) ?? '';
+}
 
-  const itemsSort = gameItems
-    .filter((item) =>
-      item.name
-        .toLocaleLowerCase()
-        .includes(inputFilter.toLocaleLowerCase().trim()),
-    )
-    .filter((item) => item.category.includes(selectCategorie));
+async function EncyclopediaContent({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  const params = await searchParams;
+  const selectGame = toGame(params.game);
+  const selectCategorie = toCategory(params.category);
 
-  const maxPage = Math.ceil(itemsSort.length / nbItems);
+  const items =
+    selectCategorie === ''
+      ? await getItemsByGame(selectGame)
+      : await getItemsByCategory(selectGame, selectCategorie);
+
   return (
-    <main className="encyclopedia">
-      <p className="encyclopedia__label">Item catalog · {itemsSort.length} entries</p>
-      <h1 className="encyclopedia__title">The Encyclopedia of Hyrule</h1>
-
-      {loading === true && <p className="encyclopedia__loading"> Loading... </p>}
-
-      <div className="encyclopedia__search">
-        <svg
-          className="encyclopedia__search-icon"
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M13 13 L17.5 17.5" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
-        <input
-          id="item-search"
-          className="encyclopedia__input"
-          aria-label="Search items by name"
-          value={inputFilter}
-          onChange={(e) => setInputFilter(e.target.value)}
-        />
-      </div>
-
-      <div className="encyclopedia__categories" role="toolbar" aria-label="Category">
+    <>
+      <div className="encyclopedia__categories" role="group" aria-label="Category">
         <ButtonCategory
           categories={categories}
-          setSelectCategorie={setSelectCategorie}
           selectCategorie={selectCategorie}
+          selectGame={selectGame}
         />
       </div>
 
@@ -87,32 +50,24 @@ function Encyclopedia() {
         <GameSelection
           games={games}
           selectGame={selectGame}
-          setSelectGame={setSelectGame}
+          selectCategorie={selectCategorie}
         />
       </div>
 
-      <div className="encyclopedia__grid">
-        {itemsSort
-          .slice((numPage - 1) * nbItems, (numPage - 1) * nbItems + nbItems)
-          .map((item) => (
-            <ItemCard item={item} key={item.slug} />
-          ))}
-      </div>
+      <EncyclopediaList items={items} key={`${selectGame}-${selectCategorie}`} />
+    </>
+  );
+}
 
-      <nav className="encyclopedia__pages" aria-label="Pages">
-        {numPage > 1 && (
-          <button className="encyclopedia__page-btn" aria-label="Previous page" onClick={() => setNumPage(numPage - 1)}> {'<'} </button>
-        )}
-        <span className="encyclopedia__status" aria-live="polite">
-          {loading === false &&
-            (itemsSort.length === 0
-              ? 'There is nothing here, try another research'
-              : `${numPage} / ${maxPage}`)}
-        </span>
-        {numPage < maxPage && (
-          <button className="encyclopedia__page-btn" aria-label="Next page" onClick={() => setNumPage(numPage + 1)}>{'>'} </button>
-        )}
-      </nav>
+function Encyclopedia({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <main className="encyclopedia">
+      <h1 className="encyclopedia__title">The Encyclopedia of Hyrule</h1>
+      <Suspense
+        fallback={<p className="encyclopedia__loading"> Loading... </p>}
+      >
+        <EncyclopediaContent searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 }
