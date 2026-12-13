@@ -90,6 +90,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
   - « sur mobile il faudrait mettre les noms des pages en dessous des bouton dans la navbar » (seuil retenu au départ : moins de 768 px, corrigé ensuite, voir ci-dessous).
   - 404, performance, sémantique, autres critères d'acceptation : non précisés avant le code.
 - **Correction demandée après les tests (2026-12-13, reformulée à ma demande)** : sous 1280 px, les noms des pages doivent rester affichés dans la navbar. Sans cela, sur tablette, où le survol n'existe pas, on ne peut jamais les voir.
+- **Mise à jour de la spécification (2026-12-14, reformulée)** : boutons de la navbar et des catégories grands à partir de 768 px, réduits en dessous.
 - **Critères d'acceptation** :
   - Il n'y a aucun scroll horizontal.
   - Sur la dernière page de pagination, s'il reste moins de 12 items, elle affiche les derniers restants.

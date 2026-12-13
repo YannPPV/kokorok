@@ -1,25 +1,29 @@
 import Link from 'next/link'
 import '@/styles/About.css'
 
+// Classes répétées sur les 5 questions de la FAQ.
+const QUESTION = 'about__q px-[18px] py-0 text-[17px] md:px-[24px] md:text-[19px]'
+const ANSWER = 'about__a px-[18px] pt-0 pb-[18px] text-[16px] md:px-[24px] md:pb-[24px] md:text-[18px]'
+
 function About() {
   return (
-    <main className="about">
+    <main className="about px-[16px] pb-[64px] md:px-[40px] md:pb-[100px]">
       {/* En-tête */}
-      <div className="about__head">
+      <div className="about__head mt-[28px] mb-[20px] md:mt-[44px] md:mb-[30px]">
         <p className="label">About &amp; FAQ</p>
         <h1 className="page-title">About kokorok</h1>
       </div>
 
       {/* Introduction */}
-      <section className="about__intro panel panel--glow grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:gap-12" aria-label="Introduction">
+      <section className="about__intro panel panel--glow px-[20px] py-[28px] md:px-[54px] md:py-[48px] grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:gap-12" aria-label="Introduction">
         <div className="about__intro-text">
-          <p className="about__entry">
+          <p className="about__entry text-[22px] md:text-[27px]">
             A community fan site for Breath of the Wild and Tears of the Kingdom players: look up items, trade with
             other players and, soon, share your creations.
           </p>
           <p className="about__muted">kokorok is a student project, built by fans for fans.</p>
         </div>
-        <svg className="about__rune" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <svg className="about__rune max-md:hidden" viewBox="0 0 220 220" fill="none" aria-hidden="true">
           <g className="rune-spin">
             <circle cx="110" cy="110" r="104" stroke="#2A5868" strokeDasharray="2 8" />
           </g>
@@ -31,7 +35,7 @@ function About() {
       </section>
 
       {/* Fonctionnalités */}
-      <section className="about__section" aria-labelledby="about-what">
+      <section className="about__section mt-[48px] md:mt-[68px]" aria-labelledby="about-what">
         <div className="section-head">
           <h2 id="about-what" className="label">What you can do</h2>
         </div>
@@ -79,7 +83,7 @@ function About() {
       </section>
 
       {/* FAQ + feuille de route */}
-      <div className="about__lower grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-8.5">
+      <div className="about__lower mt-[48px] md:mt-[68px] grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-8.5">
         <section aria-labelledby="about-faq">
           <div className="section-head">
             <h2 id="about-faq" className="label">FAQ</h2>
@@ -87,66 +91,66 @@ function About() {
           {/* <details>/<summary> : accordéon natif du navigateur, sans état React. */}
           <div className="about__faq">
             <details className="about__qa panel" open>
-              <summary className="about__q">
+              <summary className={QUESTION}>
                 <span>Do I need an account?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 7.5 L10 12.5 L15 7.5" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <p className="about__a">
+              <p className={ANSWER}>
                 No account is needed for now. You only choose a nickname when you post something. Accounts are planned
                 for a later version.
               </p>
             </details>
             <details className="about__qa panel">
-              <summary className="about__q">
+              <summary className={QUESTION}>
                 <span>Which games are covered?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 7.5 L10 12.5 L15 7.5" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <p className="about__a">
+              <p className={ANSWER}>
                 Breath of the Wild and Tears of the Kingdom. Each item belongs to one game in the Encyclopedia.
               </p>
             </details>
             <details className="about__qa panel">
-              <summary className="about__q">
+              <summary className={QUESTION}>
                 <span>How does a trade work?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 7.5 L10 12.5 L15 7.5" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <p className="about__a">
+              <p className={ANSWER}>
                 Post an offer with the items you give and the items you want. Players contact you on Discord, you agree
                 on the trade, then you swap in game.
               </p>
             </details>
             <details className="about__qa panel">
-              <summary className="about__q">
+              <summary className={QUESTION}>
                 <span>Is this official?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 7.5 L10 12.5 L15 7.5" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <p className="about__a">
+              <p className={ANSWER}>
                 No. kokorok is a fan project. It is not made, approved or supported by Nintendo.
               </p>
             </details>
             <details className="about__qa panel">
-              <summary className="about__q">
+              <summary className={QUESTION}>
                 <span>How do I report a problem?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 7.5 L10 12.5 L15 7.5" stroke="currentColor" strokeWidth="1.8" />
                 </svg>
               </summary>
-              <p className="about__a">
+              <p className={ANSWER}>
                 Use the Report button on a post, or send us a message from the Contact page.
               </p>
             </details>
           </div>
         </section>
 
-        <aside className="about__road panel panel--gold" aria-labelledby="about-road">
+        <aside className="about__road panel panel--gold mt-0 xl:mt-[56px]" aria-labelledby="about-road">
           <h2 id="about-road" className="label about__label--gold">Roadmap</h2>
           <ol className="about__road-list">
             <li>
@@ -166,7 +170,7 @@ function About() {
       </div>
 
       {/* Avertissement */}
-      <section className="about__note" role="note" aria-label="Disclaimer">
+      <section className="about__note mt-[48px] md:mt-[68px]" role="note" aria-label="Disclaimer">
         <svg width="32" height="32" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M8 1.5 L14.5 8 L8 14.5 L1.5 8 Z" stroke="#F29A2E" strokeWidth="1.2" />
           <path d="M8 5 V8.5 M8 10.5 V11" stroke="#F29A2E" strokeWidth="1.4" />

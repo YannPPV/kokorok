@@ -15,15 +15,12 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-width: 136px;
-  min-height: 100px;
   padding: 8px 10px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: rgba(244, 241, 228, 0.75);
   font: 800 13px/1.2 var(--font-body);
-  letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
@@ -31,8 +28,6 @@
 
 .button-category::before {
   content: '';
-  width: 34px;
-  height: 34px;
   background-color: var(--blue);
   -webkit-mask: var(--button-category-icon) center / contain no-repeat;
   mask: var(--button-category-icon) center / contain no-repeat;
@@ -86,24 +81,4 @@
 
 .button-category[data-category='treasure'] {
   --button-category-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'%3E%3Cpath d='M12 22 H44 V44 H12 Z M12 22 C12 14 18 12 28 12 C38 12 44 14 44 22 M12 30 H44 M25 30 V35 H31 V30'/%3E%3C/svg%3E");
-}
-
-/* Sous 1280 px : la barre défile si besoin */
-@media (width < 80rem) {
-  .button-category {
-    flex: 0 0 auto;
-  }
-}
-
-@media (width < 48rem) {
-  .button-category {
-    min-width: 96px;
-    min-height: 84px;
-    letter-spacing: 0.14em;
-  }
-
-  .button-category::before {
-    width: 30px;
-    height: 30px;
-  }
 }

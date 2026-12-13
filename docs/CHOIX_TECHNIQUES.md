@@ -1,6 +1,6 @@
 # CHOIX TECHNIQUES — options étudiées et décisions
 
-Dernière mise à jour : 2026-12-11 (3e endpoint : régions de BOTW)
+Dernière mise à jour : 2026-12-14 (migration du responsive en Tailwind)
 
 Ce fichier garde les choix techniques du projet : les options comparées, ce qui a été décidé, et pourquoi. Les décisions sont prises par Yann. Les tâches restent dans `docs/CURRENTS.md`, les notes de conversation dans `docs/MEMORY.md`, et les spécifications de chaque génération de code dans `AI_LOG.md` (voir la répartition dans `AGENTS.md`).
 
@@ -167,25 +167,45 @@ Décisions :
 
 ---
 
-## 6. Responsive : Tailwind pour les colonnes, CSS à la main pour le reste
+## 6. Responsive : tout ce qui dépend de la largeur en Tailwind
 
 ### Contexte
-Le devoir impose un seul framework CSS ; Yann a demandé de favoriser Tailwind au CSS existant (`AI_LOG.md`, entrée 2).
+Le devoir impose un seul framework CSS. Une première étape a mis les colonnes en Tailwind en laissant le reste en `@media`, ce qui mélange deux façons de faire le responsive.
 
-### Décision
+### Décision (2026-12-14, validée par Yann)
+- Tout ce qui change avec la largeur d'écran est en Tailwind ; les fichiers de `styles/` gardent ce qui ne change pas (couleurs, lueurs, dégradés, animations).
+- Seuils : `md` (768 px) et `xl` (1280 px). Le grand écran commence à `xl` et non à `lg` (1024 px), qui correspond encore à des tablettes.
+- `prefers-reduced-motion` ne dépend pas de la largeur : il reste en CSS.
 - Tailwind est importé dans `styles/global.css` **sans son reset** (`theme.css` et `utilities.css` seulement), pour ne pas changer le style du site.
-- La répartition en colonnes (accueil, à propos, mentions légales, footer, fiche détaillée, grille de l'encyclopédie) est écrite en classes Tailwind dans le JSX. Seuils, les mêmes pour Tailwind et les `@media` : `md` (768 px) et `xl` (1280 px). Le grand écran commence à `xl` et non à `lg` (1024 px), qui correspond encore à des tablettes.
-- Le reste (couleurs, marges, tailles, `@media` en `width < 48rem` ou `width < 80rem`, noms des pages affichés dans la navbar sous 1280 px) reste dans les fichiers de `styles/`.
+- Option écartée : convertir tout le CSS en Tailwind (trop long avant le rendu, dégradés et coins lumineux illisibles en classes).
 
-### Conséquences
-- Les utilitaires Tailwind sont dans une couche CSS ; un CSS écrit à la main hors couche passe toujours devant. Pour un même élément, les colonnes ne sont donc écrites que d'un côté : les `grid-template-columns` et les `@media` correspondants ont été retirés des fichiers CSS.
-- Le CSS Tailwind du serveur de dev peut être périmé après un changement de classes : vider `.next` et relancer.
+### Migrer un fichier
+1. Les classes sans préfixe valent pour le mobile ; `md:` et `xl:` ajoutent les écarts, à l'inverse des `@media (width < …)` actuels.
+2. Pour chaque propriété d'un `@media`, déplacer **aussi** sa valeur de base dans le JSX et la retirer du CSS. Un CSS écrit hors couche passe devant les utilitaires Tailwind : sans ce retrait, la classe ne s'applique pas. Avec ce retrait, aucune couche `@layer` n'est nécessaire.
+3. Sans le reset, les marges par défaut du navigateur (`p`, `h2`, `ul`) restent : les écrire explicitement. Une bordure demande aussi `border-solid`.
+4. Comparer les styles calculés avant et après à 320, 767, 768, 1279 et 1280 px, sur le site compilé.
+
+### Constaté pendant la migration
+- `font: inherit` sur les boutons et champs (`styles/global.css`) passait devant les classes de taille de texte : la règle est dans `@layer base`, et l'ordre `theme, base, utilities` est déclaré en tête du fichier.
+- Quand une règle CSS précise doit garder la propriété (panneau « aucun résultat », lignes de la fiche), Tailwind donne la valeur à une variable (`md:[--row-pad:24px]`) et le CSS la lit.
+- `max-md:` sert seulement quand il n'y a pas de valeur de base à écrire (masquer, pivoter, hériter).
+- Les tailles qui suivent la largeur en continu (`clamp()`, `vw`) restent en CSS : ce ne sont pas des seuils.
+
+Le CSS Tailwind du serveur de dev peut être périmé après un changement de classes : vider `.next` et relancer.
 
 ## 7. Styles communs : des classes dans `styles/shared.css`
 
 - **Contexte** : le panneau, les titres, le badge « Coming soon » et les animations des runes étaient copiés dans plusieurs pages, et le CSS est le premier langage du dépôt.
 - **Choix** : des classes CSS partagées, importées dans `app/layout.tsx` avant le CSS des pages, pour qu'une page puisse les ajuster. Des composants React auraient demandé de changer davantage le JSX.
 - **Conséquence** : les petites différences restent dans le CSS de la page (`.home__soon-badge`, `.legal__label`, `.legal__panel`).
+
+## 8. Polices : `next/font/google`
+
+**Date :** 2026-12-14 — **Statut :** codé à la demande de Yann (correction d'un défaut)
+
+- **Contexte** : les polices étaient chargées par un `@import` dans `styles/global.css`, absent du CSS compilé. Le site utilisait les polices de repli.
+- **Choix** : `next/font/google` dans `app/layout.tsx` (Marcellus et Nunito Sans), exposées en variables CSS lues par `--font-display` et `--font-body`.
+- **Conséquences** : les fichiers sont téléchargés au build et servis par le site, sans requête du navigateur vers Google, avec une police de repli ajustée par Next pour limiter le décalage. Le build a besoin d'accéder à Google Fonts. Vérifié le 2026-12-14 : les `@font-face` sont dans le CSS compilé.
 
 ## Annexe — options de cache de Next 16 avec Cache Components
 

@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-13 (responsive : navbar corrigée, restent quelques tests ; page des régions : spécification à écrire)
+Dernière mise à jour : 2026-12-14 (site déployé ; responsive à tester par Yann ; page des régions : spécification à écrire)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -13,7 +13,7 @@ Répartition des documents : voir le tableau de `AGENTS.md`. Ici : l'état seule
 3. Avant de coder : lire `AGENTS.md` et les guides de `node_modules/next/dist/docs/` (cette version de Next a des changements cassants).
 4. Avant la mise en ligne : `npm run lint` puis `npm run build`.
 
-Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le script `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés.
+Branche de travail : `dev`. La migration du responsive se fait sur `fact/css`, créée à partir de `dev` (essai, à fusionner si Yann le garde). Les données viennent de l'API (`data/api.ts`) ; le script `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés.
 
 ## Fait
 
@@ -24,12 +24,14 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 - Migration vers l'API Hyrule Compendium : codée, testée par Yann (sauf le responsive), entrée 1 d'`AI_LOG.md` terminée. Écarts connus : voir `docs/CHOIX_TECHNIQUES.md` §3.
 - `error.tsx` pour l'encyclopédie.
 - Mise en commun des styles répétés (`docs/CHOIX_TECHNIQUES.md` §7).
+- Polices auto-hébergées avec `next/font`, page active signalée dans la navbar, CSS inutilisé du footer supprimé.
 - README rédigé (reste à compléter, voir plus bas).
+- Migration du responsive vers Tailwind sur `fact/css` : plus aucun `@media` de largeur (à fusionner dans `dev` si Yann la garde).
 
 ## En cours
 
 - **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
-- **Responsive en Tailwind** : codé et en partie testé (`AI_LOG.md`, entrée 2). Seuils harmonisés sur 768 et 1280 px. **Restent à tester** : 320 / 768 / 1280 px (et 767 / 1279 px) et la nouvelle navbar (nom à gauche, boutons centrés). Choix techniques : `docs/CHOIX_TECHNIQUES.md` §6.
+- **Tests du responsive** : **restent à faire** à 320 / 768 / 1280 px (et 767 / 1279 px), avec la nouvelle navbar. Défaut connu : la barre des catégories défile entre 768 et environ 860 px (grands boutons voulus par Yann).
 
 ## À faire
 
@@ -48,8 +50,8 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 | Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`. |
 | Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
-| `npm run build` sans erreur | ✅ | Relancé le 2026-12-11. |
-| Déploiement Vercel public | ⚠️ à vérifier | `dev` fusionnée dans `main` le 2026-12-13. Résultat du déploiement à contrôler dans Vercel, puis noter l'URL ici. |
+| `npm run build` sans erreur | ✅ | Relancé le 2026-12-14. |
+| Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). URL à noter ici. |
 | `AI_LOG.md`, 3 entrées minimum | ⚠️ | 1 entrée terminée (API) ; entrée 2 (responsive) remplie, quelques tests restants ; entrée 3 (régions) ouverte, spécification à écrire. `next/image` reste possible comme 4e. |
 
 Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
@@ -58,7 +60,7 @@ Autre constat : le sujet demande des services dans `lib/`, le projet utilise `da
 
 ### Mise en ligne
 
-- [ ] Vérifier le déploiement Vercel de `main`, puis noter l'URL.
+- [ ] Noter l'URL Vercel ici et dans le README.
 - [ ] Tester le site en ligne : toutes les pages, les fiches des deux jeux, la 404, les images en production.
 - [ ] Vérifier l'accessibilité : contrastes, `alt`, navigation clavier, titres.
 

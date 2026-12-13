@@ -2,7 +2,6 @@
 .home {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 40px 40px 0;
 }
 
 /* ---------- Boutons (.ks-btn) ---------- */
@@ -64,8 +63,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 700px;
-  padding: 96px 40px 120px;
   text-align: center;
   background: radial-gradient(ellipse at 50% 45%, #13303d 0%, var(--abyss) 70%);
 }
@@ -76,9 +73,6 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 780px;
-  height: 780px;
-  transform: translate(-50%, -52%);
   opacity: 0.9;
   pointer-events: none;
 }
@@ -91,9 +85,6 @@
 
 /* Les éléments du héros passent au-dessus de la rune (position: relative). */
 .home__tags {
-  position: absolute;
-  top: 24px;
-  right: 28px;
   display: flex;
   gap: 8px;
 }
@@ -137,7 +128,6 @@
   font-weight: 400;
   font-size: clamp(48px, 7vw, 108px);
   line-height: 1;
-  letter-spacing: 0.12em;
   text-shadow: 0 0 28px rgba(79, 216, 232, 0.35);
 }
 
@@ -154,8 +144,6 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-  margin-top: 48px;
 }
 
 /* ---------- Sections ---------- */
@@ -171,7 +159,6 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 36px;
   line-height: 1.2;
   letter-spacing: 0.03em;
   text-shadow: 0 0 18px rgba(79, 216, 232, 0.3);
@@ -236,7 +223,6 @@
 /* ---------- Encyclopédie (.ksh-enc) ---------- */
 .home__enc {
   align-items: center;
-  padding: 48px 56px;
 }
 
 .home__feat {
@@ -342,7 +328,6 @@
 .home__soon {
   overflow: hidden;
   align-items: center;
-  padding: 48px 56px;
 }
 
 .home__pill {
@@ -372,7 +357,6 @@
    l'espace restant à parts égales, la colonne du milieu prend sa largeur. */
 .home__match {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 18px;
 }
@@ -477,68 +461,6 @@
   50% {
     opacity: 1;
     transform: translateX(3px);
-  }
-}
-
-/* ---------- Responsive ---------- */
-@media (width < 48rem) {
-  .home {
-    padding: 24px 16px 0;
-  }
-
-  .home__hero {
-    min-height: 0;
-    padding: 56px 16px 32px;
-  }
-
-  .home__rune {
-    width: 480px;
-    height: 480px;
-    transform: translate(-50%, -62%);
-  }
-
-  .home__title {
-    letter-spacing: 0.08em;
-  }
-
-  /* Les badges repassent dans le flux, au-dessus du texte (order: -1). */
-  .home__tags {
-    position: relative;
-    top: auto;
-    right: auto;
-    order: -1;
-    justify-content: center;
-    margin-bottom: 20px;
-  }
-
-  .home__actions {
-    flex-direction: column;
-    width: 100%;
-    gap: 12px;
-    margin-top: 28px;
-  }
-
-  .home__btn {
-    width: 100%;
-  }
-
-  .home__h2 {
-    font-size: 28px;
-  }
-
-  .home__enc,
-  .home__soon {
-    padding: 24px 18px;
-  }
-
-  /* Les deux cartes empilées, flèches tournées vers le bas. */
-  .home__match {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: stretch;
-  }
-
-  .home__link {
-    transform: rotate(90deg);
   }
 }
 

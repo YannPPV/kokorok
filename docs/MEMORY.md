@@ -1,6 +1,6 @@
 # MEMORY — journal des conversations
 
-Dernière mise à jour : 2026-12-13
+Dernière mise à jour : 2026-12-14
 
 Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions avec l'agent IA. Il ne recopie pas le contenu des autres fichiers, il renvoie vers eux (répartition dans `AGENTS.md`). Les tâches sont dans `docs/CURRENTS.md`, les décisions détaillées dans `docs/CHOIX_TECHNIQUES.md`, les tests dans `AI_LOG.md`.
 
@@ -32,3 +32,12 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Bloc disparu d'`AI_LOG.md`** (fin de l'entrée 1, début de l'entrée 2) : restauré depuis le dernier commit et l'historique de session.
 - **Demandes de Yann** : remplir l'analyse de l'entrée 2 à partir de ses retours ; dans `AI_LOG.md`, reformuler ses propos en phrases structurées et claires au lieu de les recopier.
 - **Navbar** : noms des pages affichés sous 1280 px (`AI_LOG.md`, entrée 2).
+
+## 2026-12-14 — Nettoyage du CSS, seuils, règle responsive
+
+- **Demande de Yann** : que le TypeScript pèse plus que le CSS sur GitHub. Styles répétés mis en commun, sans entrée d'`AI_LOG.md` à sa demande (nettoyage) : `docs/CHOIX_TECHNIQUES.md` §7.
+- **Seuils** harmonisés sur 768 et 1280 px ; boutons de la navbar et des catégories grands à partir de 768 px.
+- **Règle responsive** validée par Yann : `docs/CHOIX_TECHNIQUES.md` §6. Migration lancée puis arrêtée par Yann avant tout changement, pour passer la main : `docs/CURRENTS.md`, « En cours ».
+- **Migration faite** à la demande de Yann, avec comparaison des styles avant et après : `docs/CHOIX_TECHNIQUES.md` §6. Défauts antérieurs trouvés : `docs/CURRENTS.md`.
+- **Demande de Yann** : retirer la migration Tailwind d'`AI_LOG.md` (les choix restent dans `docs/CHOIX_TECHNIQUES.md` §6). Site déployé.
+- **Demande de Yann** : corriger les polices, la page active de la navbar et le CSS inutilisé du footer (polices : `docs/CHOIX_TECHNIQUES.md` §8).

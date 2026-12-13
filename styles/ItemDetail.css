@@ -9,7 +9,6 @@
   align-items: start;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 32px 80px;
 }
 
 /* Lien retour (.ks-back) */
@@ -20,7 +19,6 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  margin: 28px 0 20px;
   color: var(--blue);
   font-size: 15px;
   font-weight: 700;
@@ -138,7 +136,6 @@
    l'ordre d'affichage sans toucher au JSX.
    Ordre visuel : description (-2), filet du haut (-1), lignes (0), filet du bas (1). */
 .item-detail__rows {
-  --row-pad: 24px;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -187,10 +184,10 @@
   order: -2;
   display: block;
   max-width: 680px;
-  padding: 0 0 34px;
+  padding: 0 0 var(--desc-pad);
   background: none;
   color: var(--blue);
-  font-size: 21px;
+  font-size: var(--desc-size);
   font-style: italic;
   line-height: 1.6;
 }
@@ -216,8 +213,6 @@
    (sinon une valeur très longue élargirait la page). */
 .item-detail__row {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  gap: 20px;
   align-items: baseline;
 }
 
@@ -249,34 +244,4 @@
   font-size: 18px;
   color: var(--white);
   overflow-wrap: anywhere;
-}
-
-@media (width < 48rem) {
-  /* Une seule colonne : retour, image, titre, fiche. */
-  .item-detail {
-    padding: 0 16px 56px;
-  }
-
-  .item-detail__back {
-    margin: 20px 0 12px;
-  }
-
-  .item-detail__frame {
-    margin-bottom: 24px;
-  }
-
-  .item-detail__rows {
-    --row-pad: 12px;
-  }
-
-  .item-detail__rows > .item-detail__row--description {
-    padding-bottom: 24px;
-    font-size: 18px;
-  }
-
-  /* Libellé au-dessus de la valeur. */
-  .item-detail__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
 }

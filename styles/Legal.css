@@ -2,12 +2,8 @@
 .legal {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 40px 100px;
 }
 
-.legal__head {
-  margin: 44px 0 30px;
-}
 
 .legal__label {
   margin-bottom: 10px;
@@ -19,13 +15,7 @@
   color: var(--muted);
 }
 
-.legal__panel {
-  padding: 30px 32px;
-}
 
-.legal__panel--wide {
-  margin-top: 26px;
-}
 
 .legal__heading {
   margin: 0 0 16px;
@@ -81,22 +71,4 @@
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-@media (width < 48rem) {
-  .legal {
-    padding: 0 16px 64px;
-  }
-
-  .legal__head {
-    margin: 28px 0 20px;
-  }
-
-  .legal__panel {
-    padding: 22px 20px;
-  }
-
-  .legal__panel--wide {
-    margin-top: 16px;
-  }
 }

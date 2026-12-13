@@ -38,7 +38,7 @@ async function EncyclopediaContent({
 
   return (
     <>
-      <div className="encyclopedia__categories" role="group" aria-label="Category">
+      <div className="encyclopedia__categories px-0 md:px-[4px]" role="group" aria-label="Category">
         <ButtonCategory
           categories={categories}
           selectCategorie={selectCategorie}
@@ -46,7 +46,7 @@ async function EncyclopediaContent({
         />
       </div>
 
-      <div className="encyclopedia__game" role="group" aria-label="Game">
+      <div className="encyclopedia__game mb-[16px] justify-self-start md:mb-[22px] md:ml-[24px] md:justify-self-end" role="group" aria-label="Game">
         <GameSelection
           games={games}
           selectGame={selectGame}
@@ -61,8 +61,8 @@ async function EncyclopediaContent({
 
 function Encyclopedia({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <main className="encyclopedia">
-      <h1 className="encyclopedia__title">The Encyclopedia of Hyrule</h1>
+    <main className="encyclopedia px-[16px] pb-[56px] grid-cols-[minmax(0,1fr)] [grid-template-areas:'label'_'title'_'game'_'categories'_'search'_'loading'_'grid'_'pages'] md:px-[24px] md:pb-[64px] md:grid-cols-[minmax(0,1fr)_auto] md:[grid-template-areas:'label_.'_'title_game'_'categories_categories'_'search_search'_'loading_loading'_'grid_grid'_'pages_pages'] xl:px-[32px] xl:pb-[72px]">
+      <h1 className="encyclopedia__title mt-0 mb-[12px] md:mb-[22px]">The Encyclopedia of Hyrule</h1>
       <Suspense
         fallback={<p className="encyclopedia__loading"> Loading... </p>}
       >

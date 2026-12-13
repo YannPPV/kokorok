@@ -6,17 +6,21 @@ export const metadata: Metadata = {
   description: 'Mentions légales du site kokorok : éditeur, hébergeur, propriété intellectuelle et données personnelles.',
 }
 
+// Classes répétées sur chaque panneau : marges intérieures, puis écart entre les panneaux pleine largeur.
+const PANEL = 'panel legal__panel px-[20px] py-[22px] md:px-[32px] md:py-[30px]'
+const WIDE = `${PANEL} mt-[16px] md:mt-[26px]`
+
 function MentionsLegales() {
   return (
-    <main className="legal">
-      <div className="legal__head">
+    <main className="legal px-[16px] pb-[64px] md:px-[40px] md:pb-[100px]">
+      <div className="legal__head mt-[28px] mb-[20px] md:mt-[44px] md:mb-[30px]">
         <p className="label legal__label">Informations</p>
         <h1 className="page-title">Mentions légales</h1>
         <p className="legal__updated">Dernière mise à jour : décembre 2026</p>
       </div>
 
       <div className="legal__grid grid grid-cols-1 gap-4 xl:grid-cols-2 xl:gap-6.5">
-        <section className="panel legal__panel" aria-labelledby="legal-editeur">
+        <section className={PANEL} aria-labelledby="legal-editeur">
           <h2 id="legal-editeur" className="legal__heading">Éditeur du site</h2>
           <p>
             kokorok est un projet de fans, non commercial, réalisé dans un cadre personnel et étudiant.
@@ -34,7 +38,7 @@ function MentionsLegales() {
           </ul>
         </section>
 
-        <section className="panel legal__panel" aria-labelledby="legal-hebergeur">
+        <section className={PANEL} aria-labelledby="legal-hebergeur">
           <h2 id="legal-hebergeur" className="legal__heading">Hébergeur</h2>
           <ul className="legal__list">
             <li><span>Société</span> Vercel Inc.</li>
@@ -47,7 +51,7 @@ function MentionsLegales() {
         </section>
       </div>
 
-      <section className="panel legal__panel legal__panel--wide" aria-labelledby="legal-ip">
+      <section className={WIDE} aria-labelledby="legal-ip">
         <h2 id="legal-ip" className="legal__heading">Propriété intellectuelle</h2>
         <p>
           kokorok est un projet de fans, <strong>non affilié à Nintendo</strong> et non approuvé par
@@ -66,7 +70,7 @@ function MentionsLegales() {
         </p>
       </section>
 
-      <section className="panel legal__panel legal__panel--wide" aria-labelledby="legal-data">
+      <section className={WIDE} aria-labelledby="legal-data">
         <h2 id="legal-data" className="legal__heading">Données personnelles et cookies</h2>
         <p>
           kokorok ne demande aucun compte et ne collecte aucune donnée personnelle via un formulaire.
@@ -89,7 +93,7 @@ function MentionsLegales() {
         </p>
       </section>
 
-      <section className="panel legal__panel legal__panel--wide" aria-labelledby="legal-resp">
+      <section className={WIDE} aria-labelledby="legal-resp">
         <h2 id="legal-resp" className="legal__heading">Responsabilité</h2>
         <p>
           Les informations sont fournies à titre indicatif et peuvent contenir des erreurs ou être incomplètes.
