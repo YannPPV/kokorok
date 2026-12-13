@@ -311,9 +311,6 @@
 
 /* ---------- Étapes (.ksh-steps) ---------- */
 .home__steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -352,9 +349,6 @@
 
 /* ---------- Encyclopédie (.ksh-enc) ---------- */
 .home__enc {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 56px;
   align-items: center;
   padding: 48px 56px;
 }
@@ -461,9 +455,6 @@
 /* ---------- Bientôt (.ksh-soon) ---------- */
 .home__soon {
   overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 56px;
   align-items: center;
   padding: 48px 56px;
 }
@@ -604,14 +595,6 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1000px) {
-  .home__enc,
-  .home__soon {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-}
-
 @media (max-width: 700px) {
   .home {
     padding: 24px 16px 0;
@@ -651,11 +634,6 @@
 
   .home__btn {
     width: 100%;
-  }
-
-  .home__steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
   }
 
   .home__h2 {

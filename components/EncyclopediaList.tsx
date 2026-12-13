@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ItemCard from '@/components/ItemCard';
 import type { Item } from '@/types/items';
 
-const nbItems = 20;
+const nbItems = 12;
 
 // Recherche par nom et pagination : ces deux états restent dans le navigateur.
 // La liste reçue dépend déjà du jeu et de la catégorie choisis dans l'adresse.
@@ -46,7 +46,7 @@ function EncyclopediaList({ items }: { items: Item[] }) {
         />
       </div>
 
-      <div className="encyclopedia__grid">
+      <div className="encyclopedia__grid grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
         {itemsSort
           .slice((numPage - 1) * nbItems, numPage * nbItems)
           .map((item) => (

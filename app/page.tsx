@@ -42,7 +42,7 @@ function Home() {
         <div className="home__section-head">
           <h2 id="home-enc" className="home__label">The Encyclopedia</h2>
         </div>
-        <div className="home__enc home__panel">
+        <div className="home__enc home__panel grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-14">
           <div>
             <h3 className="home__h2">Every item of Hyrule, in one place</h3>
             <p className="home__entry">All the items of Breath of the Wild and Tears of the Kingdom, ready to look up before you trade.</p>
@@ -108,7 +108,7 @@ function Home() {
           <h2 id="home-share" className="home__label">How to share a creation</h2>
           <span className="home__soon-badge">Coming soon</span>
         </div>
-        <ol className="home__steps">
+        <ol className="home__steps grid grid-cols-1 gap-3 xl:grid-cols-3 xl:gap-6.5">
           <li className="home__step home__panel">
             <div className="home__step-head">
               <span className="home__step-num" aria-hidden="true">1</span>
@@ -151,7 +151,7 @@ function Home() {
         <div className="home__section-head">
           <h2 id="home-soon" className="home__label">Coming soon</h2>
         </div>
-        <div className="home__soon home__panel home__panel--gold">
+        <div className="home__soon home__panel home__panel--gold grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:gap-14">
           <div>
             <span className="home__pill">
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">

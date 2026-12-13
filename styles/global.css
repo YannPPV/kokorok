@@ -2,6 +2,11 @@
    Repris de :root et .ks de la maquette (ks.css). Importé une seule fois dans main.tsx. */
 @import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap');
 
+/* Tailwind sans son reset (preflight), pour ne pas changer le style du site.
+   Les utilitaires sont dans une couche : tout CSS écrit à la main hors couche passe devant. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
 :root {
   --abyss: #0a161d;
   --panel: #102530;

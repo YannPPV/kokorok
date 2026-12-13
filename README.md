@@ -21,7 +21,7 @@ Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et
 ## 2. Stack
 
 - **Next.js 16** (App Router), **React 19**, **TypeScript**.
-- **Tailwind CSS 4** via `@tailwindcss/turbopack`, complété par des fichiers CSS par composant dans `styles/`.
+- **Tailwind CSS 4** via `@tailwindcss/turbopack`, utilisé pour la répartition en colonnes (seuils 768 et 1280 px), complété par des fichiers CSS par composant dans `styles/`.
 - `fetch()` natif côté serveur, avec le cache de Next (`'use cache'`).
 - Hébergement prévu : Vercel.
 

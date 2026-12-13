@@ -15,7 +15,7 @@ function MentionsLegales() {
         <p className="legal__updated">Dernière mise à jour : décembre 2026</p>
       </div>
 
-      <div className="legal__grid">
+      <div className="legal__grid grid grid-cols-1 gap-4 xl:grid-cols-2 xl:gap-6.5">
         <section className="legal__panel" aria-labelledby="legal-editeur">
           <h2 id="legal-editeur" className="legal__heading">Éditeur du site</h2>
           <p>

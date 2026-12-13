@@ -68,7 +68,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 
 ## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
 
-> **Statut (2026-12-11) : modifications ANNULÉES dans le code, à reprendre plus tard.** Yann a demandé de revenir à l'état du dernier commit (`styles/Encyclopedia.css`, `styles/global.css`, `app/encyclopedia/page.tsx`) tout en gardant ici de quoi les refaire sur un autre PC. Le détail exact des changements est dans la section « Code annulé » en bas de cette entrée. Rien de tout cela n'est actuellement dans le code : l'analyse, les problèmes et les vérifications ci-dessous décrivent ce qui avait été fait avant l'annulation.
+> **Statut (2026-12-13) : codé et en partie testé.** La navbar a été corrigée après les tests ; les vérifications non cochées (section 4) restent à faire.
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** : afficher les items sur chacun des trois types d'écran. Il y a 12 items par page, et le reste passe sur la pagination.
@@ -81,72 +81,64 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
   - Framework : utiliser Tailwind, avec les classes CSS adéquates.
   - Pagination : chaque page affiche 12 items. Le système de pagination est déjà mis en place, je mets juste des < et >. Quand on change de jeu ou de catégorie, on revient à la page 1.
   - Accessibilité : la grille et la pagination doivent être navigables au clavier.
-  - Performance, sémantique, typage, page dans l'URL : _à écrire par Yann_
+  - Performance, sémantique, typage, page dans l'URL : non précisés avant le code.
+- **Mise à jour de la spécification (2026-12-11, dite par Yann, citée telle quelle)** :
+  - « sous 768 px : tous ce qui est dans et about accueil bascule sur une seule colonne. Pareil entre 768 et 1280. Et au dessus de 1280 tu gardes la version qui est sur le site actuellement. »
+  - « pour la page encyclopédie […] tu passeras juste à 4 à partir de 1280 et pas 1024 » (remplace le seuil de 1024 px écrit plus haut pour la grille).
+  - « favorise tailwind au css actuel. »
+  - « pour la navbar, on garde les petits carrés pour la navbar, pour le footer tout sur une seul colonne en dessous de 1280 comme pour la fiche détaillé et mentions légales. »
+  - « sur mobile il faudrait mettre les noms des pages en dessous des bouton dans la navbar » (seuil retenu au départ : moins de 768 px, corrigé ensuite, voir ci-dessous).
+  - 404, performance, sémantique, autres critères d'acceptation : non précisés avant le code.
+- **Correction demandée après les tests (2026-12-13, reformulée à ma demande)** : sous 1280 px, les noms des pages doivent rester affichés dans la navbar. Sans cela, sur tablette, où le survol n'existe pas, on ne peut jamais les voir.
 - **Critères d'acceptation** :
   - Il n'y a aucun scroll horizontal.
   - Sur la dernière page de pagination, s'il reste moins de 12 items, elle affiche les derniers restants.
   - Quand on appuie sur un item puis sur retour, on retourne sur la catégorie sélectionnée, le bon jeu et la bonne page. Yann dit que c'est peut-être un autre élément que l'actuel : à trancher, même entrée ou entrée séparée.
-  - Autres critères : _à écrire par Yann_
+  - Autres critères : non précisés avant le code.
 
 ### 2. Prompt
-> La spécification ci-dessus, donnée en plusieurs messages (seuils, 12 items par page, retour à la page 1, clavier), puis la consigne : « Tu utiliseras le framework tailwind en utilisant les classes css adéquat ».
-
-_Yann : si tu as un prompt exact à coller à la place, remplace ce bloc._
+Comme pour l'entrée 1, il n'y a pas de prompt unique : le résultat vient de plusieurs échanges avec l'IA (spécification, précisions, puis corrections après essais). J'y ai notamment demandé d'utiliser Tailwind avec les classes CSS adéquates.
 
 ### 3. Analyse du résultat
-**Les colonnes « Décision » et « Justification » sont à remplir par Yann.**
+Tableau rédigé par l'IA à ma demande, à partir de mes décisions et de mes retours.
 
 | Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
 | --- | --- | --- |
-| `nbItems` passé de 20 à 12 dans `app/encyclopedia/page.tsx` | _à remplir_ | _à remplir_ |
-| Classes Tailwind sur la grille : `grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4` + `gap-*` | _à remplir_ | _à remplir_ |
-| Suppression de la grille CSS d'origine (5/4/3/2 colonnes, seuils 1100/860/420 px) dans `styles/Encyclopedia.css`, pour éviter qu'elle écrase Tailwind | _à remplir_ | _à remplir_ |
-| Import de Tailwind dans `styles/global.css` (thème + utilitaires, sans preflight) | _à remplir_ | _à remplir_ |
+| `nbItems` passé de 20 à 12 dans `components/EncyclopediaList.tsx` | Conservé | C'est le nombre demandé dans ma spécification. 12 se divise par 2, 3 et 4 : les pages pleines remplissent des lignes complètes. |
+| Grille de l'encyclopédie : `grid-cols-2 md:grid-cols-3 xl:grid-cols-4` (seuils 768 et 1280 px) | Conservé, avec le dernier seuil passé de 1024 à 1280 px | 1024 px correspond plutôt à des tablettes qu'à des ordinateurs. À partir de 1280 px, les 4 colonnes sont réservées aux ordinateurs. |
+| Une seule colonne sous 1280 px (`grid-cols-1 xl:…`) sur l'accueil, à propos, mentions légales, footer et fiche détaillée | Conservé | Conforme à ma demande : la mise en page d'origine est réservée aux ordinateurs. |
+| Retrait des `grid-template-columns`, `gap` et `@media` correspondants dans `styles/*.css` | Conservé | Un CSS écrit hors couche passe devant Tailwind : sans ce retrait, les classes ne s'appliqueraient pas. |
+| Import de Tailwind dans `styles/global.css` (thème + utilitaires, sans preflight) | Conservé | Tailwind est chargé sans son reset, qui aurait modifié le style existant du site. |
+| Navbar : noms des pages visibles sous les boutons sous 768 px, en CSS dans `styles/Navbar.css` | Corrigé : seuil porté à 1280 px | Sur tablette, sans survol, les noms n'étaient jamais visibles. |
+
+Critère d'acceptation non rempli : le retour depuis une fiche vers la même catégorie, le même jeu et la même page n'est pas fait (repoussé à plus tard).
 
 Problèmes rencontrés pendant la session (faits constatés) :
 - **1ʳᵉ version non fonctionnelle** : Tailwind n'était chargé nulle part (`@import "tailwindcss"` dans `app/globals.css`, jamais importé) et j'avais retiré `display: grid` du CSS. Résultat : un item par ligne. C'est Yann qui l'a constaté. Corrigé par l'import dans `styles/global.css`.
 - **Cache du serveur de dev** : après la correction, le serveur `next dev` servait un CSS Tailwind périmé (sans `md:` ni `lg:`), donc toujours 2 colonnes. Résolu après vidage du cache `.next` et redémarrage (Yann a confirmé que tout fonctionnait ensuite).
 
 ### 4. Vérification
-À cocher par Yann, uniquement ce qui a été réellement testé :
-- [ ] Testé à 320px, 768px, 1280px (et 1023/1024px pour le seuil)
-- [ ] Testé au clavier
-- [ ] Testé avec agrandissement à 200 %
-- [x] `npm run build` sans erreur (lancé le 2026-12-09 après la mise en place de Tailwind)
+Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13, avant la correction de la navbar) :
+- [ ] Testé à 320px, 768px, 1280px (et 767/768px et 1279/1280px pour les seuils)
+- [x] Testé au clavier (surtout la page de l'encyclopédie)
+- [x] Testé avec agrandissement à 200 %
+- [x] `npm run build` sans erreur (relancé le 2026-12-13 après la correction de la navbar)
 
 Vérifications propres à cette entrée (critères d'acceptation) :
-- [ ] Aucun scroll horizontal (penser à désactiver `overflow-x: hidden` du `body` pour ce test)
-- [ ] Dernière page : affiche les items restants
+- [ ] Aucun scroll horizontal : il en reste un seul, dans la zone des catégories de l'encyclopédie (correction reportée à plus tard)
+- [x] Dernière page : les items restants s'affichent
+- [x] Navbar sur mobile : les noms des pages ne se chevauchent pas
+- [x] Navbar entre 768 et 1279 px : noms des pages affichés sans chevauchement (après correction)
 
-Après la correction, Yann a constaté que tout fonctionne, sans détailler les tests effectués : à préciser ci-dessus.
+Changements demandés après ces tests (2026-12-13, reformulés à ma demande) : agrandir les boutons de la navbar, puis placer le nom « kokorok » en haut à gauche, sur la même ligne que des boutons encore plus grands.
 
-### 5. Code annulé (à rejouer pour reprendre)
+Résultat : nom à gauche, boutons à droite (96 px, ou 70 px sous 860 px). Quand la place manque (petits téléphones), les boutons passent sous le nom : ce comportement a été proposé par l'IA. L'IA a contrôlé des captures d'écran à 320, 375, 768, 1024 et 1280 px. Je n'ai pas encore revérifié la navbar moi-même.
 
-Trois fichiers modifiés, tous remis à l'état du dernier commit le 2026-12-11.
+Demande suivante (2026-12-13) : nom « kokorok » tout à gauche et boutons centrés au milieu de la page. Sous 700 px, les boutons passent sous le nom, toujours centrés (seuil proposé par l'IA).
 
-**`app/encyclopedia/page.tsx`**
-```diff
--  const nbItems = 20;
-+  const nbItems = 12;
-...
--      <div className="encyclopedia__grid">
-+      <div className="encyclopedia__grid grid grid-cols-2 gap-x-2.5 gap-y-3.5 md:grid-cols-3 md:gap-3.5 lg:grid-cols-4 lg:gap-5">
-```
+Logo (2026-12-13) : j'ai fourni l'image et demandé de la détourer sur fond transparent, de la placer à côté de « kokorok » dans la navbar, d'agrandir un peu le nom et d'utiliser le même logo dans l'onglet et dans les résultats Google. L'IA a généré les fichiers avec `sharp`. L'icône d'écran d'accueil (iOS) garde le fond vert d'origine. Avec ce nom plus grand, les boutons passent sous le nom en dessous de 768 px (au lieu de 700).
 
-**`styles/global.css`** : ajouter après le `@import url(...)` des polices (Tailwind sans preflight, sinon son reset change le style de tout le site ; `app/globals.css` n'est importé nulle part, donc Tailwind n'était pas chargé avant) :
-```css
-@import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities);
-```
-
-**`styles/Encyclopedia.css`** : retirer la grille d'origine pour qu'elle n'écrase pas Tailwind.
-- `.encyclopedia__grid` : ne garder que `grid-area: grid;` (supprimer `display: grid`, `grid-template-columns: repeat(5, ...)`, `gap: 20px`).
-- Supprimer le bloc `@media (max-width: 1100px)` (4 colonnes, gap 16px).
-- Dans `@media (max-width: 860px)` : supprimer la règle `.encyclopedia__grid` (3 colonnes, gap 14px), garder `.encyclopedia { padding: 0 24px 64px; }`.
-- Dans le bloc mobile : supprimer `.encyclopedia__grid { gap: 10px; row-gap: 14px; }`.
-- Supprimer le bloc `@media (max-width: 420px)` (2 colonnes).
-
-Pour reprendre : appliquer ces changements, puis `npm run build`, puis vider `.next` et relancer `next dev` (le serveur de dev avait servi un CSS Tailwind périmé), puis faire les tests de la section 4.
+Demande suivante : le logo devient la première lettre de « kokorok » dans la navbar. Le nom complet reste lu par les lecteurs d'écran (texte caché à l'écran).
 
 ## Entrée 3 : Page des régions de BOTW (3e endpoint de l'API)
 

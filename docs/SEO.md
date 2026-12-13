@@ -1,6 +1,6 @@
 # SEO — état actuel
 
-Dernière mise à jour : 2026-12-11 (nettoyage ; fiche et liste en composants serveur, `<h3>` passé en `<h2>`)
+Dernière mise à jour : 2026-12-13 (favicon ajouté avec le logo)
 
 Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (le site n'est pas encore déployé). À mettre à jour dès qu'un point change.
 
@@ -17,7 +17,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 | Rendu serveur des pages | ⚠️ | Fait le 2026-12-11 : la fiche est un composant serveur pré-généré au build (898 fiches, `generateStaticParams`) et la liste est rendue côté serveur (jeu et catégorie dans l'adresse), données de l'API en cache. Reste : la liste lit `searchParams`, donc elle est rendue à la demande (coque statique + contenu en flux), pas pré-générée. `generateMetadata` des fiches non fait. |
 | `robots.txt` / sitemap | ❌ | Aucun fichier. |
 | Open Graph / réseaux sociaux | ❌ | Aucune balise. |
-| Favicon / icônes | ❌ | Aucun fichier d'icône dans `app/`. |
+| Favicon / icônes | ✅ | `app/icon.png` (192 px, multiple de 48 comme le demande Google) et `app/apple-icon.png`. Google ne l'affichera qu'après mise en ligne et indexation. |
 | Données structurées (JSON-LD) | ❌ | Aucune. |
 | URLs | ✅ | Slugs lisibles : `/encyclopedia/[game]/[slug]`. |
 | Page 404 | ✅ | `app/not-found.tsx` existe. |
@@ -60,7 +60,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 3. [ ] Ajouter `generateMetadata` aux fiches (la fiche est déjà un composant serveur avec `generateStaticParams`).
 4. [ ] Créer `app/sitemap.ts` et `app/robots.ts`.
 5. [ ] Définir `metadataBase` avec l'URL de production, après le déploiement.
-6. [ ] Ajouter Open Graph (titre, description, image) et un favicon.
+6. [ ] Ajouter Open Graph (titre, description, image).
 7. [ ] Ajouter du JSON-LD (par exemple `WebSite` sur l'accueil).
 8. [ ] Passer les images en `next/image` avec dimensions.
 9. [ ] Après la mise en ligne : lancer Lighthouse (SEO, performance, accessibilité) et noter les scores ci-dessous.
@@ -75,3 +75,4 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 
 - 2026-12-05 : création du fichier à partir d'une lecture du code.
 - 2026-12-11 : rendu serveur de la fiche et de la liste (migration API), `<h3>` des cartes passé en `<h2>`, `next/image` mis en réserve.
+- 2026-12-13 : logo du site utilisé comme favicon et icône iOS.

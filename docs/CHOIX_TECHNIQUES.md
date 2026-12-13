@@ -167,6 +167,20 @@ Décisions :
 
 ---
 
+## 6. Responsive : Tailwind pour les colonnes, CSS à la main pour le reste
+
+### Contexte
+Le devoir impose un seul framework CSS ; Yann a demandé de favoriser Tailwind au CSS existant (`AI_LOG.md`, entrée 2).
+
+### Décision
+- Tailwind est importé dans `styles/global.css` **sans son reset** (`theme.css` et `utilities.css` seulement), pour ne pas changer le style du site.
+- La répartition en colonnes (accueil, à propos, mentions légales, footer, fiche détaillée, grille de l'encyclopédie) est écrite en classes Tailwind dans le JSX. Seuils : `md` (768 px) et `xl` (1280 px). Le grand écran commence à `xl` et non à `lg` (1024 px), qui correspond encore à des tablettes.
+- Le reste (couleurs, marges, tailles, `@media` de 700 et 760 px, noms des pages affichés dans la navbar sous 1280 px) reste dans les fichiers de `styles/`.
+
+### Conséquences
+- Les utilitaires Tailwind sont dans une couche CSS ; un CSS écrit à la main hors couche passe toujours devant. Pour un même élément, les colonnes ne sont donc écrites que d'un côté : les `grid-template-columns` et les `@media` correspondants ont été retirés des fichiers CSS.
+- Le CSS Tailwind du serveur de dev peut être périmé après un changement de classes : vider `.next` et relancer.
+
 ## Annexe — options de cache de Next 16 avec Cache Components
 
 Source : `node_modules/next/dist/docs/app/getting-started/caching.md` et `functions/cacheLife.md`.

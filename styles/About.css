@@ -127,9 +127,6 @@
 /* Deux colonnes : texte (1.4 part) et rune (1 part). */
 .about__intro {
   overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 48px;
   align-items: center;
   padding: 48px 54px;
   background: radial-gradient(ellipse at 85% 40%, #13303d 0%, var(--abyss) 60%);
@@ -182,9 +179,6 @@
 
 /* ---------- Fonctionnalités (.ksa-feats) ---------- */
 .about__feats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
 }
 
 .about__feat {
@@ -280,9 +274,6 @@
 /* ---------- FAQ + feuille de route (.ksa-lower) ---------- */
 /* FAQ dans l'espace restant, feuille de route fixée à 380px. */
 .about__lower {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 34px;
   align-items: start;
   margin-top: 68px;
 }
@@ -438,16 +429,6 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
-  .about__feats {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .about__lower {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
   .about__road {
     margin-top: 0;
   }
@@ -463,8 +444,6 @@
   }
 
   .about__intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
     padding: 28px 20px;
   }
 
