@@ -86,7 +86,7 @@
   text-transform: capitalize;
 }
 
-@media (max-width: 700px) {
+@media (width < 48rem) {
   .item-card {
     padding: 6px;
   }

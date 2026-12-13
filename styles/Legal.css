@@ -83,7 +83,7 @@
   color: var(--muted);
 }
 
-@media (max-width: 760px) {
+@media (width < 48rem) {
   .legal {
     padding: 0 16px 64px;
   }

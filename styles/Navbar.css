@@ -166,7 +166,7 @@
   );
 }
 
-@media (max-width: 860px) {
+@media (width < 48rem) {
   .navbar {
     padding: 10px 0 14px;
   }
@@ -182,7 +182,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (width < 48rem) {
   .navbar__inner {
     padding-left: 16px;
     padding-right: 16px;
@@ -190,7 +190,7 @@
 }
 
 /* Mobile et tablette : sans survol possible, le nom de la page reste affiché sous le bouton. */
-@media (max-width: 767px) {
+@media (width < 48rem) {
   /* Pas assez de place sur une ligne : les boutons passent sous le nom, centrés. */
   .navbar__inner {
     grid-template-columns: 1fr;
@@ -201,7 +201,7 @@
   }
 }
 
-@media (max-width: 1279px) {
+@media (width < 80rem) {
   .navbar__inner {
     padding-bottom: 30px;
   }

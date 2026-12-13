@@ -141,7 +141,7 @@
   font-size: inherit;
 }
 
-@media (max-width: 540px) {
+@media (width < 48rem) {
   .footer {
     margin-top: 32px;
   }

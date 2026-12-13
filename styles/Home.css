@@ -481,7 +481,7 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 700px) {
+@media (width < 48rem) {
   .home {
     padding: 24px 16px 0;
   }

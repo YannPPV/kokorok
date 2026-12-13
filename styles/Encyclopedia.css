@@ -230,14 +230,14 @@
 /* ---------- Responsive ---------- */
 
 /* Tablette */
-@media (max-width: 860px) {
+@media (width < 80rem) {
   .encyclopedia {
     padding: 0 24px 64px;
   }
 }
 
 /* Mobile : en-tête empilé */
-@media (max-width: 700px) {
+@media (width < 48rem) {
   .encyclopedia {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:

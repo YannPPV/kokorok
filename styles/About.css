@@ -289,13 +289,13 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1000px) {
+@media (width < 80rem) {
   .about__road {
     margin-top: 0;
   }
 }
 
-@media (max-width: 760px) {
+@media (width < 48rem) {
   .about {
     padding: 0 16px 64px;
   }

@@ -174,8 +174,8 @@ Le devoir impose un seul framework CSS ; Yann a demandé de favoriser Tailwind a
 
 ### Décision
 - Tailwind est importé dans `styles/global.css` **sans son reset** (`theme.css` et `utilities.css` seulement), pour ne pas changer le style du site.
-- La répartition en colonnes (accueil, à propos, mentions légales, footer, fiche détaillée, grille de l'encyclopédie) est écrite en classes Tailwind dans le JSX. Seuils : `md` (768 px) et `xl` (1280 px). Le grand écran commence à `xl` et non à `lg` (1024 px), qui correspond encore à des tablettes.
-- Le reste (couleurs, marges, tailles, `@media` de 700 et 760 px, noms des pages affichés dans la navbar sous 1280 px) reste dans les fichiers de `styles/`.
+- La répartition en colonnes (accueil, à propos, mentions légales, footer, fiche détaillée, grille de l'encyclopédie) est écrite en classes Tailwind dans le JSX. Seuils, les mêmes pour Tailwind et les `@media` : `md` (768 px) et `xl` (1280 px). Le grand écran commence à `xl` et non à `lg` (1024 px), qui correspond encore à des tablettes.
+- Le reste (couleurs, marges, tailles, `@media` en `width < 48rem` ou `width < 80rem`, noms des pages affichés dans la navbar sous 1280 px) reste dans les fichiers de `styles/`.
 
 ### Conséquences
 - Les utilitaires Tailwind sont dans une couche CSS ; un CSS écrit à la main hors couche passe toujours devant. Pour un même élément, les colonnes ne sont donc écrites que d'un côté : les `grid-template-columns` et les `@media` correspondants ont été retirés des fichiers CSS.

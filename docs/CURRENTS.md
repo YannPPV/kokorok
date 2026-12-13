@@ -29,7 +29,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 ## En cours
 
 - **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
-- **Responsive en Tailwind** : codé et en partie testé (`AI_LOG.md`, entrée 2). **Restent à tester** : 320 / 768 / 1280 px et la nouvelle navbar (nom à gauche, boutons centrés). Choix techniques : `docs/CHOIX_TECHNIQUES.md` §6.
+- **Responsive en Tailwind** : codé et en partie testé (`AI_LOG.md`, entrée 2). Seuils harmonisés sur 768 et 1280 px. **Restent à tester** : 320 / 768 / 1280 px (et 767 / 1279 px) et la nouvelle navbar (nom à gauche, boutons centrés). Choix techniques : `docs/CHOIX_TECHNIQUES.md` §6.
 
 ## À faire
 
