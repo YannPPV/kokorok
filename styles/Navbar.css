@@ -12,21 +12,22 @@
 }
 
 .navbar__inner {
-  display: flex;
-  flex-direction: column;
+  /* Nom tout à gauche, boutons au centre de la page : les deux colonnes 1fr sont égales. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 32px;
+  gap: 12px;
+  /* Le bas réserve la place du nom des pages, affiché sous les boutons. */
+  padding: 0 32px 20px;
 }
 
 .navbar__title {
   display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin: 6px 0 2px;
+  justify-self: start;
+  /* Le bas du logo (pied du K) est posé sur la ligne des autres lettres. */
+  align-items: baseline;
   font-family: var(--font-display);
-  font-size: clamp(22px, 1.5vw + 16px, 34px);
+  font-size: clamp(26px, 1.5vw + 20px, 40px);
   line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -36,24 +37,23 @@
 
 .navbar__logo {
   flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.08em;
 }
 
 .navbar__nav {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 14px;
-  /* Espace occupé par les pips dans la maquette (14px + 6px) :
-     garde l'infobulle au-dessus de la ligne du bas. */
-  margin-bottom: 20px;
+  gap: 16px;
 }
 
 .navbar__tab {
   position: relative;
   display: grid;
   place-items: center;
-  width: 70px;
-  height: 70px;
+  width: 96px;
+  height: 96px;
   border-radius: 3px;
   text-decoration: none;
   color: rgba(114, 191, 236, 0.75);
@@ -64,6 +64,11 @@
     border-color 140ms ease,
     box-shadow 140ms ease,
     background-color 140ms ease;
+}
+
+.navbar__icon {
+  width: 36px;
+  height: 36px;
 }
 
 .navbar__tab:hover {
@@ -166,20 +171,52 @@
     padding: 10px 0 14px;
   }
 
-  .navbar__nav {
-    gap: 5px;
-    margin-top: 10px;
-    margin-bottom: 16px;
+  .navbar__tab {
+    width: 70px;
+    height: 70px;
   }
 
-  .navbar__tab {
-    width: 54px;
-    height: 54px;
+  .navbar__icon {
+    width: 30px;
+    height: 30px;
   }
 }
 
 @media (max-width: 700px) {
   .navbar__inner {
-    padding: 0 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Mobile et tablette : sans survol possible, le nom de la page reste affiché sous le bouton. */
+@media (max-width: 767px) {
+  /* Pas assez de place sur une ligne : les boutons passent sous le nom, centrés. */
+  .navbar__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar__nav {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 1279px) {
+  .navbar__inner {
+    padding-bottom: 30px;
+  }
+
+  .navbar__tip {
+    top: calc(100% + 8px);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    opacity: 1;
+  }
+
+  .navbar__tab[aria-current='page'] .navbar__tip {
+    color: var(--glow);
   }
 }

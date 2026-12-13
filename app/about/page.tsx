@@ -11,7 +11,7 @@ function About() {
       </div>
 
       {/* Introduction */}
-      <section className="about__intro about__panel about__panel--glow" aria-label="Introduction">
+      <section className="about__intro about__panel about__panel--glow grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:gap-12" aria-label="Introduction">
         <div className="about__intro-text">
           <p className="about__entry">
             A community fan site for Breath of the Wild and Tears of the Kingdom players: look up items, trade with
@@ -35,7 +35,7 @@ function About() {
         <div className="about__section-head">
           <h2 id="about-what" className="about__label">What you can do</h2>
         </div>
-        <div className="about__feats">
+        <div className="about__feats grid grid-cols-1 gap-4 xl:grid-cols-3 xl:gap-6.5">
           <div className="about__feat about__panel">
             <span className="about__ico" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -79,7 +79,7 @@ function About() {
       </section>
 
       {/* FAQ + feuille de route */}
-      <div className="about__lower">
+      <div className="about__lower grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-8.5">
         <section aria-labelledby="about-faq">
           <div className="about__section-head">
             <h2 id="about-faq" className="about__label">FAQ</h2>

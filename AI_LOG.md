@@ -12,7 +12,163 @@ Projet : kokorok (devoir Responsive Web Design, rendu le 20 décembre 2026).
 
 ## Entrées
 
-_Aucune entrée pour l'instant. Chaque entrée est ajoutée à la suite, avec la spécification écrite avant le prompt._
+## Entrée 1 : Passage du JSON local à l'API Hyrule Compendium
+
+### 1. Spécification (rédigée avant le prompt)
+- **Objectif** : remplacer la lecture du JSON par des appels API.
+- **Comportement responsive** : géré par l'entrée 2 (grille Tailwind). Cette entrée ne change pas la mise en page.
+- **Contraintes** (accessibilité, performance, sémantique, typage) :
+  - Typage : garder les types que j'ai mis en place et les réutiliser.
+  - Structure : garder la structure de mon code.
+  - Sémantique : elle est déjà en place, ne pas y toucher. Deux exceptions : une balise mal choisie par rapport au contenu, ou un changement qui serait meilleur pour le référencement. Dans ces cas, Claude me propose ses modifications avant de les faire.
+  - Performance : elle passe par la mise en cache. Je testerai les performances une fois le site en ligne.
+  - Accessibilité : le site doit être navigable au clavier. En plus de l'attribut `alt` des images, déjà en place, corriger l'anomalie de la zone des catégories : elle a `role="toolbar"`, qui promet une navigation aux flèches que le code n'a pas. Le rôle devient `group`, comme pour la zone des jeux.
+  - Fichiers qui ne sont plus utilisés : ne pas mettre leur code en commentaire. Ajouter en haut du fichier un commentaire qui explique pourquoi il n'est plus utilisé.
+  - Code inutile dans un fichier qui reste utilisé : le supprimer, sans le mettre en commentaire.
+  - Structure validée : la page de l'encyclopédie devient un composant serveur qui lit le jeu et la catégorie dans l'adresse. Les sélecteurs de jeu et de catégorie deviennent des liens. La recherche et la pagination restent côté navigateur, dans un composant client.
+- **Hors périmètre** : le bouton « Retour » de la fiche, qui ramènerait au bon filtre, sera traité plus tard.
+- **Fonctionnement voulu** :
+  - Chaque catégorie fait un appel à l'API.
+  - Le jeu et la catégorie suffisent dans l'adresse (pas la page de pagination).
+  - Si l'API ne répond pas, le site affiche un message d'erreur. Le texte retenu est « Les données sont momentanément indisponibles. Veuillez réessayer plus tard. », écrit en anglais comme le reste du site : « Data is temporarily unavailable. Please try again later. »
+  - Choix techniques déjà décidés (détail dans `docs/CHOIX_TECHNIQUES.md`) : pages générées au build avec cache `days`, message d'erreur si l'API est en panne, 2 endpoints (`all` et `category`).
+- **Critères d'acceptation** :
+  - Les items s'affichent en fonction des filtres appliqués.
+  - Cliquer sur un item m'emmène sur ses détails.
+  - Le message d'erreur s'affiche quand l'API est coupée.
+  - Une catégorie ou un jeu inconnu dans l'adresse ne plante pas la page.
+  - La fiche d'un slug inconnu renvoie la 404.
+  - `npm run lint` et `npm run build` passent sans erreur.
+
+### 2. Prompt
+Pas de prompt unique : le code est issu d'**échanges en plusieurs messages** avec l'IA (spécification, puis précisions et corrections de Yann au fil de la discussion). Les messages exacts n'ont pas été conservés (l'historique de la session n'est pas consultable).
+
+### 3. Analyse du résultat
+
+Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiquées).
+
+| Élément proposé | Décision | Justification |
+| --- | --- | --- |
+| `data/api.ts` : appels `all` et `category`, `'use cache'` + `cacheLife('days')`, réponse typée, `game` et `slug` ajoutés | Conservé | Pas de back à héberger, cache pour la rapidité, données qui changent rarement (§2, §3). |
+| Page de l'encyclopédie en composant serveur, recherche et pagination dans un composant client (`EncyclopediaList.tsx`) | Conservé | Le serveur ne voit que l'adresse : le jeu et la catégorie y sont, la pagination reste dans le navigateur (§2, §4). |
+| Jeux et catégories en `<Link>` (`aria-current`), `role="toolbar"` devenu `group` | Conservé | `toolbar` promet une navigation aux flèches que le code n'a pas (§4). |
+| Fiche en composant serveur (`generateStaticParams`, `find` par slug, `notFound()`) | Conservé | Pas d'appel en plus : l'objet est cherché dans la liste du jeu déjà en cache (§2). |
+| `error.tsx` avec message en anglais | Conservé | Panne de l'API visible, sans repli sur le JSON (§2). |
+| `<h3>` devenu `<h2>` dans `ItemCard` | Conservé | Correction de sémantique validée (§4). |
+| Fichiers inutilisés gardés avec un commentaire en tête, sans code commenté | Conservé | Décision de Yann du 2026-12-11 (§1). |
+
+Écarts connus : une fiche inconnue affiche la 404 avec le code HTTP 200 (le flux a déjà démarré quand `notFound()` s'exécute, avec Cache Components). Yann a choisi de ne pas le corriger : Next ajoute `noindex`, comportement documenté dans ses guides ; la liste est rendue à la demande car elle lit l'adresse (§3).
+
+### 4. Vérification
+- [ ] Testé à 320px, 768px, 1280px : non fait ici, volontairement (sera vu à l'entrée suivante, responsive)
+- [x] Testé au clavier (Yann, 2026-12-11)
+- [x] Testé avec agrandissement à 200 % (Yann, 2026-12-11)
+- [x] `npm run build` sans erreur (907 pages, relancé le 2026-12-11)
+- [x] Critères d'acceptation de la spécification : Yann a testé dans le navigateur et indique que tout est OK, sauf le responsive (2026-12-11)
+
+## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
+
+> **Statut (2026-12-13) : codé et en partie testé.** La navbar a été corrigée après les tests ; les vérifications non cochées (section 4) restent à faire.
+
+### 1. Spécification (rédigée avant le prompt)
+- **Objectif** : afficher les items sur chacun des trois types d'écran. Il y a 12 items par page, et le reste passe sur la pagination.
+- **Comportement responsive** :
+  - Petit écran : sur mobile, il y a 2 items maximum sur une ligne. En dessous de 768 px, il n'y a que 2 items.
+  - Moyen écran : sur tablette, il y en a 3. À 768 px, on passe à 3 cards sur chaque ligne.
+  - Grand écran : sur ordinateur, il y en a 4, à partir de 1024 px.
+  - Justification des seuils : sur téléphone, 3 items sur une ligne donneraient des images petites, ainsi qu'une description petite. On reste donc sur 2 items par ligne. Sur tablette, on a plus d'espace, donc on passe à 3, et pareil sur ordinateur. Ce sont des seuils standards de Tailwind (768 px = `md`, 1024 px = `lg`), donc je les utilise.
+- **Contraintes** (accessibilité, performance, sémantique, typage) :
+  - Framework : utiliser Tailwind, avec les classes CSS adéquates.
+  - Pagination : chaque page affiche 12 items. Le système de pagination est déjà mis en place, je mets juste des < et >. Quand on change de jeu ou de catégorie, on revient à la page 1.
+  - Accessibilité : la grille et la pagination doivent être navigables au clavier.
+  - Performance, sémantique, typage, page dans l'URL : non précisés avant le code.
+- **Mise à jour de la spécification (2026-12-11, dite par Yann, citée telle quelle)** :
+  - « sous 768 px : tous ce qui est dans et about accueil bascule sur une seule colonne. Pareil entre 768 et 1280. Et au dessus de 1280 tu gardes la version qui est sur le site actuellement. »
+  - « pour la page encyclopédie […] tu passeras juste à 4 à partir de 1280 et pas 1024 » (remplace le seuil de 1024 px écrit plus haut pour la grille).
+  - « favorise tailwind au css actuel. »
+  - « pour la navbar, on garde les petits carrés pour la navbar, pour le footer tout sur une seul colonne en dessous de 1280 comme pour la fiche détaillé et mentions légales. »
+  - « sur mobile il faudrait mettre les noms des pages en dessous des bouton dans la navbar » (seuil retenu au départ : moins de 768 px, corrigé ensuite, voir ci-dessous).
+  - 404, performance, sémantique, autres critères d'acceptation : non précisés avant le code.
+- **Correction demandée après les tests (2026-12-13, reformulée à ma demande)** : sous 1280 px, les noms des pages doivent rester affichés dans la navbar. Sans cela, sur tablette, où le survol n'existe pas, on ne peut jamais les voir.
+- **Critères d'acceptation** :
+  - Il n'y a aucun scroll horizontal.
+  - Sur la dernière page de pagination, s'il reste moins de 12 items, elle affiche les derniers restants.
+  - Quand on appuie sur un item puis sur retour, on retourne sur la catégorie sélectionnée, le bon jeu et la bonne page. Yann dit que c'est peut-être un autre élément que l'actuel : à trancher, même entrée ou entrée séparée.
+  - Autres critères : non précisés avant le code.
+
+### 2. Prompt
+Comme pour l'entrée 1, il n'y a pas de prompt unique : le résultat vient de plusieurs échanges avec l'IA (spécification, précisions, puis corrections après essais). J'y ai notamment demandé d'utiliser Tailwind avec les classes CSS adéquates.
+
+### 3. Analyse du résultat
+Tableau rédigé par l'IA à ma demande, à partir de mes décisions et de mes retours.
+
+| Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
+| --- | --- | --- |
+| `nbItems` passé de 20 à 12 dans `components/EncyclopediaList.tsx` | Conservé | C'est le nombre demandé dans ma spécification. 12 se divise par 2, 3 et 4 : les pages pleines remplissent des lignes complètes. |
+| Grille de l'encyclopédie : `grid-cols-2 md:grid-cols-3 xl:grid-cols-4` (seuils 768 et 1280 px) | Conservé, avec le dernier seuil passé de 1024 à 1280 px | 1024 px correspond plutôt à des tablettes qu'à des ordinateurs. À partir de 1280 px, les 4 colonnes sont réservées aux ordinateurs. |
+| Une seule colonne sous 1280 px (`grid-cols-1 xl:…`) sur l'accueil, à propos, mentions légales, footer et fiche détaillée | Conservé | Conforme à ma demande : la mise en page d'origine est réservée aux ordinateurs. |
+| Retrait des `grid-template-columns`, `gap` et `@media` correspondants dans `styles/*.css` | Conservé | Un CSS écrit hors couche passe devant Tailwind : sans ce retrait, les classes ne s'appliqueraient pas. |
+| Import de Tailwind dans `styles/global.css` (thème + utilitaires, sans preflight) | Conservé | Tailwind est chargé sans son reset, qui aurait modifié le style existant du site. |
+| Navbar : noms des pages visibles sous les boutons sous 768 px, en CSS dans `styles/Navbar.css` | Corrigé : seuil porté à 1280 px | Sur tablette, sans survol, les noms n'étaient jamais visibles. |
+
+Critère d'acceptation non rempli : le retour depuis une fiche vers la même catégorie, le même jeu et la même page n'est pas fait (repoussé à plus tard).
+
+Problèmes rencontrés pendant la session (faits constatés) :
+- **1ʳᵉ version non fonctionnelle** : Tailwind n'était chargé nulle part (`@import "tailwindcss"` dans `app/globals.css`, jamais importé) et j'avais retiré `display: grid` du CSS. Résultat : un item par ligne. C'est Yann qui l'a constaté. Corrigé par l'import dans `styles/global.css`.
+- **Cache du serveur de dev** : après la correction, le serveur `next dev` servait un CSS Tailwind périmé (sans `md:` ni `lg:`), donc toujours 2 colonnes. Résolu après vidage du cache `.next` et redémarrage (Yann a confirmé que tout fonctionnait ensuite).
+
+### 4. Vérification
+Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13, avant la correction de la navbar) :
+- [ ] Testé à 320px, 768px, 1280px (et 767/768px et 1279/1280px pour les seuils)
+- [x] Testé au clavier (surtout la page de l'encyclopédie)
+- [x] Testé avec agrandissement à 200 %
+- [x] `npm run build` sans erreur (relancé le 2026-12-13 après la correction de la navbar)
+
+Vérifications propres à cette entrée (critères d'acceptation) :
+- [ ] Aucun scroll horizontal : il en reste un seul, dans la zone des catégories de l'encyclopédie (correction reportée à plus tard)
+- [x] Dernière page : les items restants s'affichent
+- [x] Navbar sur mobile : les noms des pages ne se chevauchent pas
+- [x] Navbar entre 768 et 1279 px : noms des pages affichés sans chevauchement (après correction)
+
+Changements demandés après ces tests (2026-12-13, reformulés à ma demande) : agrandir les boutons de la navbar, puis placer le nom « kokorok » en haut à gauche, sur la même ligne que des boutons encore plus grands.
+
+Résultat : nom à gauche, boutons à droite (96 px, ou 70 px sous 860 px). Quand la place manque (petits téléphones), les boutons passent sous le nom : ce comportement a été proposé par l'IA. L'IA a contrôlé des captures d'écran à 320, 375, 768, 1024 et 1280 px. Je n'ai pas encore revérifié la navbar moi-même.
+
+Demande suivante (2026-12-13) : nom « kokorok » tout à gauche et boutons centrés au milieu de la page. Sous 700 px, les boutons passent sous le nom, toujours centrés (seuil proposé par l'IA).
+
+Logo (2026-12-13) : j'ai fourni l'image et demandé de la détourer sur fond transparent, de la placer à côté de « kokorok » dans la navbar, d'agrandir un peu le nom et d'utiliser le même logo dans l'onglet et dans les résultats Google. L'IA a généré les fichiers avec `sharp`. L'icône d'écran d'accueil (iOS) garde le fond vert d'origine. Avec ce nom plus grand, les boutons passent sous le nom en dessous de 768 px (au lieu de 700).
+
+Demande suivante : le logo devient la première lettre de « kokorok » dans la navbar. Le nom complet reste lu par les lecteurs d'écran (texte caché à l'écran).
+
+## Entrée 3 : Page des régions de BOTW (3e endpoint de l'API)
+
+> Entrée ouverte le 2026-12-11. **La spécification (section 1) est à rédiger par Yann avant tout code.** Rien n'est codé pour l'instant.
+>
+> Contexte (voir `docs/CHOIX_TECHNIQUES.md` §2) : l'API propose `GET /v3/regions/all` (15 régions de BOTW : sanctuaires, sanctuaires du DLC, villages) et `GET /v3/regions/{nom}`. Yann a validé une page à part, sans lien avec les objets de l'encyclopédie.
+
+### 1. Spécification (rédigée avant le prompt)
+- **Objectif** :
+- **Comportement responsive** :
+  - Petit écran :
+  - Moyen écran :
+  - Grand écran :
+  - Justification des seuils :
+- **Contraintes** (accessibilité, performance, sémantique, typage) :
+- **Critères d'acceptation** :
+
+### 2. Prompt
+> (à remplir après la spécification)
+
+### 3. Analyse du résultat
+| Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
+| --- | --- | --- |
+|  |  |  |
+
+### 4. Vérification
+- [ ] Testé à 320px, 768px, 1280px
+- [ ] Testé au clavier
+- [ ] Testé avec agrandissement à 200 %
+- [ ] `npm run build` sans erreur
 
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
 

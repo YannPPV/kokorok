@@ -5,12 +5,6 @@
    c'est grid-template-areas qui le place visuellement en haut. */
 .item-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  grid-template-areas:
-    'back  back'
-    'frame title'
-    'frame content';
   column-gap: 56px;
   align-items: start;
   max-width: 1400px;
@@ -260,13 +254,6 @@
 @media (max-width: 700px) {
   /* Une seule colonne : retour, image, titre, fiche. */
   .item-detail {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas:
-      'back'
-      'frame'
-      'title'
-      'content';
     padding: 0 16px 56px;
   }
 

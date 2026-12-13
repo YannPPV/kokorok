@@ -1,3 +1,6 @@
+// Script plus utilisé par l'application : il génère public/data/botw.json et totk.json.
+// L'application appelle désormais l'API directement (data/api.ts), ces JSON ne sont plus lus.
+// Gardé pour l'historique de la migration.
 import { writeFile } from 'node:fs/promises';
 import type { ApiItem, Item } from '../types/items';
 import { slugify } from '../data/slug.ts';

@@ -1,76 +1,79 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-05
+Dernière mise à jour : 2026-12-13 (responsive : navbar corrigée, restent quelques tests ; page des régions : spécification à écrire)
 
-**Objectif : mettre en ligne kokorok pour le devoir de web design.**
+**Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
+
+Répartition des documents : voir le tableau de `AGENTS.md`. Ici : l'état seulement. Les raisons des choix sont dans `docs/CHOIX_TECHNIQUES.md`, les tests dans `AI_LOG.md`.
 
 ## Reprendre le projet
 
 1. `npm install` (si `node_modules` est absent).
 2. `npm run dev`, puis ouvrir http://localhost:5173.
-3. Pour rafraîchir les données depuis l'API : `node --experimental-strip-types script/fetch-items.mts` (ou `npx tsx script/fetch-items.mts`). Cela réécrit `public/data/botw.json` et `public/data/totk.json`.
-4. Avant de coder : lire `AGENTS.md` et les guides dans `node_modules/next/dist/docs/` (cette version de Next a des changements cassants).
-5. Vérifier avant la mise en ligne : `npm run lint` puis `npm run build`.
+3. Avant de coder : lire `AGENTS.md` et les guides de `node_modules/next/dist/docs/` (cette version de Next a des changements cassants).
+4. Avant la mise en ligne : `npm run lint` puis `npm run build`.
 
-Branche de travail : `dev`. Dernier état connu : arbre propre, dernier commit « ajout mentions légales ».
+Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le script `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés.
 
 ## Fait
 
 - Migration de React vers Next.js (partie encyclopédie).
-- Passage de l'identifiant au slug dans les URLs.
-- Page d'accueil, page « à propos », mentions légales, page 404.
-- Encyclopédie avec choix du jeu, filtre par catégorie et fiche détaillée.
-- Mention des fonctionnalités à venir.
+- Slugs dans les URLs, fiche détaillée en composant serveur avec `generateStaticParams`.
+- Pages : accueil, « à propos », mentions légales, 404.
+- Encyclopédie : choix du jeu, filtre par catégorie, recherche par nom, pagination, fiche détaillée.
+- Migration vers l'API Hyrule Compendium : codée, testée par Yann (sauf le responsive), entrée 1 d'`AI_LOG.md` terminée. Écarts connus : voir `docs/CHOIX_TECHNIQUES.md` §3.
+- `error.tsx` pour l'encyclopédie.
+- README rédigé (reste à compléter, voir plus bas).
 
 ## En cours
 
-- Rien de noté pour l'instant. À remplir au début de chaque session.
+- **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
+- **Responsive en Tailwind** : codé et en partie testé (`AI_LOG.md`, entrée 2). **Restent à tester** : 320 / 768 / 1280 px et la nouvelle navbar (nom à gauche, boutons centrés). Non commité. Choix techniques : `docs/CHOIX_TECHNIQUES.md` §6.
 
 ## À faire
 
-### Priorité : exigences du devoir (voir `docs/EVALUATION.md`, rendu le 20/12/2026 à 23h59)
-- [x] `AI_LOG.md` créé à la racine (modèle prêt, **0 entrée sur 3 minimum**). Chaque entrée exige une spécification écrite par Yann avant le prompt.
-- [x] README rédigé (2026-12-05). Il reste à compléter : URL en ligne, public cible, justification du CSS et des seuils, captures, scores.
+### Exigences du devoir (voir `docs/EVALUATION.md`)
+
 - [ ] Corriger les exigences non remplies (tableau ci-dessous).
 - [ ] Relever les scores Lighthouse (mobile) et EcoIndex sur la version compilée.
+- [ ] Compléter le README : URL en ligne, public cible, justification du CSS et des seuils, captures, scores.
 
-#### Exigences obligatoires : état au 2026-12-05
+#### Exigences obligatoires : état au 2026-12-11
 
 | Exigence | État | Constat |
 |---|---|---|
-| Mise en page qui change de structure sur au moins 2 supports | ⚠️ à tester | Media queries présentes (420 à 1100 px), mais jamais testées à 320 / 768 / 1280 px. |
-| Au moins 3 endpoints d'une même API exploités | ❌ | Un seul endpoint (`/compendium/all`), appelé par le script et non par l'application. |
+| Mise en page qui change de structure sur au moins 2 supports | ⚠️ à finir de tester | Codé en Tailwind (voir « En cours »). |
+| Au moins 3 endpoints d'une même API exploités | ⚠️ 2 sur 3 | `all` et `category` (`data/api.ts`). Le 3e sera `regions/all` (page des régions de BOTW) : voir « En cours » et `docs/CHOIX_TECHNIQUES.md` §2. |
 | Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`. |
-| Réponses d'API typées | ⚠️ | Types définis dans `types/items.ts`, mais `response.json()` renvoie `any` dans `data/item.tsx` et dans le script. |
-| Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. |
-| `.env.example` | ✅ non applicable | Pas de clé. Si une clé apparaît : ajouter `!.env.example` au `.gitignore` (`.env*` l'ignore sinon). |
-| `npm run build` sans erreur | ✅ | Build réussi le 2026-12-05. |
-| Déploiement Vercel public | ❌ | Aucune trace de déploiement. |
-| `AI_LOG.md`, 3 entrées minimum | ❌ | Fichier créé, 0 entrée. |
+| Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |
+| Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
+| `npm run build` sans erreur | ✅ | Relancé le 2026-12-11. |
+| Déploiement Vercel public | ⚠️ | Projet Vercel branché sur `main` (selon Yann), qui ne contient que le commit initial : le site en ligne n'est pas le vrai site. URL à noter ici. |
+| `AI_LOG.md`, 3 entrées minimum | ⚠️ | 1 entrée terminée (API) ; entrée 2 (responsive) remplie, quelques tests restants ; entrée 3 (régions) ouverte, spécification à écrire. `next/image` reste possible comme 4e. |
 
-Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ❌, historique « données simulées puis API réelle » ❌ (non visible dans les commits), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌ (à rédiger).
+Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
 
-Autres constats : `npm run lint` donne 1 erreur (`app/encyclopedia/page.tsx:38`, `setState` dans un `useEffect`) et 3 avertissements (`<img>`). Le sujet demande des services dans `lib/` : le projet utilise `data/`.
+Autre constat : le sujet demande des services dans `lib/`, le projet utilise `data/`.
 
-### Priorité : mise en ligne (devoir)
-- [ ] Vérifier que `npm run build` passe sans erreur.
-- [ ] Choisir l'hébergeur (Vercel est le plus simple pour Next.js) et déployer depuis `main`.
-- [ ] Tester le site en ligne : toutes les pages, les fiches des deux jeux, la 404.
-- [ ] Vérifier le responsive (mobile, tablette, desktop).
-- [ ] Vérifier l'accessibilité : contrastes, `alt` des images, navigation clavier, titres.
-- [ ] Remplacer le `README.md` (encore celui de `create-next-app`) par une vraie présentation, avec l'URL du site.
+### Mise en ligne
+
+- [ ] Fusionner `dev` dans `main` (ou changer la branche de production dans Vercel), puis noter l'URL.
+- [ ] Tester le site en ligne : toutes les pages, les fiches des deux jeux, la 404, les images en production.
+- [ ] Vérifier l'accessibilité : contrastes, `alt`, navigation clavier, titres.
 
 ### Améliorations techniques
-- [ ] Rendre la fiche détaillée (`app/encyclopedia/[game]/[slug]/page.tsx`) côté serveur avec `generateStaticParams`, au lieu du `'use client'` + `useEffect` actuel.
-- [ ] Le bouton « Back » renvoie toujours à `/encyclopedia` : conserver le jeu et la catégorie choisis.
-- [ ] SEO : suivre et traiter la liste de `docs/SEO.md` (métadonnées par page, `lang`, sitemap, robots, Open Graph).
+
+- [ ] Bouton « Back » de la fiche : conserver le jeu et la catégorie (repoussé par Yann le 2026-12-11 ; possible maintenant que le jeu et la catégorie sont dans l'adresse).
+- [ ] Supprimer le scroll horizontal de la zone des catégories (encyclopédie), repoussé par Yann.
+- [ ] SEO : suivre la liste de `docs/SEO.md`.
 - [ ] Supprimer le code commenté (`allItems`) dans `script/fetch-items.mts`.
+- [ ] `next/image` (en réserve, Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5. Si gardé, ce sera la 3e entrée d'`AI_LOG.md`, avec sa spécification écrite par Yann avant le code.
 
 ### Plus tard (hors devoir)
+
 - [ ] Fonctionnalités d'échange et de partage de créations (annoncées « à venir » sur le site).
 
 ## Points d'attention
 
-- Les images viennent de l'API Hyrule Compendium : vérifier qu'elles s'affichent en production.
-- `public/data/*.json` est versionné : relancer le script de fetch change ces fichiers.
+- `public/data/*.json` est versionné mais plus lu : relancer le script de fetch change ces fichiers.
 - Le bloc `nextjs-agent-rules` d'`AGENTS.md` est régénéré par `next dev` : ne pas le modifier.

@@ -12,27 +12,10 @@ export function NavBar() {
     <div className="navbar">
       <div className="navbar__inner">
         <span className="navbar__title">
-          <svg
-            className="navbar__logo"
-            width="26"
-            height="26"
-            viewBox="0 0 34 34"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M17 2 L32 17 L17 32 L2 17 Z"
-              stroke="#4FD8E8"
-              strokeWidth="1.6"
-            />
-            <path
-              d="M17 9 L25 17 L17 25 L9 17 Z"
-              stroke="#72BFEC"
-              strokeWidth="1.2"
-            />
-            <circle cx="17" cy="17" r="2.2" fill="#D9B65A" />
-          </svg>
-          kokorok
+          {/* Le logo sert de « K ». Les lecteurs d'écran lisent le nom entier, caché à l'écran. */}
+          <span className="sr-only">kokorok</span>
+          <img className="navbar__logo" src="/images/logo.png" alt="" width="44" height="44" />
+          <span aria-hidden="true">okorok</span>
         </span>
         <nav className="navbar__nav" aria-label="Main">
           <Link href="/" className={cls('/', true)}>

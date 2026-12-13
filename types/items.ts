@@ -45,6 +45,8 @@ export type Creature = Base & {
 };
 
 export type ApiItem = Material | Monster | Treasure | Equipment | Creature;
+export type Game = 'botw' | 'totk';
+export type Category = ApiItem['category'];
 export type Item = ApiItem & { game: 'botw' | 'totk' } & {slug : string};
 
 export type ItemCardProps = {

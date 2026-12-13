@@ -23,9 +23,6 @@
 }
 
 .footer__main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(150px, 0.7fr) minmax(0, 1fr);
-  gap: 64px;
   padding-bottom: 40px;
 }
 
@@ -144,21 +141,6 @@
   font-size: inherit;
 }
 
-@media (max-width: 900px) {
-  .footer__main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-  }
-
-  .footer__brand {
-    grid-column: 1 / -1;
-  }
-
-  .footer__description {
-    max-width: 480px;
-  }
-}
-
 @media (max-width: 540px) {
   .footer {
     margin-top: 32px;
@@ -169,8 +151,6 @@
   }
 
   .footer__main {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
     padding-bottom: 28px;
   }
 

@@ -16,7 +16,7 @@ L'IA générative est autorisée, à condition d'être documentée dans `AI_LOG.
 - APRÈS la génération, proposer de compléter l'entrée de `AI_LOG.md`.
 - Ne jamais inventer une spécification après coup, un test non réalisé ou un score d'audit.
 - L'étudiant décide de ce qui est conservé, corrigé ou rejeté, et le justifie.
-- Expliquer le code produit : l'étudiant doit pouvoir le commenter ou le modifier en direct à la soutenance.
+- Expliquer le code produit : l'étudiant doit pouvoir le commenter ou le modifier.
 - Les simples questions de syntaxe n'ont pas à être journalisées.
 - Minimum : 3 entrées.
 
@@ -116,10 +116,6 @@ Présentation (objet, finalité, public), stack et justification CSS, lancement 
 | Démarche (`AI_LOG.md`, README, historique Git) | 3 |
 
 Bonus (3 points maximum) : UI/UX (+1), intégration API (+0,5), code propre (+0,5), prix du public (+1).
-
-## Soutenance (condition de validation)
-
-Démonstration en ligne du mobile au desktop, présentation d'une ou deux entrées de `AI_LOG.md`, échange sur les choix techniques avec possible modification du code en direct.
 
 ## Rendu
 

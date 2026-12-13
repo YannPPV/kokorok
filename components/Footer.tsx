@@ -6,7 +6,7 @@ export default async function Footer() {
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <div className="footer__main">
+        <div className="footer__main grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.3fr)_minmax(150px,0.7fr)_minmax(0,1fr)] xl:gap-16">
           <div className="footer__brand">
             <Link
               className="footer__logo"
