@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { NavBar } from '../components/navbar'
 import Footer from '../components/Footer'
 import '../styles/global.css'
+import '../styles/shared.css'
 
 export const metadata: Metadata = { title: 'kokorok' }
 

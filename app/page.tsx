@@ -5,14 +5,14 @@ function Home() {
   return (
     <main className="home">
       {/* Héros */}
-      <section className="home__hero home__panel home__panel--glow" aria-labelledby="home-title">
+      <section className="home__hero panel panel--glow" aria-labelledby="home-title">
         <svg className="home__rune" viewBox="0 0 620 620" fill="none" aria-hidden="true">
-          <g className="home__spin">
+          <g className="rune-spin">
             <circle cx="310" cy="310" r="300" stroke="#2A5868" strokeWidth="1" strokeDasharray="2 10" />
             <path d="M310 4 V26 M310 594 V616 M4 310 H26 M594 310 H616" stroke="#D9B65A" strokeWidth="1.5" />
           </g>
-          <circle className="home__pulse" cx="310" cy="310" r="240" stroke="#4FD8E8" strokeWidth="1" />
-          <g className="home__spin home__spin--reverse">
+          <circle className="rune-pulse" cx="310" cy="310" r="240" stroke="#4FD8E8" strokeWidth="1" />
+          <g className="rune-spin home__spin--reverse">
             <circle cx="310" cy="310" r="185" stroke="#72BFEC" strokeWidth="1" strokeDasharray="40 12 4 12" />
           </g>
           <circle cx="310" cy="310" r="130" stroke="#2A5868" strokeWidth="1" />
@@ -39,10 +39,10 @@ function Home() {
 
       {/* Encyclopédie */}
       <section className="home__section" aria-labelledby="home-enc">
-        <div className="home__section-head">
-          <h2 id="home-enc" className="home__label">The Encyclopedia</h2>
+        <div className="section-head">
+          <h2 id="home-enc" className="label">The Encyclopedia</h2>
         </div>
-        <div className="home__enc home__panel grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-14">
+        <div className="home__enc panel grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-14">
           <div>
             <h3 className="home__h2">Every item of Hyrule, in one place</h3>
             <p className="home__entry">All the items of Breath of the Wild and Tears of the Kingdom, ready to look up before you trade.</p>
@@ -104,12 +104,12 @@ function Home() {
 
       {/* Étapes de partage */}
       <section className="home__section" aria-labelledby="home-share">
-        <div className="home__section-head">
-          <h2 id="home-share" className="home__label">How to share a creation</h2>
-          <span className="home__soon-badge">Coming soon</span>
+        <div className="section-head">
+          <h2 id="home-share" className="label">How to share a creation</h2>
+          <span className="home__soon-badge badge-soon">Coming soon</span>
         </div>
         <ol className="home__steps grid grid-cols-1 gap-3 xl:grid-cols-3 xl:gap-6.5">
-          <li className="home__step home__panel">
+          <li className="home__step panel">
             <div className="home__step-head">
               <span className="home__step-num" aria-hidden="true">1</span>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -120,7 +120,7 @@ function Home() {
             <h3 className="home__step-title">Create it in Zelda Notes</h3>
             <p className="home__step-text">Build your creation, then save it with Zelda Notes in the Nintendo Switch app.</p>
           </li>
-          <li className="home__step home__panel">
+          <li className="home__step panel">
             <div className="home__step-head">
               <span className="home__step-num" aria-hidden="true">2</span>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -133,7 +133,7 @@ function Home() {
             <h3 className="home__step-title">Get the QR code</h3>
             <p className="home__step-text">Save the QR code image the app gives you.</p>
           </li>
-          <li className="home__step home__panel">
+          <li className="home__step panel">
             <div className="home__step-head">
               <span className="home__step-num" aria-hidden="true">3</span>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -148,10 +148,10 @@ function Home() {
 
       {/* Bientôt disponible */}
       <section className="home__section home__section--last" aria-labelledby="home-soon">
-        <div className="home__section-head">
-          <h2 id="home-soon" className="home__label">Coming soon</h2>
+        <div className="section-head">
+          <h2 id="home-soon" className="label">Coming soon</h2>
         </div>
-        <div className="home__soon home__panel home__panel--gold grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:gap-14">
+        <div className="home__soon panel panel--gold grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:gap-14">
           <div>
             <span className="home__pill">
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">

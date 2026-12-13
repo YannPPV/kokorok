@@ -23,12 +23,13 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 - Encyclopédie : choix du jeu, filtre par catégorie, recherche par nom, pagination, fiche détaillée.
 - Migration vers l'API Hyrule Compendium : codée, testée par Yann (sauf le responsive), entrée 1 d'`AI_LOG.md` terminée. Écarts connus : voir `docs/CHOIX_TECHNIQUES.md` §3.
 - `error.tsx` pour l'encyclopédie.
+- Mise en commun des styles répétés (`docs/CHOIX_TECHNIQUES.md` §7).
 - README rédigé (reste à compléter, voir plus bas).
 
 ## En cours
 
 - **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
-- **Responsive en Tailwind** : codé et en partie testé (`AI_LOG.md`, entrée 2). **Restent à tester** : 320 / 768 / 1280 px et la nouvelle navbar (nom à gauche, boutons centrés). Non commité. Choix techniques : `docs/CHOIX_TECHNIQUES.md` §6.
+- **Responsive en Tailwind** : codé et en partie testé (`AI_LOG.md`, entrée 2). **Restent à tester** : 320 / 768 / 1280 px et la nouvelle navbar (nom à gauche, boutons centrés). Choix techniques : `docs/CHOIX_TECHNIQUES.md` §6.
 
 ## À faire
 
@@ -48,7 +49,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 | Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
 | `npm run build` sans erreur | ✅ | Relancé le 2026-12-11. |
-| Déploiement Vercel public | ⚠️ | Projet Vercel branché sur `main` (selon Yann), qui ne contient que le commit initial : le site en ligne n'est pas le vrai site. URL à noter ici. |
+| Déploiement Vercel public | ⚠️ à vérifier | `dev` fusionnée dans `main` le 2026-12-13. Résultat du déploiement à contrôler dans Vercel, puis noter l'URL ici. |
 | `AI_LOG.md`, 3 entrées minimum | ⚠️ | 1 entrée terminée (API) ; entrée 2 (responsive) remplie, quelques tests restants ; entrée 3 (régions) ouverte, spécification à écrire. `next/image` reste possible comme 4e. |
 
 Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
@@ -57,7 +58,7 @@ Autre constat : le sujet demande des services dans `lib/`, le projet utilise `da
 
 ### Mise en ligne
 
-- [ ] Fusionner `dev` dans `main` (ou changer la branche de production dans Vercel), puis noter l'URL.
+- [ ] Vérifier le déploiement Vercel de `main`, puis noter l'URL.
 - [ ] Tester le site en ligne : toutes les pages, les fiches des deux jeux, la 404, les images en production.
 - [ ] Vérifier l'accessibilité : contrastes, `alt`, navigation clavier, titres.
 

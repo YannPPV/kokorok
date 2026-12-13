@@ -181,6 +181,12 @@ Le devoir impose un seul framework CSS ; Yann a demandé de favoriser Tailwind a
 - Les utilitaires Tailwind sont dans une couche CSS ; un CSS écrit à la main hors couche passe toujours devant. Pour un même élément, les colonnes ne sont donc écrites que d'un côté : les `grid-template-columns` et les `@media` correspondants ont été retirés des fichiers CSS.
 - Le CSS Tailwind du serveur de dev peut être périmé après un changement de classes : vider `.next` et relancer.
 
+## 7. Styles communs : des classes dans `styles/shared.css`
+
+- **Contexte** : le panneau, les titres, le badge « Coming soon » et les animations des runes étaient copiés dans plusieurs pages, et le CSS est le premier langage du dépôt.
+- **Choix** : des classes CSS partagées, importées dans `app/layout.tsx` avant le CSS des pages, pour qu'une page puisse les ajuster. Des composants React auraient demandé de changer davantage le JSX.
+- **Conséquence** : les petites différences restent dans le CSS de la page (`.home__soon-badge`, `.legal__label`, `.legal__panel`).
+
 ## Annexe — options de cache de Next 16 avec Cache Components
 
 Source : `node_modules/next/dist/docs/app/getting-started/caching.md` et `functions/cacheLife.md`.

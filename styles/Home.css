@@ -5,65 +5,6 @@
   padding: 40px 40px 0;
 }
 
-/* ---------- Panneaux (.ks-panel) ---------- */
-
-/* Panneau vitré : fond translucide flouté + coins lumineux haut-gauche / bas-droite. */
-.home__panel {
-  position: relative;
-  background: rgba(16, 37, 48, 0.78);
-  border: 1px solid rgba(114, 191, 236, 0.3);
-  border-radius: 4px;
-  box-shadow:
-    inset 0 0 0 1px rgba(10, 22, 29, 0.55),
-    inset 0 0 36px rgba(79, 216, 232, 0.05);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-.home__panel::before,
-.home__panel::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-
-.home__panel::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--glow);
-  border-left: 2px solid var(--glow);
-  border-top-left-radius: 4px;
-}
-
-.home__panel::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--glow);
-  border-right: 2px solid var(--glow);
-  border-bottom-right-radius: 4px;
-}
-
-/* Variante lumineuse (.ks-panel-glow) */
-.home__panel--glow {
-  border-color: rgba(79, 216, 232, 0.75);
-  box-shadow:
-    0 0 28px rgba(79, 216, 232, 0.16),
-    inset 0 0 40px rgba(79, 216, 232, 0.08);
-}
-
-/* Variante dorée (section « Coming soon ») */
-.home__panel--gold {
-  border-color: rgba(217, 182, 90, 0.55);
-}
-
-.home__panel--gold::before,
-.home__panel--gold::after {
-  border-color: var(--gold);
-}
-
 /* ---------- Boutons (.ks-btn) ---------- */
 .home__btn {
   position: relative;
@@ -142,37 +83,10 @@
   pointer-events: none;
 }
 
-/* Rotation lente des anneaux (60s et 90s en sens inverse) ;
-   transform-box: fill-box fait tourner le groupe autour de son propre centre. */
-.home__spin {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: home-spin 60s linear infinite;
-}
-
+/* Deuxième anneau : plus lent et en sens inverse. */
 .home__spin--reverse {
   animation-duration: 90s;
   animation-direction: reverse;
-}
-
-.home__pulse {
-  animation: home-pulse 3s ease-in-out infinite;
-}
-
-@keyframes home-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes home-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.85;
-  }
 }
 
 /* Les éléments du héros passent au-dessus de la rune (position: relative). */
@@ -251,34 +165,6 @@
 
 .home__section--last {
   margin-bottom: 100px;
-}
-
-/* Titre de section suivi d'un filet qui remplit la ligne (.ks-section-head) :
-   ::after prend la place restante (flex: 1) et dessine un trait dégradé
-   terminé par un petit carré à droite (second fond). */
-.home__section-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 26px;
-}
-
-.home__section-head::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background:
-    linear-gradient(90deg, rgba(114, 191, 236, 0.5), rgba(114, 191, 236, 0.05) 85%, transparent),
-    linear-gradient(var(--blue), var(--blue)) right center / 6px 6px no-repeat;
-}
-
-.home__label {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--orange);
 }
 
 .home__h2 {
@@ -657,17 +543,6 @@
 }
 
 .home__soon-badge {
-  display: inline-flex;
-  align-items: center;
   height: 26px;
   padding: 0 10px;
-  border: 1px solid var(--gold);
-  border-radius: 2px;
-  background: rgba(10, 22, 29, 0.8);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  white-space: nowrap;
 }

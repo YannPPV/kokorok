@@ -6,72 +6,7 @@
   padding: 0 40px 100px;
 }
 
-/* ---------- Panneaux (.ks-panel) ---------- */
-.about__panel {
-  position: relative;
-  background: rgba(16, 37, 48, 0.78);
-  border: 1px solid rgba(114, 191, 236, 0.3);
-  border-radius: 4px;
-  box-shadow:
-    inset 0 0 0 1px rgba(10, 22, 29, 0.55),
-    inset 0 0 36px rgba(79, 216, 232, 0.05);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-/* Coins lumineux haut-gauche / bas-droite. */
-.about__panel::before,
-.about__panel::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-
-.about__panel::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--glow);
-  border-left: 2px solid var(--glow);
-  border-top-left-radius: 4px;
-}
-
-.about__panel::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--glow);
-  border-right: 2px solid var(--glow);
-  border-bottom-right-radius: 4px;
-}
-
-.about__panel--glow {
-  border-color: rgba(79, 216, 232, 0.75);
-  box-shadow:
-    0 0 28px rgba(79, 216, 232, 0.16),
-    inset 0 0 40px rgba(79, 216, 232, 0.08);
-}
-
-.about__panel--gold {
-  border-color: rgba(217, 182, 90, 0.55);
-}
-
-.about__panel--gold::before,
-.about__panel--gold::after {
-  border-color: var(--gold);
-}
-
 /* ---------- Textes communs ---------- */
-.about__label {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--orange);
-}
-
 .about__label--gold {
   margin-bottom: 10px;
   color: var(--gold);
@@ -83,23 +18,6 @@
   color: var(--muted);
 }
 
-/* Titre de section + filet qui remplit la ligne (.ks-section-head). */
-.about__section-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 26px;
-}
-
-.about__section-head::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background:
-    linear-gradient(90deg, rgba(114, 191, 236, 0.5), rgba(114, 191, 236, 0.05) 85%, transparent),
-    linear-gradient(var(--blue), var(--blue)) right center / 6px 6px no-repeat;
-}
-
 .about__section {
   margin-top: 68px;
 }
@@ -109,18 +27,8 @@
   margin: 44px 0 30px;
 }
 
-.about__head .about__label {
+.about__head .label {
   margin-bottom: 10px;
-}
-
-.about__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(38px, 3vw + 22px, 56px);
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  text-shadow: 0 0 24px rgba(79, 216, 232, 0.25);
 }
 
 /* ---------- Introduction (.ksa-intro) ---------- */
@@ -150,37 +58,7 @@
   max-width: 290px;
 }
 
-/* Anneau extérieur qui tourne lentement, cercle qui pulse. */
-.about__spin {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: about-spin 60s linear infinite;
-}
-
-.about__pulse {
-  animation: about-pulse 3s ease-in-out infinite;
-}
-
-@keyframes about-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes about-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
 /* ---------- Fonctionnalités (.ksa-feats) ---------- */
-.about__feats {
-}
-
 .about__feat {
   display: flex;
   flex-direction: column;
@@ -226,23 +104,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-}
-
-/* Badge doré, même style que « In development » sur l'accueil. */
-.about__soon {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--gold);
-  border-radius: 2px;
-  background: rgba(10, 22, 29, 0.8);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .about__feat-text {

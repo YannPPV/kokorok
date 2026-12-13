@@ -6,12 +6,12 @@ function About() {
     <main className="about">
       {/* En-tête */}
       <div className="about__head">
-        <p className="about__label">About &amp; FAQ</p>
-        <h1 className="about__title">About kokorok</h1>
+        <p className="label">About &amp; FAQ</p>
+        <h1 className="page-title">About kokorok</h1>
       </div>
 
       {/* Introduction */}
-      <section className="about__intro about__panel about__panel--glow grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:gap-12" aria-label="Introduction">
+      <section className="about__intro panel panel--glow grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:gap-12" aria-label="Introduction">
         <div className="about__intro-text">
           <p className="about__entry">
             A community fan site for Breath of the Wild and Tears of the Kingdom players: look up items, trade with
@@ -20,10 +20,10 @@ function About() {
           <p className="about__muted">kokorok is a student project, built by fans for fans.</p>
         </div>
         <svg className="about__rune" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-          <g className="about__spin">
+          <g className="rune-spin">
             <circle cx="110" cy="110" r="104" stroke="#2A5868" strokeDasharray="2 8" />
           </g>
-          <circle className="about__pulse" cx="110" cy="110" r="80" stroke="#4FD8E8" />
+          <circle className="rune-pulse" cx="110" cy="110" r="80" stroke="#4FD8E8" />
           <path d="M110 40 L180 110 L110 180 L40 110 Z" stroke="#72BFEC" strokeWidth="1.4" />
           <path d="M110 75 L145 110 L110 145 L75 110 Z" stroke="#4FD8E8" strokeWidth="1.4" />
           <circle cx="110" cy="110" r="5" fill="#D9B65A" />
@@ -32,11 +32,11 @@ function About() {
 
       {/* Fonctionnalités */}
       <section className="about__section" aria-labelledby="about-what">
-        <div className="about__section-head">
-          <h2 id="about-what" className="about__label">What you can do</h2>
+        <div className="section-head">
+          <h2 id="about-what" className="label">What you can do</h2>
         </div>
         <div className="about__feats grid grid-cols-1 gap-4 xl:grid-cols-3 xl:gap-6.5">
-          <div className="about__feat about__panel">
+          <div className="about__feat panel">
             <span className="about__ico" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path d="M12 3 L18 9 L12 21 L6 9 Z M6 9 H18" stroke="currentColor" strokeWidth="1.8" />
@@ -51,7 +51,7 @@ function About() {
               </svg>
             </Link>
           </div>
-          <div className="about__feat about__panel">
+          <div className="about__feat panel">
             <span className="about__ico" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path d="M4 8 H19 M15 4 L19 8 L15 12 M20 16 H5 M9 12 L5 16 L9 20" stroke="currentColor" strokeWidth="1.8" />
@@ -59,11 +59,11 @@ function About() {
             </span>
             <div className="about__feat-head">
               <h3 className="about__feat-title">Trades</h3>
-              <span className="about__soon">Coming soon</span>
+              <span className="badge-soon">Coming soon</span>
             </div>
             <p className="about__feat-text">Post what you offer and what you need, then contact other players to swap.</p>
           </div>
-          <div className="about__feat about__panel">
+          <div className="about__feat panel">
             <span className="about__ico" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path d="M4 17 L10 6 L14 13 L20 9 V17 Z" stroke="currentColor" strokeWidth="1.8" />
@@ -71,7 +71,7 @@ function About() {
             </span>
             <div className="about__feat-head">
               <h3 className="about__feat-title">Creations</h3>
-              <span className="about__soon">Coming soon</span>
+              <span className="badge-soon">Coming soon</span>
             </div>
             <p className="about__feat-text">Share your Autobuild creations with their Zelda Notes QR code, and discover others.</p>
           </div>
@@ -81,12 +81,12 @@ function About() {
       {/* FAQ + feuille de route */}
       <div className="about__lower grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-8.5">
         <section aria-labelledby="about-faq">
-          <div className="about__section-head">
-            <h2 id="about-faq" className="about__label">FAQ</h2>
+          <div className="section-head">
+            <h2 id="about-faq" className="label">FAQ</h2>
           </div>
           {/* <details>/<summary> : accordéon natif du navigateur, sans état React. */}
           <div className="about__faq">
-            <details className="about__qa about__panel" open>
+            <details className="about__qa panel" open>
               <summary className="about__q">
                 <span>Do I need an account?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -98,7 +98,7 @@ function About() {
                 for a later version.
               </p>
             </details>
-            <details className="about__qa about__panel">
+            <details className="about__qa panel">
               <summary className="about__q">
                 <span>Which games are covered?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -109,7 +109,7 @@ function About() {
                 Breath of the Wild and Tears of the Kingdom. Each item belongs to one game in the Encyclopedia.
               </p>
             </details>
-            <details className="about__qa about__panel">
+            <details className="about__qa panel">
               <summary className="about__q">
                 <span>How does a trade work?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -121,7 +121,7 @@ function About() {
                 on the trade, then you swap in game.
               </p>
             </details>
-            <details className="about__qa about__panel">
+            <details className="about__qa panel">
               <summary className="about__q">
                 <span>Is this official?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -132,7 +132,7 @@ function About() {
                 No. kokorok is a fan project. It is not made, approved or supported by Nintendo.
               </p>
             </details>
-            <details className="about__qa about__panel">
+            <details className="about__qa panel">
               <summary className="about__q">
                 <span>How do I report a problem?</span>
                 <svg className="about__chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -146,8 +146,8 @@ function About() {
           </div>
         </section>
 
-        <aside className="about__road about__panel about__panel--gold" aria-labelledby="about-road">
-          <h2 id="about-road" className="about__label about__label--gold">Roadmap</h2>
+        <aside className="about__road panel panel--gold" aria-labelledby="about-road">
+          <h2 id="about-road" className="label about__label--gold">Roadmap</h2>
           <ol className="about__road-list">
             <li>
               <span className="about__ver about__ver--now"><span>V1</span></span>

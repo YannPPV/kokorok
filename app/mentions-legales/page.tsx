@@ -10,13 +10,13 @@ function MentionsLegales() {
   return (
     <main className="legal">
       <div className="legal__head">
-        <p className="legal__label">Informations</p>
-        <h1 className="legal__title">Mentions légales</h1>
+        <p className="label legal__label">Informations</p>
+        <h1 className="page-title">Mentions légales</h1>
         <p className="legal__updated">Dernière mise à jour : décembre 2026</p>
       </div>
 
       <div className="legal__grid grid grid-cols-1 gap-4 xl:grid-cols-2 xl:gap-6.5">
-        <section className="legal__panel" aria-labelledby="legal-editeur">
+        <section className="panel legal__panel" aria-labelledby="legal-editeur">
           <h2 id="legal-editeur" className="legal__heading">Éditeur du site</h2>
           <p>
             kokorok est un projet de fans, non commercial, réalisé dans un cadre personnel et étudiant.
@@ -34,7 +34,7 @@ function MentionsLegales() {
           </ul>
         </section>
 
-        <section className="legal__panel" aria-labelledby="legal-hebergeur">
+        <section className="panel legal__panel" aria-labelledby="legal-hebergeur">
           <h2 id="legal-hebergeur" className="legal__heading">Hébergeur</h2>
           <ul className="legal__list">
             <li><span>Société</span> Vercel Inc.</li>
@@ -47,7 +47,7 @@ function MentionsLegales() {
         </section>
       </div>
 
-      <section className="legal__panel legal__panel--wide" aria-labelledby="legal-ip">
+      <section className="panel legal__panel legal__panel--wide" aria-labelledby="legal-ip">
         <h2 id="legal-ip" className="legal__heading">Propriété intellectuelle</h2>
         <p>
           kokorok est un projet de fans, <strong>non affilié à Nintendo</strong> et non approuvé par
@@ -66,7 +66,7 @@ function MentionsLegales() {
         </p>
       </section>
 
-      <section className="legal__panel legal__panel--wide" aria-labelledby="legal-data">
+      <section className="panel legal__panel legal__panel--wide" aria-labelledby="legal-data">
         <h2 id="legal-data" className="legal__heading">Données personnelles et cookies</h2>
         <p>
           kokorok ne demande aucun compte et ne collecte aucune donnée personnelle via un formulaire.
@@ -89,7 +89,7 @@ function MentionsLegales() {
         </p>
       </section>
 
-      <section className="legal__panel legal__panel--wide" aria-labelledby="legal-resp">
+      <section className="panel legal__panel legal__panel--wide" aria-labelledby="legal-resp">
         <h2 id="legal-resp" className="legal__heading">Responsabilité</h2>
         <p>
           Les informations sont fournies à titre indicatif et peuvent contenir des erreurs ou être incomplètes.

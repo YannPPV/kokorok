@@ -17,7 +17,7 @@ Règles qui changent ma façon de travailler (usage de l'IA) :
 
 ### Stack
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind 4 (via `@tailwindcss/turbopack`).
-- Le style est surtout dans des fichiers CSS (un par composant) dans `styles/`.
+- Le style est surtout dans des fichiers CSS (un par composant, plus `shared.css` pour les styles communs) dans `styles/`.
 - Les données viennent de l'API Hyrule Compendium, appelée côté serveur par `data/api.ts` (cache `'use cache'`). Chaque objet reçoit `game` et un `slug` (calculé par `data/slug.ts`). Détail des appels et des choix : `docs/CHOIX_TECHNIQUES.md`.
 - `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés par l'application (gardés pour l'historique).
 
