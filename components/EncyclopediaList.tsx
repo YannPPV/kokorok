@@ -56,8 +56,8 @@ function EncyclopediaList({ items }: { items: Item[] }) {
       <div className="encyclopedia__grid grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
         {itemsSort
           .slice((numPage - 1) * nbItems, numPage * nbItems)
-          .map((item) => (
-            <ItemCard item={item} key={item.slug} />
+          .map((item, index) => (
+            <ItemCard item={item} index={index} key={item.slug} />
           ))}
       </div>
 

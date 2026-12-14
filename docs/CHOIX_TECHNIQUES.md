@@ -148,16 +148,16 @@ Décisions :
 
 ## 5. Images : `next/image` (en réserve)
 
-**Date :** 2026-12-11 — **Statut :** non décidé (Yann : « on verra si je l'ajoute »). Rien n'est codé. Hors du plan API : ce serait une entrée `AI_LOG.md` à part (la 3e).
+**Date :** 2026-12-11 — **Statut :** non décidé (Yann : « on verra si je l'ajoute »). Rien n'est codé. Hors du plan API : ce serait une entrée `AI_LOG.md` à part.
 
 ### Contexte
-- `npm run lint` signale 3 avertissements `@next/next/no-img-element` sur `components/ItemCard.tsx`, `app/encyclopedia/[game]/[slug]/page.tsx` et `app/not-found.tsx`. `next/image` redimensionne, convertit en format moderne, charge à la demande et réserve la place (pas de décalage de mise en page). Utile pour Lighthouse (LCP, CLS) et l'éco-conception (3 points du barème).
+- `npm run lint` signale 4 avertissements `@next/next/no-img-element` sur `components/ItemCard.tsx`, `components/navbar.tsx`, `app/encyclopedia/[game]/[slug]/page.tsx` et `app/not-found.tsx`. `next/image` redimensionne, convertit en format moderne, charge à la demande et réserve la place (pas de décalage de mise en page). Utile pour Lighthouse (LCP, CLS) et l'éco-conception (3 points du barème).
 - Mesures du 2026-12-11 : les 898 images (botw + totk) viennent toutes de `https://api.hyrule-compendium.com` et sont toutes différentes. Sur 8 images prises dans les deux jeux et les 5 catégories : toutes en **PNG de 280 × 280 px**, de 67 à 140 Ko. Les 898 n'ont pas toutes été mesurées. Les URLs d'images n'ont pas d'extension (`/v3/compendium/entry/{nom}/image`).
 
 ### Proposition (non validée)
 - `width={280}` et `height={280}` (taille d'origine). Le CSS reste maître de la taille affichée (`styles/ItemCard.css` lignes 57-60, `styles/ItemDetail.css` lignes 57 et 116-119).
 - `sizes` à régler selon la vraie grille, donc après l'entrée 2. `priority` sur l'image de la fiche, pas sur la grille. L'image de `not-found.tsx` (`alt=""`, décorative) est à regarder.
-- À faire : déclarer l'hôte dans `next.config.ts` (`images.remotePatterns`) ; limiter formats et largeurs (`images.formats`, `deviceSizes`, `imageSizes`) ; remplacer les 3 `<img>` ; mesurer le gain avec Lighthouse une fois en ligne (aucun gain mesuré à ce jour).
+- À faire : déclarer l'hôte dans `next.config.ts` (`images.remotePatterns`) ; limiter formats et largeurs (`images.formats`, `deviceSizes`, `imageSizes`) ; remplacer les `<img>` ; mesurer le gain avec Lighthouse une fois en ligne (aucun gain mesuré à ce jour).
 
 ### Limites Vercel, offre Hobby (pages officielles, consultées le 2026-12-11)
 - 5 000 transformations d'image par mois, 300 000 lectures du cache d'images, 100 000 écritures du cache. Une transformation est comptée à chaque image, taille et format générés pour la première fois.
@@ -206,6 +206,18 @@ Le CSS Tailwind du serveur de dev peut être périmé après un changement de cl
 - **Contexte** : les polices étaient chargées par un `@import` dans `styles/global.css`, absent du CSS compilé. Le site utilisait les polices de repli.
 - **Choix** : `next/font/google` dans `app/layout.tsx` (Marcellus et Nunito Sans), exposées en variables CSS lues par `--font-display` et `--font-body`.
 - **Conséquences** : les fichiers sont téléchargés au build et servis par le site, sans requête du navigateur vers Google, avec une police de repli ajustée par Next pour limiter le décalage. Le build a besoin d'accéder à Google Fonts. Vérifié le 2026-12-14 : les `@font-face` sont dans le CSS compilé.
+
+## 9. Effets visuels : CSS d'abord, JavaScript seulement au déclenchement
+
+**Date :** 2026-12-14 — **Statut :** codé, validé par Yann
+
+- **Contexte** : rendre la navigation plus agréable et plus immersive, sans bibliothèque. Spécification et vérifications : `AI_LOG.md`, entrée 4.
+- **Apparitions au chargement** (cartes, blocs des pages) : animations CSS avec un décalage par élément.
+- **Révélation au défilement** (accueil) : `IntersectionObserver` dans `components/reveal.tsx`. L'option CSS seule (`animation-timeline: view()`) a été essayée puis écartée : elle ne fonctionnait pas chez Yann. Sans JavaScript, tout reste affiché.
+- **Onde au clic** : un seul écouteur pour la page (`components/ripple.tsx`), pour ne pas modifier les boutons, dont certains sont rendus par le serveur.
+- **Conséquence** : l'ouverture d'une fiche depuis une carte attend 0,3 s, le temps de voir l'onde (pas pour un clic vers un nouvel onglet).
+- **Accessibilité** : avec les animations réduites, ni apparition, ni onde, ni délai.
+- **Écarté** : le scan d'apparition de la fiche, retiré à la demande de Yann.
 
 ## Annexe — options de cache de Next 16 avec Cache Components
 

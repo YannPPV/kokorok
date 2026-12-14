@@ -1,0 +1,49 @@
+/* Onde au clic (voir components/ripple.tsx) */
+
+/* La boîte de l'onde se place par rapport au bouton cliqué. */
+.game-selection__label,
+.encyclopedia__page-btn {
+  position: relative;
+}
+
+/* pointer-events: none : l'onde ne bloque jamais un clic. */
+.ripple {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Taille en % du bouton : le cercle reste visible sur les petits comme sur les grands. */
+.ripple__wave {
+  position: absolute;
+  width: 220%;
+  aspect-ratio: 1;
+  border: 2px solid var(--glow);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 216, 232, 0.5), rgba(79, 216, 232, 0.7) 70%);
+  animation: ripple-wave 600ms ease-out forwards;
+}
+
+/* translate(-50%, -50%) centre le cercle sur le point cliqué.
+   L'opacité reste haute pendant la moitié du trajet, puis s'efface. */
+@keyframes ripple-wave {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  50% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Le jeu choisi a un fond bleu clair : une onde cyan s'y confondrait, elle devient sombre. */
+.game-selection__label[aria-current='page'] .ripple__wave {
+  border-color: var(--abyss);
+  background: rgba(10, 22, 29, 0.45);
+}

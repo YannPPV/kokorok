@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Reveal from '@/components/reveal'
 import '@/styles/Home.css'
 
 // Classes partagées : largeur des boutons et marges des deux grands panneaux.
@@ -7,7 +8,7 @@ const BOX = 'px-[18px] py-[24px] md:px-[56px] md:py-[48px]'
 
 function Home() {
   return (
-    <main className="home px-[16px] pt-[24px] md:px-[40px] md:pt-[40px]">
+    <main className="home reveal px-[16px] pt-[24px] md:px-[40px] md:pt-[40px]">
       {/* Héros */}
       <section className="home__hero panel panel--glow min-h-0 px-[16px] pt-[56px] pb-[32px] md:min-h-[700px] md:px-[40px] md:pt-[96px] md:pb-[120px]" aria-labelledby="home-title">
         <svg className="home__rune h-[480px] w-[480px] [transform:translate(-50%,-62%)] md:h-[780px] md:w-[780px] md:[transform:translate(-50%,-52%)]" viewBox="0 0 620 620" fill="none" aria-hidden="true">
@@ -205,6 +206,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <Reveal />
     </main>
   )
 }

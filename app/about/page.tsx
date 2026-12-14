@@ -7,7 +7,7 @@ const ANSWER = 'about__a px-[18px] pt-0 pb-[18px] text-[16px] md:px-[24px] md:pb
 
 function About() {
   return (
-    <main className="about px-[16px] pb-[64px] md:px-[40px] md:pb-[100px]">
+    <main className="about appear px-[16px] pb-[64px] md:px-[40px] md:pb-[100px]">
       {/* En-tête */}
       <div className="about__head mt-[28px] mb-[20px] md:mt-[44px] md:mb-[30px]">
         <p className="label">About &amp; FAQ</p>

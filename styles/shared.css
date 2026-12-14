@@ -145,3 +145,63 @@
     opacity: 0.85;
   }
 }
+
+/* ---------- Apparition des blocs ---------- */
+/* .appear : les blocs de la page se matérialisent l'un après l'autre au chargement.
+   .reveal (accueil) : chaque bloc apparaît quand on descend jusqu'à lui (reveal.tsx).
+   Les animations réduites sont gérées dans global.css : tout s'affiche alors directement. */
+@keyframes materialize {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: brightness(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Premier bloc (titre) : un éclat seulement, il reste lisible dès le départ. */
+@keyframes glow-in {
+  from {
+    filter: brightness(1.8);
+  }
+  to {
+    filter: none;
+  }
+}
+
+.appear > * {
+  animation: materialize 500ms ease-out backwards;
+}
+
+.appear > :first-child {
+  animation-name: glow-in;
+}
+
+.appear > :nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.appear > :nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.appear > :nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.appear > :nth-child(n + 5) {
+  animation-delay: 400ms;
+}
+
+/* Classes posées par components/reveal.tsx : sans JavaScript, tout reste affiché. */
+.reveal__hidden {
+  opacity: 0;
+}
+
+.reveal__shown {
+  animation: materialize 800ms ease-out backwards;
+}

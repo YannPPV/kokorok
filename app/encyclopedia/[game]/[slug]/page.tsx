@@ -80,7 +80,7 @@ async function ItemDetail({
     notFound();
   }
   return (
-    <main className="item-detail px-[16px] pb-[56px] md:px-[32px] md:pb-[80px] grid grid-cols-1 [grid-template-areas:'back'_'frame'_'title'_'content'] xl:grid-cols-2 xl:grid-rows-[auto_auto_1fr] xl:[grid-template-areas:'back_back'_'frame_title'_'frame_content']">
+    <main className="item-detail appear px-[16px] pb-[56px] md:px-[32px] md:pb-[80px] grid grid-cols-1 [grid-template-areas:'back'_'frame'_'title'_'content'] xl:grid-cols-2 xl:grid-rows-[auto_auto_1fr] xl:[grid-template-areas:'back_back'_'frame_title'_'frame_content']">
       <h1 className="item-detail__title">{item.name}</h1>
       <div className="item-detail__frame mb-[24px] md:mb-0">
         <img className="item-detail__img" src={item.image} alt={item.name} />

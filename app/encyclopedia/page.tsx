@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import ButtonCategory from '@/components/buttonCategory';
 import EncyclopediaList from '@/components/EncyclopediaList';
 import GameSelection from '@/components/gameSelection';
+import Ripple from '@/components/ripple';
 import {
   categories,
   games,
@@ -68,6 +69,7 @@ function Encyclopedia({ searchParams }: { searchParams: SearchParams }) {
       >
         <EncyclopediaContent searchParams={searchParams} />
       </Suspense>
+      <Ripple />
     </main>
   );
 }

@@ -12,7 +12,7 @@ const WIDE = `${PANEL} mt-[16px] md:mt-[26px]`
 
 function MentionsLegales() {
   return (
-    <main className="legal px-[16px] pb-[64px] md:px-[40px] md:pb-[100px]">
+    <main className="legal appear px-[16px] pb-[64px] md:px-[40px] md:pb-[100px]">
       <div className="legal__head mt-[28px] mb-[20px] md:mt-[44px] md:mb-[30px]">
         <p className="label legal__label">Informations</p>
         <h1 className="page-title">Mentions légales</h1>

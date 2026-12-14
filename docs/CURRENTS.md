@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-14 (site déployé ; responsive à tester par Yann ; page des régions : spécification à écrire)
+Dernière mise à jour : 2026-12-14 (effets visuels codés, non commités ; responsive à tester par Yann ; page des régions : spécification à écrire)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -27,10 +27,12 @@ Branche de travail : `dev`. La migration du responsive se fait sur `fact/css`, c
 - Polices auto-hébergées avec `next/font`, page active signalée dans la navbar, CSS inutilisé du footer supprimé.
 - README rédigé (reste à compléter, voir plus bas).
 - Migration du responsive vers Tailwind sur `fact/css` : plus aucun `@media` de largeur (à fusionner dans `dev` si Yann la garde).
+- Effets visuels : apparition des cartes et des pages, onde au clic (`docs/CHOIX_TECHNIQUES.md` §9), validés par Yann.
 
 ## En cours
 
 - **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
+- **Effets visuels** : à commiter ; vérifications à cocher dans `AI_LOG.md`, entrée 4.
 - **Tests du responsive** : **restent à faire** à 320 / 768 / 1280 px (et 767 / 1279 px), avec la nouvelle navbar. Défaut connu : la barre des catégories défile entre 768 et environ 860 px (grands boutons voulus par Yann).
 
 ## À faire
@@ -41,7 +43,7 @@ Branche de travail : `dev`. La migration du responsive se fait sur `fact/css`, c
 - [ ] Relever les scores Lighthouse (mobile) et EcoIndex sur la version compilée.
 - [ ] Compléter le README : URL en ligne, public cible, justification du CSS et des seuils, captures, scores.
 
-#### Exigences obligatoires : état au 2026-12-11
+#### Exigences obligatoires : état au 2026-12-14
 
 | Exigence | État | Constat |
 |---|---|---|
@@ -52,7 +54,7 @@ Branche de travail : `dev`. La migration du responsive se fait sur `fact/css`, c
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
 | `npm run build` sans erreur | ✅ | Relancé le 2026-12-14. |
 | Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). URL à noter ici. |
-| `AI_LOG.md`, 3 entrées minimum | ⚠️ | 1 entrée terminée (API) ; entrée 2 (responsive) remplie, quelques tests restants ; entrée 3 (régions) ouverte, spécification à écrire. `next/image` reste possible comme 4e. |
+| `AI_LOG.md`, 3 entrées minimum | ⚠️ | 1 entrée terminée (API) ; entrée 2 (responsive) remplie, quelques tests restants ; entrée 3 (régions) ouverte, spécification à écrire ; entrée 4 (effets) sans vérifications manuelles, spécification en grande partie rédigée par l'IA. |
 
 Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
 
@@ -68,9 +70,10 @@ Autre constat : le sujet demande des services dans `lib/`, le projet utilise `da
 
 - [ ] Bouton « Back » de la fiche : conserver le jeu et la catégorie (repoussé par Yann le 2026-12-11 ; possible maintenant que le jeu et la catégorie sont dans l'adresse).
 - [ ] Supprimer le scroll horizontal de la zone des catégories (encyclopédie), repoussé par Yann.
+- [ ] Barre des catégories : petite barre de défilement verticale (dépassement de 1 px).
 - [ ] SEO : suivre la liste de `docs/SEO.md`.
 - [ ] Supprimer le code commenté (`allItems`) dans `script/fetch-items.mts`.
-- [ ] `next/image` (en réserve, Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5. Si gardé, ce sera la 3e entrée d'`AI_LOG.md`, avec sa spécification écrite par Yann avant le code.
+- [ ] `next/image` (en réserve, Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5. Si gardé, ce sera une nouvelle entrée d'`AI_LOG.md`, avec sa spécification écrite par Yann avant le code.
 
 ### Plus tard (hors devoir)
 

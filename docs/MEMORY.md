@@ -41,3 +41,10 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Migration faite** à la demande de Yann, avec comparaison des styles avant et après : `docs/CHOIX_TECHNIQUES.md` §6. Défauts antérieurs trouvés : `docs/CURRENTS.md`.
 - **Demande de Yann** : retirer la migration Tailwind d'`AI_LOG.md` (les choix restent dans `docs/CHOIX_TECHNIQUES.md` §6). Site déployé.
 - **Demande de Yann** : corriger les polices, la page active de la navbar et le CSS inutilisé du footer (polices : `docs/CHOIX_TECHNIQUES.md` §8).
+
+## 2026-12-14 (suite) — Effets visuels
+
+- **Demandes de Yann** : ratio CSS / TypeScript et réduction possible du CSS (rien de modifié), puis des effets proches de la tablette Sheikah.
+- **Spécification** : Yann a donné l'objectif puis demandé à l'IA de compléter ; c'est signalé dans `AI_LOG.md`, entrée 4.
+- **Après essais** : scan d'apparition retiré, onde ajoutée aux cartes, puis effet d'affichage des pages (révélation au défilement pour l'accueil, matérialisation ailleurs). Choix : `docs/CHOIX_TECHNIQUES.md` §9.
+- **Validation** : Yann indique que tout est bon.

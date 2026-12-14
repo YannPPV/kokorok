@@ -171,6 +171,55 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
 - [ ] Testé avec agrandissement à 200 %
 - [ ] `npm run build` sans erreur
 
+## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
+
+> Entrée ouverte le 2026-12-14. **Seul l'objectif vient de moi.** Faute de l'avoir rédigé, j'ai demandé à l'IA de compléter le reste de la spécification avant le code.
+
+### 1. Spécification (rédigée avant le prompt)
+- **Objectif** (le mien) : rendre la navigation sur le site plus agréable et renforcer l'immersion.
+
+Tout ce qui suit est **proposé par l'IA** à ma demande.
+
+- **Comportement** :
+  - Scan d'apparition : sur la fiche, une ligne cyan révèle l'image une fois (environ 1,2 s), puis le balayage en boucle existant reprend.
+  - Matérialisation des cartes : les cartes apparaissent l'une après l'autre quand elles arrivent dans la grille (arrivée, jeu, catégorie, pagination, recherche).
+  - Onde au clic : sur les catégories, le choix du jeu et la pagination. Pas sur les cartes, qui changent de page au clic.
+- **Comportement responsive** :
+  - Petit, moyen et grand écran : effets identiques.
+  - Justification des seuils : aucun seuil. Les effets ne changent pas la mise en page et se déclenchent au toucher comme à la souris.
+- **Contraintes** (accessibilité, performance, sémantique, typage) : aucune animation si l'utilisateur demande moins de mouvement ; onde déclenchée aussi au clavier ; aucune bibliothèque ; CSS seul quand c'est possible ; pas de nouvel élément lu par les lecteurs d'écran ; TypeScript sans `any`.
+- **Critères d'acceptation** :
+  - L'image et les cartes sont toujours visibles à la fin, et tout de suite quand les animations sont réduites.
+  - L'onde part du point cliqué, ou du centre au clavier.
+  - Les effets n'empêchent pas de cliquer.
+  - `npm run lint` et `npm run build` passent sans erreur.
+
+- **Mise à jour de la spécification (2026-12-14, reformulée)** : ajouter un effet d'affichage à l'accueil et aux autres pages. Parmi les propositions de l'IA, j'ai choisi la révélation au défilement pour l'accueil et la matérialisation au chargement pour les autres pages.
+
+### 2. Prompt
+Échanges en plusieurs messages (reformulés) : j'ai demandé quels effets se rapprocheraient de la tablette Sheikah, puis de mettre en place le scan d'apparition, la matérialisation des cartes et l'onde au clic. J'ai donné l'objectif, puis demandé à l'IA de compléter la spécification.
+
+### 3. Analyse du résultat
+| Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
+| --- | --- | --- |
+| Scan d'apparition en CSS (`styles/ItemDetail.css`) : `clip-path` sur l'image et premier passage rapide de la ligne | Rejeté | Retiré à ma demande après génération. |
+| Apparition des cartes (`styles/ItemCard.css`), décalée de 40 ms par carte avec une propriété `index` | Conservé | Validé après essai (2026-12-14). |
+| Onde au clic : `components/ripple.tsx` (un écouteur pour la page) et `styles/Ripple.css` | Conservé | Validé après essai (2026-12-14). |
+| Apparition des blocs (`styles/shared.css`) : `.reveal` au défilement sur l'accueil (`components/reveal.tsx`), `.appear` au chargement ailleurs (CSS seul) | Conservé | Validé après essai (2026-12-14). |
+
+Problème rencontré : la révélation au défilement en CSS seul (`animation-timeline`) ne fonctionnait pas chez moi. L'IA l'a remplacée par un `IntersectionObserver` qui lance une animation de 800 ms.
+
+Problème rencontré : la première version de l'onde était presque invisible (constaté par Yann). Anneau fin, transparent au centre et trop grand pour les petits boutons. L'IA l'a remplie, dimensionnée selon le bouton et portée de 500 à 600 ms, puis a contrôlé par capture d'écran. Elle restait ensuite peu visible sur le choix du jeu (cyan sur fond bleu clair) et sur la pagination : couleur sombre sur le jeu choisi et disque plus opaque.
+
+Demande après essai (2026-12-14, reformulée) : retirer le scan d'apparition et ajouter l'onde sur les cartes. Pour qu'elle se voie, l'IA retarde l'ouverture de la fiche de 0,3 s (sauf clic vers un nouvel onglet et animations réduites).
+
+### 4. Vérification
+- [ ] Testé à 320px, 768px, 1280px
+- [ ] Testé au clavier
+- [ ] Testé avec agrandissement à 200 %
+- [ ] Testé avec les animations réduites
+- [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
+
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
 
 ## Entrée N : [composant / fonctionnalité]

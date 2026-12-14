@@ -3,7 +3,7 @@ import '../styles/NotFound.css'
 
 function NotFound() {
   return (
-    <main className="not-found px-[20px] pt-[24px] pb-[56px] md:px-[24px] md:pt-[32px] md:pb-[80px]">
+    <main className="not-found appear px-[20px] pt-[24px] pb-[56px] md:px-[24px] md:pt-[32px] md:pb-[80px]">
       <div className="not-found__scene" aria-hidden="true">
         <img
           className="not-found__korok"
