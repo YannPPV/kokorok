@@ -8,6 +8,9 @@ import { games, getItemsByGame } from '@/data/api';
 import type { Item } from '@/types/items';
 import '@/styles/ItemDetail.css';
 
+// Ligne de la fiche : libellé au-dessus de la valeur sur mobile, à côté à partir de 768 px.
+const ROW = 'item-detail__row grid-cols-[minmax(0,1fr)] gap-[4px] md:grid-cols-[210px_minmax(0,1fr)] md:gap-[20px]';
+
 function DetailsItem({ item }: { item: Item }) {
   let details: ReactElement[] = [];
   for (const [key, value] of Object.entries(item)) {
@@ -22,7 +25,7 @@ function DetailsItem({ item }: { item: Item }) {
     } else if (Array.isArray(value)) {
       details = [
         ...details,
-        <li key={key} className="item-detail__row">
+        <li key={key} className={ROW}>
           <span className="item-detail__key">{detailsTitle}</span>
           <div className="item-detail__vals">
             <DetailArray element={value} />
@@ -34,7 +37,7 @@ function DetailsItem({ item }: { item: Item }) {
     } else if (typeof value === 'object') {
       details = [
         ...details,
-        <li key={key} className="item-detail__row">
+        <li key={key} className={ROW}>
           <span className="item-detail__key">{detailsTitle}</span>
           <div className="item-detail__vals">
             <DetailProperties detail={value} />
@@ -44,14 +47,15 @@ function DetailsItem({ item }: { item: Item }) {
     } else {
       details = [
         ...details,
-        <li key={key} className={`item-detail__row item-detail__row--${key}`}>
+        <li key={key} className={`${ROW} item-detail__row--${key}`}>
           <span className="item-detail__key">{detailsTitle}</span>
           <span className="item-detail__vals">{value}</span>
         </li>,
       ];
     }
   }
-  return <ul className="item-detail__rows"> {details} </ul>;
+  // Variables lues par ItemDetail.css : retrait des lignes et mise en forme de la description.
+  return <ul className="item-detail__rows [--row-pad:12px] [--desc-pad:24px] [--desc-size:18px] md:[--row-pad:24px] md:[--desc-pad:34px] md:[--desc-size:21px]"> {details} </ul>;
 }
 
 // Pré-génère au build une fiche par objet, pour les deux jeux.
@@ -76,15 +80,15 @@ async function ItemDetail({
     notFound();
   }
   return (
-    <main className="item-detail grid grid-cols-1 [grid-template-areas:'back'_'frame'_'title'_'content'] xl:grid-cols-2 xl:grid-rows-[auto_auto_1fr] xl:[grid-template-areas:'back_back'_'frame_title'_'frame_content']">
+    <main className="item-detail appear px-[16px] pb-[56px] md:px-[32px] md:pb-[80px] grid grid-cols-1 [grid-template-areas:'back'_'frame'_'title'_'content'] xl:grid-cols-2 xl:grid-rows-[auto_auto_1fr] xl:[grid-template-areas:'back_back'_'frame_title'_'frame_content']">
       <h1 className="item-detail__title">{item.name}</h1>
-      <div className="item-detail__frame">
+      <div className="item-detail__frame mb-[24px] md:mb-0">
         <img className="item-detail__img" src={item.image} alt={item.name} />
       </div>
       <section className="item-detail__content">
         <DetailsItem item={item} />
       </section>
-      <Link className="item-detail__back" href={'/encyclopedia'}> Back </Link>
+      <Link className="item-detail__back mt-[20px] mb-[12px] md:mt-[28px] md:mb-[20px]" href={'/encyclopedia'}> Back </Link>
     </main>
   );
 }

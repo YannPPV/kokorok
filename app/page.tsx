@@ -1,33 +1,38 @@
 import Link from 'next/link'
+import Reveal from '@/components/reveal'
 import '@/styles/Home.css'
+
+// Classes partagées : largeur des boutons et marges des deux grands panneaux.
+const BUTTON = 'w-full md:w-auto'
+const BOX = 'px-[18px] py-[24px] md:px-[56px] md:py-[48px]'
 
 function Home() {
   return (
-    <main className="home">
+    <main className="home reveal px-[16px] pt-[24px] md:px-[40px] md:pt-[40px]">
       {/* Héros */}
-      <section className="home__hero home__panel home__panel--glow" aria-labelledby="home-title">
-        <svg className="home__rune" viewBox="0 0 620 620" fill="none" aria-hidden="true">
-          <g className="home__spin">
+      <section className="home__hero panel panel--glow min-h-0 px-[16px] pt-[56px] pb-[32px] md:min-h-[700px] md:px-[40px] md:pt-[96px] md:pb-[120px]" aria-labelledby="home-title">
+        <svg className="home__rune h-[480px] w-[480px] [transform:translate(-50%,-62%)] md:h-[780px] md:w-[780px] md:[transform:translate(-50%,-52%)]" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+          <g className="rune-spin">
             <circle cx="310" cy="310" r="300" stroke="#2A5868" strokeWidth="1" strokeDasharray="2 10" />
             <path d="M310 4 V26 M310 594 V616 M4 310 H26 M594 310 H616" stroke="#D9B65A" strokeWidth="1.5" />
           </g>
-          <circle className="home__pulse" cx="310" cy="310" r="240" stroke="#4FD8E8" strokeWidth="1" />
-          <g className="home__spin home__spin--reverse">
+          <circle className="rune-pulse" cx="310" cy="310" r="240" stroke="#4FD8E8" strokeWidth="1" />
+          <g className="rune-spin home__spin--reverse">
             <circle cx="310" cy="310" r="185" stroke="#72BFEC" strokeWidth="1" strokeDasharray="40 12 4 12" />
           </g>
           <circle cx="310" cy="310" r="130" stroke="#2A5868" strokeWidth="1" />
           <path d="M310 200 L420 310 L310 420 L200 310 Z" stroke="#4FD8E8" strokeWidth="1.4" opacity=".55" />
         </svg>
 
-        <div className="home__tags">
+        <div className="home__tags relative max-md:order-[-1] max-md:mb-[20px] max-md:justify-center md:absolute md:top-[24px] md:right-[28px]">
           <span className="home__badge home__badge--botw">BOTW</span>
           <span className="home__badge home__badge--totk">TOTK</span>
         </div>
         <p className="home__eyebrow">Zelda Notes community hub</p>
-        <h1 id="home-title" className="home__title">KOKOROK</h1>
+        <h1 id="home-title" className="home__title tracking-[0.08em] md:tracking-[0.12em]">KOKOROK</h1>
         <p className="home__tagline">Browse items. Trade and share creations soon.</p>
-        <div className="home__actions">
-          <Link className="home__btn home__btn--primary" href="/encyclopedia">
+        <div className="home__actions mt-[28px] w-full flex-col gap-[12px] md:mt-[48px] md:w-auto md:flex-row md:gap-[20px]">
+          <Link className={`home__btn home__btn--primary ${BUTTON}`} href="/encyclopedia">
             <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.8" />
               <path d="M13 13 L17.5 17.5" stroke="currentColor" strokeWidth="1.8" />
@@ -39,12 +44,12 @@ function Home() {
 
       {/* Encyclopédie */}
       <section className="home__section" aria-labelledby="home-enc">
-        <div className="home__section-head">
-          <h2 id="home-enc" className="home__label">The Encyclopedia</h2>
+        <div className="section-head">
+          <h2 id="home-enc" className="label">The Encyclopedia</h2>
         </div>
-        <div className="home__enc home__panel grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-14">
+        <div className={`home__enc panel ${BOX} grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-14`}>
           <div>
-            <h3 className="home__h2">Every item of Hyrule, in one place</h3>
+            <h3 className="home__h2 text-[28px] md:text-[36px]">Every item of Hyrule, in one place</h3>
             <p className="home__entry">All the items of Breath of the Wild and Tears of the Kingdom, ready to look up before you trade.</p>
             <ul className="home__feat">
               <li>
@@ -76,7 +81,7 @@ function Home() {
                 </div>
               </li>
             </ul>
-            <Link className="home__btn home__btn--secondary" href="/encyclopedia">
+            <Link className={`home__btn home__btn--secondary ${BUTTON}`} href="/encyclopedia">
               Open the Encyclopedia
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M6 3 L11 8 L6 13" stroke="currentColor" strokeWidth="1.8" />
@@ -104,12 +109,12 @@ function Home() {
 
       {/* Étapes de partage */}
       <section className="home__section" aria-labelledby="home-share">
-        <div className="home__section-head">
-          <h2 id="home-share" className="home__label">How to share a creation</h2>
-          <span className="home__soon-badge">Coming soon</span>
+        <div className="section-head">
+          <h2 id="home-share" className="label">How to share a creation</h2>
+          <span className="home__soon-badge badge-soon">Coming soon</span>
         </div>
         <ol className="home__steps grid grid-cols-1 gap-3 xl:grid-cols-3 xl:gap-6.5">
-          <li className="home__step home__panel">
+          <li className="home__step panel">
             <div className="home__step-head">
               <span className="home__step-num" aria-hidden="true">1</span>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -120,7 +125,7 @@ function Home() {
             <h3 className="home__step-title">Create it in Zelda Notes</h3>
             <p className="home__step-text">Build your creation, then save it with Zelda Notes in the Nintendo Switch app.</p>
           </li>
-          <li className="home__step home__panel">
+          <li className="home__step panel">
             <div className="home__step-head">
               <span className="home__step-num" aria-hidden="true">2</span>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -133,7 +138,7 @@ function Home() {
             <h3 className="home__step-title">Get the QR code</h3>
             <p className="home__step-text">Save the QR code image the app gives you.</p>
           </li>
-          <li className="home__step home__panel">
+          <li className="home__step panel">
             <div className="home__step-head">
               <span className="home__step-num" aria-hidden="true">3</span>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -148,10 +153,10 @@ function Home() {
 
       {/* Bientôt disponible */}
       <section className="home__section home__section--last" aria-labelledby="home-soon">
-        <div className="home__section-head">
-          <h2 id="home-soon" className="home__label">Coming soon</h2>
+        <div className="section-head">
+          <h2 id="home-soon" className="label">Coming soon</h2>
         </div>
-        <div className="home__soon home__panel home__panel--gold grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:gap-14">
+        <div className={`home__soon panel panel--gold ${BOX} grid grid-cols-1 gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:gap-14`}>
           <div>
             <span className="home__pill">
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
@@ -159,7 +164,7 @@ function Home() {
               </svg>
               In development
             </span>
-            <h3 className="home__h2 home__h2--gold">Trade matching</h3>
+            <h3 className="home__h2 home__h2--gold text-[28px] md:text-[36px]">Trade matching</h3>
             <p className="home__entry">Soon, kokorok will find the right trade partner for you.</p>
             <p className="home__soon-text">
               Tell us what you have and what you need. We will connect you with players whose offers match yours,
@@ -167,7 +172,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="home__match" aria-hidden="true">
+          <div className="home__match grid-cols-[minmax(0,1fr)] max-md:justify-items-stretch md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]" aria-hidden="true">
             <div className="home__card">
               <div className="home__player">
                 <span className="home__avatar"><span>YOU</span></span>
@@ -180,7 +185,7 @@ function Home() {
               </div>
             </div>
 
-            <div className="home__link">
+            <div className="home__link max-md:[transform:rotate(90deg)]">
               <svg className="home__flow" width="50" height="35" viewBox="0 0 40 28" fill="none">
                 <path d="M2 9 H34 M28 3 L34 9 L28 15 M38 19 H6 M12 13 L6 19 L12 25" stroke="currentColor" strokeWidth="1.8" />
               </svg>
@@ -201,6 +206,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <Reveal />
     </main>
   )
 }

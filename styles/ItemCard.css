@@ -4,7 +4,6 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 8px;
   border-radius: 3px;
   color: var(--white);
   background: rgba(10, 22, 29, 0.72);
@@ -12,6 +11,22 @@
   transition:
     box-shadow 180ms ease,
     border-color 180ms ease;
+  /* backwards : la carte reste invisible pendant son délai (voir ItemCard.tsx). */
+  animation: item-card-materialize 350ms ease-out backwards;
+}
+
+/* La carte arrive légèrement réduite et teintée de lumière bleue. */
+@keyframes item-card-materialize {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: brightness(2) drop-shadow(0 0 12px rgba(79, 216, 232, 0.9));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 /* Crochets d'angle qui s'enclenchent au survol */
@@ -73,33 +88,11 @@
 }
 
 .item-card__name {
-  margin: 12px 4px 2px;
-  font-size: 19px;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .item-card__category {
-  margin: 0 4px 4px;
-  font-size: 15px;
   color: var(--muted);
   text-transform: capitalize;
-}
-
-@media (max-width: 700px) {
-  .item-card {
-    padding: 6px;
-  }
-
-  .item-card__name {
-    margin: 6px 2px 0;
-    font-size: 14px;
-    text-align: center;
-  }
-
-  .item-card__category {
-    margin: 0 2px 2px;
-    font-size: 13px;
-    text-align: center;
-  }
 }

@@ -1,8 +1,8 @@
 # SEO — état actuel
 
-Dernière mise à jour : 2026-12-13 (favicon ajouté avec le logo)
+Dernière mise à jour : 2026-12-14 (site déployé, polices auto-hébergées)
 
-Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (le site n'est pas encore déployé). À mettre à jour dès qu'un point change.
+Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (site déployé, pas encore audité). À mettre à jour dès qu'un point change.
 
 Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 
@@ -49,6 +49,8 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 ### Performance (influence le SEO)
 - Les images des objets sont des `<img>` simples venant de l'API externe : pas d'optimisation, pas de `width`/`height`. Risque de décalage de mise en page. Piste : `next/image`, en réserve (Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5.
 
+- Les polices sont auto-hébergées (`docs/CHOIX_TECHNIQUES.md` §8).
+
 ### Accessibilité (proche du SEO)
 - Bon point : `alt` renseignés, `h1` uniques, sections avec `aria-labelledby`.
 - À vérifier : contrastes, navigation au clavier.
@@ -69,10 +71,11 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 
 | Date | Outil | SEO | Perf. | Accessibilité | Notes |
 |---|---|---|---|---|---|
-| — | — | — | — | — | Pas encore de mesure (site non déployé). |
+| — | — | — | — | — | Pas encore de mesure. |
 
 ## Historique
 
 - 2026-12-05 : création du fichier à partir d'une lecture du code.
 - 2026-12-11 : rendu serveur de la fiche et de la liste (migration API), `<h3>` des cartes passé en `<h2>`, `next/image` mis en réserve.
 - 2026-12-13 : logo du site utilisé comme favicon et icône iOS.
+- 2026-12-14 : polices passées en `next/font`.

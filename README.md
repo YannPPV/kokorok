@@ -23,7 +23,8 @@ Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et
 - **Next.js 16** (App Router), **React 19**, **TypeScript**.
 - **Tailwind CSS 4** via `@tailwindcss/turbopack`, utilisé pour la répartition en colonnes (seuils 768 et 1280 px), complété par des fichiers CSS par composant dans `styles/`.
 - `fetch()` natif côté serveur, avec le cache de Next (`'use cache'`).
-- Hébergement prévu : Vercel.
+- Effets visuels (apparitions, onde au clic) en CSS et deux petits composants, sans bibliothèque ; désactivés si les animations sont réduites.
+- Hébergement : Vercel.
 
 _Justification du choix CSS : à compléter._
 
@@ -52,7 +53,7 @@ app/
   not-found.tsx                     page 404
 components/                         Navbar, Footer, ItemCard, EncyclopediaList (recherche, pagination),
                                     gameSelection, buttonCategory, detailArray, detailProperties,
-                                    itemDetailDLC
+                                    itemDetailDLC, ripple (onde au clic), reveal (apparition au défilement)
 data/
   api.ts                            appels à l'API (avec cache) et ajout de `game` et `slug`
   slug.ts                           génération des slugs
@@ -77,7 +78,7 @@ Les raisons de ces choix sont dans `docs/CHOIX_TECHNIQUES.md`.
 
 ## 5. Points de rupture
 
-Les media queries présentes dans `styles/` utilisent ces seuils (`max-width`) : 420, 480, 540, 700, 760, 860, 900, 1000 et 1100 px.
+La mise en page change à deux seuils Tailwind : `md` (768 px) et `xl` (1280 px). Tout ce qui dépend de la largeur est écrit en classes Tailwind.
 
 _Justification de chaque seuil, fondée sur le contenu : à compléter._
 
@@ -99,7 +100,7 @@ Le suivi SEO est dans `docs/SEO.md`.
 - Deux endpoints de l'API sont appelés (`all` et `category`) ; le sujet en demande trois.
 - La liste est rendue à la demande (elle lit l'adresse) ; seules les fiches sont pré-générées.
 - Une fiche inconnue affiche la page 404 avec le code HTTP 200.
-- `npm run lint` : 0 erreur, 3 avertissements (`<img>` au lieu de `next/image`).
+- `npm run lint` : 0 erreur, 4 avertissements (`<img>` au lieu de `next/image`).
 
 ## 9. Démarche
 

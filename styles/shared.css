@@ -1,0 +1,207 @@
+/* Styles communs à plusieurs pages (accueil, à propos, mentions légales).
+   Importé dans app/layout.tsx, donc chargé avant le CSS des pages :
+   à priorité égale, une page peut ajuster ces règles. */
+
+/* ---------- Panneau vitré (.ks-panel) ---------- */
+/* Fond translucide flouté + coins lumineux haut-gauche / bas-droite. */
+.panel {
+  position: relative;
+  background: rgba(16, 37, 48, 0.78);
+  border: 1px solid rgba(114, 191, 236, 0.3);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(10, 22, 29, 0.55),
+    inset 0 0 36px rgba(79, 216, 232, 0.05);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--glow);
+  border-left: 2px solid var(--glow);
+  border-top-left-radius: 4px;
+}
+
+.panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--glow);
+  border-right: 2px solid var(--glow);
+  border-bottom-right-radius: 4px;
+}
+
+/* Variante lumineuse (.ks-panel-glow) */
+.panel--glow {
+  border-color: rgba(79, 216, 232, 0.75);
+  box-shadow:
+    0 0 28px rgba(79, 216, 232, 0.16),
+    inset 0 0 40px rgba(79, 216, 232, 0.08);
+}
+
+/* Variante dorée */
+.panel--gold {
+  border-color: rgba(217, 182, 90, 0.55);
+}
+
+.panel--gold::before,
+.panel--gold::after {
+  border-color: var(--gold);
+}
+
+/* ---------- Titres ---------- */
+/* Grand titre de page */
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 3vw + 22px, 56px);
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 24px rgba(79, 216, 232, 0.25);
+}
+
+/* Sur-titre orange (.ks-label) */
+.label {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+/* Titre de section suivi d'un filet qui remplit la ligne (.ks-section-head) :
+   ::after prend la place restante (flex: 1) et dessine un trait dégradé
+   terminé par un petit carré à droite (second fond). */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 26px;
+}
+
+.section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background:
+    linear-gradient(90deg, rgba(114, 191, 236, 0.5), rgba(114, 191, 236, 0.05) 85%, transparent),
+    linear-gradient(var(--blue), var(--blue)) right center / 6px 6px no-repeat;
+}
+
+/* ---------- Badge doré « Coming soon » ---------- */
+.badge-soon {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: rgba(10, 22, 29, 0.8);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Animations des runes ---------- */
+/* transform-box: fill-box fait tourner le groupe SVG autour de son centre. */
+.rune-spin {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: rune-spin 60s linear infinite;
+}
+
+.rune-pulse {
+  animation: rune-pulse 3s ease-in-out infinite;
+}
+
+@keyframes rune-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rune-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Apparition des blocs ---------- */
+/* .appear : les blocs de la page se matérialisent l'un après l'autre au chargement.
+   .reveal (accueil) : chaque bloc apparaît quand on descend jusqu'à lui (reveal.tsx).
+   Les animations réduites sont gérées dans global.css : tout s'affiche alors directement. */
+@keyframes materialize {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: brightness(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Premier bloc (titre) : un éclat seulement, il reste lisible dès le départ. */
+@keyframes glow-in {
+  from {
+    filter: brightness(1.8);
+  }
+  to {
+    filter: none;
+  }
+}
+
+.appear > * {
+  animation: materialize 500ms ease-out backwards;
+}
+
+.appear > :first-child {
+  animation-name: glow-in;
+}
+
+.appear > :nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.appear > :nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.appear > :nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.appear > :nth-child(n + 5) {
+  animation-delay: 400ms;
+}
+
+/* Classes posées par components/reveal.tsx : sans JavaScript, tout reste affiché. */
+.reveal__hidden {
+  opacity: 0;
+}
+
+.reveal__shown {
+  animation: materialize 800ms ease-out backwards;
+}
