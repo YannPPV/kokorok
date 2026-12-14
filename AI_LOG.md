@@ -146,6 +146,7 @@ Vérifications propres à cette entrée (critères d'acceptation) :
 - [x] Dernière page : les items restants s'affichent
 - [x] Navbar sur mobile : les noms des pages ne se chevauchent pas
 - [x] Navbar entre 768 et 1279 px : noms des pages affichés sans chevauchement (après correction)
+- [x] Logo utilisé comme « K » de « kokorok » : vérifié, y compris à 320 px (confirmé le 2026-12-14)
 
 Changements demandés après ces tests (2026-12-13, reformulés à ma demande) : agrandir les boutons de la navbar, puis placer le nom « kokorok » en haut à gauche, sur la même ligne que des boutons encore plus grands.
 
@@ -159,37 +160,70 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
 
 ## Entrée 3 : Page des régions de BOTW (3e endpoint de l'API)
 
-> Entrée ouverte le 2026-12-11. **La spécification (section 1) est à rédiger par Yann avant tout code.** Rien n'est codé pour l'instant.
+> Entrée ouverte le 2026-12-11. Codée le 2026-12-14 ; analyse et tests de Yann à faire.
 >
 > Contexte (voir `docs/CHOIX_TECHNIQUES.md` §2) : l'API propose `GET /v3/regions/all` (15 régions de BOTW : sanctuaires, sanctuaires du DLC, villages) et `GET /v3/regions/{nom}`. Yann a validé une page à part, sans lien avec les objets de l'encyclopédie.
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** :
+- **Fonctionnement** : une page unique pour le moment. Un clic sur une région fait apparaître ses informations plus bas (à côté de la liste sur grand écran, comme sur la maquette).
+- **Maquettes** : deux maquettes fournies, bureau (`Regions.dc.html`) et mobile (`Regions-m.dc.html`).
 - **Comportement responsive** :
-  - Petit écran :
-  - Moyen écran :
-  - Grand écran :
-  - Justification des seuils :
+  - Petit écran (moins de 768 px) : les régions sont affichées 2 par ligne. Les informations de la région tiennent sur une seule colonne, sauf les trois nombres (sanctuaires, sanctuaires du DLC, villages), qui restent sur la même ligne.
+  - Moyen écran (de 768 à 1279 px) : la liste des régions passe à 3 par ligne. Les trois nombres restent sur la même ligne. Les noms et informations des sanctuaires sont affichés 2 par ligne, comme sur la maquette bureau.
+  - Grand écran (1280 px et plus) : comme sur la maquette, avec la liste des régions à gauche.
+  - Justification des seuils : ce sont les seuils standards déjà utilisés sur le reste du site.
 - **Contraintes** (accessibilité, performance, sémantique, typage) :
+  - Accessibilité : la page est navigable au clavier avec Tab.
+  - Structure : reprendre la structure du code des pages précédentes, par exemple l'encyclopédie.
+  - Typage : typer la réponse de l'API, comme pour les objets.
+  - Performance et sémantique : non précisées avant le code.
+- **Compléments** :
+  - Sur mobile et tablette, après le choix d'une région, la page défile jusqu'aux informations qui s'affichent.
+  - Les villages sont affichés avec leur nombre et leurs noms.
+  - Un 4e bouton dans la navbar, avant « About ». L'icône SVG sera fournie plus tard.
+  - Garder la navbar et le footer actuels du site.
+  - Remplacer la mention « Layout 2 · Master and detail » de la maquette par un texte en lien avec la page.
+  - Utiliser les noms fournis par l'API.
+- **Mise à jour de la spécification (2026-12-14, reformulée)** : afficher pour chaque région l'image de carte correspondante (15 images fournies). Elle se place sous le nom de la région, dans le bloc des informations. Sur mobile comme sur ordinateur, elle est seule sur sa ligne et se réduit avec la fenêtre.
+- **Seconde mise à jour (2026-12-14, reformulée)** : un clic sur une carte l'agrandit pour mieux la voir, sur toutes les plateformes. Ajouter aussi une mention pour les cartes.
 - **Critères d'acceptation** :
+  - `npm run lint` et `npm run build` passent sans erreur.
+  - Aucun défilement horizontal, ni défilement vertical à l'intérieur des blocs.
+  - Aucun dépassement : aucun élément ne sort de l'écran.
 
 ### 2. Prompt
-> (à remplir après la spécification)
+Échanges en plusieurs messages (reformulés) : j'ai rappelé les données disponibles, fourni les deux maquettes et la spécification ci-dessus, puis répondu aux questions de l'IA (seuils, critères d'acceptation, villages, navbar, défilement, texte de la maquette).
 
 ### 3. Analyse du résultat
 | Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
 | --- | --- | --- |
-|  |  |  |
+| Adresse `/botw-regions` et titre « Breath of the Wild Regions and Shrines » |  |  |
+| `getRegions()` dans `data/api.ts` (`regions/all`, cache `days`) et types dans `types/regions.ts` |  |  |
+| Page en composant serveur, choix de la région dans un composant client (`RegionExplorer.tsx`) |  |  |
+| Les 15 régions écrites dans le HTML, une seule affichée (référencement) |  |  |
+| Première région affichée au chargement, comme sur la maquette |  |  |
+| Sous 1280 px : défilement vers les informations, et focus clavier déplacé avec lui (le focus est un ajout de l'IA) |  |  |
+| « Layout 2 · Master and detail » remplacé par « Breath of the Wild · Field guide », phrase sous le titre retirée |  |  |
+| 4e bouton « Regions » dans la navbar, icône Tabler choisie par Yann (`regions.svg`), boutons rapprochés sous 768 px |  |  |
+| `error.tsx` avec le même message que l'encyclopédie |  |  |
+| Images dans `public/images/regions/`, nommées d'après l'API, chargées seulement pour la région affichée (`loading="lazy"`) |  |  |
+| Carte agrandie dans un `<dialog>` (`RegionMap.tsx`), fermée par Échap, « Close » ou un clic |  |  |
+| Sur écran en hauteur, carte tournée d'un quart de tour (proposition de l'IA) |  |  |
+| Mention « © Nintendo » sous la carte et dans les mentions légales |  |  |
 
 ### 4. Vérification
 - [ ] Testé à 320px, 768px, 1280px
 - [ ] Testé au clavier
 - [ ] Testé avec agrandissement à 200 %
-- [ ] `npm run build` sans erreur
+- [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
+- [x] Aucun défilement horizontal, dépassement ni bloc défilant, les 15 régions choisies une à une (mesuré par l'IA dans un navigateur sans fenêtre à 320, 375, 767, 768, 1279, 1280 et 1920 px, le 2026-12-14, relancé après l'ajout des images)
+- [x] Carte agrandie : entière à l'écran sans défilement, ouverte avec Entrée, fermée avec Échap, focus revenu sur la carte (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 375×800, 800×375, 768×1024, 1280×800 et 1920×1080, le 2026-12-14)
+- [ ] Message d'erreur quand l'API est coupée
 
 ## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
 
-> Entrée ouverte le 2026-12-14. **Seul l'objectif vient de moi.** Faute de l'avoir rédigé, j'ai demandé à l'IA de compléter le reste de la spécification avant le code.
+> Entrée ouverte le 2026-12-14
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** (le mien) : rendre la navigation sur le site plus agréable et renforcer l'immersion.
@@ -211,6 +245,7 @@ Tout ce qui suit est **proposé par l'IA** à ma demande.
   - `npm run lint` et `npm run build` passent sans erreur.
 
 - **Mise à jour de la spécification (2026-12-14, reformulée)** : ajouter un effet d'affichage à l'accueil et aux autres pages. Parmi les propositions de l'IA, j'ai choisi la révélation au défilement pour l'accueil et la matérialisation au chargement pour les autres pages.
+- **Mise à jour après essai (2026-12-14, reformulée)** : retirer le scan d'apparition et ajouter l'onde au clic sur les cartes. Cela remplace les points « Scan d'apparition » et « Pas sur les cartes » ci-dessus.
 
 ### 2. Prompt
 Échanges en plusieurs messages (reformulés) : j'ai demandé quels effets se rapprocheraient de la tablette Sheikah, puis de mettre en place le scan d'apparition, la matérialisation des cartes et l'onde au clic. J'ai donné l'objectif, puis demandé à l'IA de compléter la spécification.
@@ -228,13 +263,15 @@ Problème rencontré : la révélation au défilement en CSS seul (`animation-ti
 
 Problème rencontré : la première version de l'onde était presque invisible (constaté par Yann). Anneau fin, transparent au centre et trop grand pour les petits boutons. L'IA l'a remplie, dimensionnée selon le bouton et portée de 500 à 600 ms, puis a contrôlé par capture d'écran. Elle restait ensuite peu visible sur le choix du jeu (cyan sur fond bleu clair) et sur la pagination : couleur sombre sur le jeu choisi et disque plus opaque.
 
-Demande après essai (2026-12-14, reformulée) : retirer le scan d'apparition et ajouter l'onde sur les cartes. Pour qu'elle se voie, l'IA retarde l'ouverture de la fiche de 0,3 s (sauf clic vers un nouvel onglet et animations réduites).
+Onde sur les cartes (mise à jour de la section 1) : pour qu'elle se voie, l'IA retarde l'ouverture de la fiche de 0,3 s (sauf clic vers un nouvel onglet et animations réduites).
 
 ### 4. Vérification
 - [x] Testé à 320px, 768px, 1280px
 - [x] Testé au clavier
 - [x] Testé avec agrandissement à 200 %
 - [x] Testé avec les animations réduites
+- [x] L'onde part du point cliqué, ou du centre au clavier (confirmé le 2026-12-14)
+- [x] Les effets n'empêchent pas de cliquer (confirmé le 2026-12-14)
 - [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
 
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.

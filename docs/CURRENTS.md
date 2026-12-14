@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-14 (`fact/css` fusionnée jusque dans `main` ; page des régions : spécification à écrire)
+Dernière mise à jour : 2026-12-14 (page des régions codée, tests de Yann à faire)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -29,12 +29,12 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 - Migration du responsive vers Tailwind : plus aucun `@media` de largeur. Fusionnée dans `dev`, puis `dev` dans `main`.
 - Effets visuels : apparition des cartes et des pages, onde au clic (`docs/CHOIX_TECHNIQUES.md` §9), validés par Yann.
 - Responsive et effets visuels testés par Yann.
-- Filtres par catégorie (3 par ligne sous 768 px, sans défilement) et icônes SVG (filtres, navbar, accueil) : testés et validés par Yann, **pas encore commités**.
+- Filtres par catégorie (3 par ligne sous 768 px, sans défilement) et icônes SVG (filtres, navbar, accueil) : testés et validés par Yann.
 - Dernières icônes (cartes d’échange, accueil, « à propos ») et crédits des icônes (« à propos », mentions légales) : validés par Yann.
 
 ## En cours
 
-- **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
+- **Page des régions de BOTW** (`/botw-regions`) : codée, avec cartes agrandissables. Reste : tests et analyse de Yann (`AI_LOG.md`, entrée 3).
 
 ## À faire
 
@@ -49,13 +49,13 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 | Exigence | État | Constat |
 |---|---|---|
 | Mise en page qui change de structure sur au moins 2 supports | ✅ | Codé en Tailwind, testé par Yann. |
-| Au moins 3 endpoints d'une même API exploités | ⚠️ 2 sur 3 | `all` et `category` (`data/api.ts`). Le 3e sera `regions/all` (page des régions de BOTW) : voir « En cours » et `docs/CHOIX_TECHNIQUES.md` §2. |
-| Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`. |
+| Au moins 3 endpoints d'une même API exploités | ✅ | `all`, `category` et `regions/all` (`data/api.ts`). |
+| Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/botw-regions`, `/mentions-legales`. |
 | Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
 | `npm run build` sans erreur | ✅ | Relancé le 2026-12-14. |
 | Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). URL à noter ici. |
-| `AI_LOG.md`, 3 entrées minimum | ⚠️ | Entrées 1 (API) et 2 (responsive) terminées ; entrée 3 (régions) ouverte, spécification à écrire ; entrée 4 (effets) testée, spécification en grande partie rédigée par l'IA. |
+| `AI_LOG.md`, 3 entrées minimum | ⚠️ | Entrées 1 (API) et 2 (responsive) terminées ; entrée 3 (régions) codée, analyse et tests à faire ; entrée 4 (effets) testée, spécification en grande partie rédigée par l'IA. |
 
 Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
 

@@ -48,3 +48,9 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Spécification** : Yann a donné l'objectif puis demandé à l'IA de compléter ; c'est signalé dans `AI_LOG.md`, entrée 4.
 - **Après essais** : scan d'apparition retiré, onde ajoutée aux cartes, puis effet d'affichage des pages (révélation au défilement pour l'accueil, matérialisation ailleurs). Choix : `docs/CHOIX_TECHNIQUES.md` §9.
 - **Validation** : Yann indique que tout est bon.
+
+## 2026-12-14 (soir) — Page des régions
+
+- **Demande de Yann** : coder la page à partir de ses deux maquettes et de sa spécification (`AI_LOG.md`, entrée 3).
+- **Décisions** : page unique, 4e bouton « Regions » avant « About » (icône fournie ensuite par Yann), navbar et footer actuels, noms de l’API : `docs/CHOIX_TECHNIQUES.md` §2.
+- **Cartes des régions** : 15 images fournies par Yann, sous le nom de chaque région, agrandies au clic, avec mention Nintendo : `docs/CHOIX_TECHNIQUES.md` §2.

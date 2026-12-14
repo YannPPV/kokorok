@@ -1,0 +1,81 @@
+/* Carte d'une région et sa vue agrandie (components/RegionMap.tsx). */
+.region-map {
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+}
+
+.region-map__open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(114, 191, 236, 0.3);
+  border-radius: 3px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.region-map__open:hover {
+  border-color: var(--glow);
+}
+
+.region-map__image {
+  display: block;
+}
+
+/* Indication visible aussi au toucher, où il n'y a pas de curseur. */
+.region-map__hint {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border: 1px solid rgba(114, 191, 236, 0.6);
+  border-radius: 2px;
+  background: rgba(6, 15, 20, 0.85);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.region-map__credit {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Vue agrandie : tout l'écran, sans défilement. */
+.region-map__dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: rgba(6, 15, 20, 0.96);
+  color: var(--white);
+  cursor: zoom-out;
+}
+
+/* global.css limite les images à 100 % de leur bloc : pas ici, la carte est tournée. */
+.region-map__large {
+  max-width: none;
+}
+
+.region-map__close {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--blue);
+  border-radius: 3px;
+  background: rgba(6, 15, 20, 0.9);
+  font-weight: 800;
+  cursor: pointer;
+}

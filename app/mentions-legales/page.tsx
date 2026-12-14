@@ -65,6 +65,10 @@ function MentionsLegales() {
           Les illustrations et le code du site sont originaux, sauf mention contraire.
         </p>
         <p>
+          Les cartes de la page des régions sont issues du jeu <em>The Legend of Zelda : Breath of the Wild</em>,
+          © Nintendo.
+        </p>
+        <p>
           Icônes : <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">Tabler Icons</a> (licence MIT) et, pour les monstres et l’encyclopédie, icônes de Lorc sur{' '}
           <a href="https://game-icons.net/" target="_blank" rel="noopener noreferrer">game-icons.net</a>, sous licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> (fond retiré et couleur modifiée).
         </p>

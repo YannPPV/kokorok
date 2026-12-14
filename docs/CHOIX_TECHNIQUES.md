@@ -78,14 +78,16 @@ Les deux renvoient `{ data: [...] }`. Les 5 catégories sont identiques dans les
 
 **3e endpoint : les régions de BOTW** (décision de Yann, 2026-12-11).
 - L'API a un second jeu d'endpoints, hors `compendium` : `GET /v3/regions/all` (15 régions) et `GET /v3/regions/{nom}` (200 pour `lanayru`). Chaque région a `name`, `shrines` et `dlc_shrines` (`name`, `puzzle`) et `settlements` (liste de noms). Vérifié le 2026-12-11.
-- Choix : **une page à part**, sans lien avec les objets de l'encyclopédie. Adresse, contenu et comportement responsive : à fixer dans la spécification de `AI_LOG.md`, entrée 3.
+- Choix : **une page à part**, sans lien avec les objets de l'encyclopédie. Adresse : `/botw-regions`. Contenu et comportement responsive : spécification dans `AI_LOG.md`, entrée 3.
 - Pourquoi à part : les `common_locations` des objets (« Hyrule Field », « West Necluda ») ne portent pas les mêmes noms que les régions (`lanayru`, `central`…). Les relier demanderait une table de correspondance écrite à la main.
 - Contenu réel (vérifié le 2026-12-11 sur les 15 régions) : seulement ces 4 champs, rien d'autre. Pas de description, d'image, de coordonnées ni de quêtes secondaires, et aucun lien avec les objets. `regions/{nom}` renvoie les mêmes champs que `regions/all`, pour une seule région : il n'apporte pas de données en plus.
   - `shrines` et `dlc_shrines` : des sanctuaires. Leur `puzzle` est le nom de l'épreuve ou de la quête du sanctuaire (`magnesis trial`, `twin memories`…), en anglais. Plusieurs régions n'ont aucun `dlc_shrines`.
   - `settlements` : 9 villages au total (`kakariko village`, `goron city`…), de simples noms sans détail ; 8 régions sur 15 n'en ont aucun.
-  - Une image de région devrait venir de Yann (carte de BOTW) : vérifier les droits.
+  - Images de région : cartes de BOTW fournies par Yann (2026-12-14), dans `public/images/regions/{slug du nom de l'API}.jpg`. Ce sont des images du jeu, créditées à Nintendo sous la carte et dans les mentions légales. Agrandissement dans un `<dialog>` natif (`components/RegionMap.tsx`), carte tournée sur écran en hauteur car elle est deux fois plus large que haute.
 - Limite : BOTW seulement. `regions/all?game=totk` renvoie une erreur 500 et le paramètre `game` est ignoré. La page doit donc dire qu'elle ne couvre que BOTW.
-- Pas encore tranché : utiliser seulement `regions/all` (3 endpoints, suffisant pour le devoir ; recommandé car `regions/{nom}` n'ajoute pas de données) ou aussi `regions/{nom}` pour une fiche de région (route dynamique en plus, justifiée seulement par la navigation).
+- Une page unique pour le moment (décision de Yann, 2026-12-14) : seul `regions/all` est utilisé, `regions/{nom}` n'ajoute pas de données.
+- Les 15 régions sont écrites dans le HTML et le composant client n'en affiche qu'une : le contenu reste lisible par les moteurs de recherche.
+- Sous 1280 px, le choix d'une région fait défiler jusqu'à ses informations et y déplace le focus clavier : sans cela, la touche Tab ramènerait à la liste.
 
 **Retrouver un objet depuis l'URL `/encyclopedia/[game]/[slug]`.**
 - Le jeu vient de l'URL. Il est nécessaire : 274 slugs existent dans les deux jeux.
@@ -118,6 +120,10 @@ Base : `https://api.hyrule-compendium.com/v3`
 
 Les deux renvoient `{ data: [...] }`. À chaque réponse, on ajoute `game` et `slug` (via `slugify`) à chaque objet, comme le faisait `script/fetch-items.mts`.
 
+| # | Endpoint | Paramètres | Où il sert | Cache |
+|---|---|---|---|---|
+| 3 | `/regions/all` | aucun | Page `/botw-regions`. Renvoie `{ data: [...] }`, sans ajout de `game` ni de `slug`. | `'use cache'` + `cacheLife('days')` |
+
 Parcours :
 - `/encyclopedia?game=botw` : appel #1.
 - `/encyclopedia?game=botw&category=creatures` : appel #2.
@@ -125,7 +131,7 @@ Parcours :
 
 Si l'API est en panne : message d'erreur (`error.tsx`), sans repli sur le JSON local. Une panne pendant `npm run build` fait échouer le build.
 
-Non utilisé : `/compendium/entry/{nom ou id}`. Prévu mais pas codé : `/regions/all` (3e endpoint, voir §2).
+Non utilisé : `/compendium/entry/{nom ou id}`. `/regions/all` a son propre tableau ci-dessous.
 
 Vérifié : les trois endpoints répondent en 200 (2026-12-10) ; le build passe avec l'API en marche ; une URL d'API cassée lève l'erreur côté serveur (essai en dev). Non testés : la panne de l'API pendant `npm run build`, et l'expiration du cache `days`. Les tests de l'interface sont dans `AI_LOG.md`, entrée 1.
 
@@ -151,7 +157,7 @@ Décisions :
 **Date :** 2026-12-11 — **Statut :** non décidé (Yann : « on verra si je l'ajoute »). Rien n'est codé. Hors du plan API : ce serait une entrée `AI_LOG.md` à part.
 
 ### Contexte
-- `npm run lint` signale 4 avertissements `@next/next/no-img-element` sur `components/ItemCard.tsx`, `components/navbar.tsx`, `app/encyclopedia/[game]/[slug]/page.tsx` et `app/not-found.tsx`. `next/image` redimensionne, convertit en format moderne, charge à la demande et réserve la place (pas de décalage de mise en page). Utile pour Lighthouse (LCP, CLS) et l'éco-conception (3 points du barème).
+- `npm run lint` signale 6 avertissements `@next/next/no-img-element` sur `components/ItemCard.tsx`, `components/navbar.tsx`, `components/RegionMap.tsx` (deux), `app/encyclopedia/[game]/[slug]/page.tsx` et `app/not-found.tsx`. `next/image` redimensionne, convertit en format moderne, charge à la demande et réserve la place (pas de décalage de mise en page). Utile pour Lighthouse (LCP, CLS) et l'éco-conception (3 points du barème).
 - Mesures du 2026-12-11 : les 898 images (botw + totk) viennent toutes de `https://api.hyrule-compendium.com` et sont toutes différentes. Sur 8 images prises dans les deux jeux et les 5 catégories : toutes en **PNG de 280 × 280 px**, de 67 à 140 Ko. Les 898 n'ont pas toutes été mesurées. Les URLs d'images n'ont pas d'extension (`/v3/compendium/entry/{nom}/image`).
 
 ### Proposition (non validée)
