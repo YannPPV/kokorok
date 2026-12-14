@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-14 (responsive et effets testés ; page des régions : spécification à écrire)
+Dernière mise à jour : 2026-12-14 (`fact/css` fusionnée jusque dans `main` ; page des régions : spécification à écrire)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -13,7 +13,7 @@ Répartition des documents : voir le tableau de `AGENTS.md`. Ici : l'état seule
 3. Avant de coder : lire `AGENTS.md` et les guides de `node_modules/next/dist/docs/` (cette version de Next a des changements cassants).
 4. Avant la mise en ligne : `npm run lint` puis `npm run build`.
 
-Branche de travail : `dev`. La migration du responsive se fait sur `fact/css`, créée à partir de `dev` (essai, à fusionner si Yann le garde). Les données viennent de l'API (`data/api.ts`) ; le script `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés.
+Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le script `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés.
 
 ## Fait
 
@@ -26,9 +26,11 @@ Branche de travail : `dev`. La migration du responsive se fait sur `fact/css`, c
 - Mise en commun des styles répétés (`docs/CHOIX_TECHNIQUES.md` §7).
 - Polices auto-hébergées avec `next/font`, page active signalée dans la navbar, CSS inutilisé du footer supprimé.
 - README rédigé (reste à compléter, voir plus bas).
-- Migration du responsive vers Tailwind sur `fact/css` : plus aucun `@media` de largeur (à fusionner dans `dev` si Yann la garde).
+- Migration du responsive vers Tailwind : plus aucun `@media` de largeur. Fusionnée dans `dev`, puis `dev` dans `main`.
 - Effets visuels : apparition des cartes et des pages, onde au clic (`docs/CHOIX_TECHNIQUES.md` §9), validés par Yann.
 - Responsive et effets visuels testés par Yann.
+- Filtres par catégorie (3 par ligne sous 768 px, sans défilement) et icônes SVG (filtres, navbar, accueil) : testés et validés par Yann, **pas encore commités**.
+- Dernières icônes (cartes d’échange, accueil, « à propos ») et crédits des icônes (« à propos », mentions légales) : validés par Yann.
 
 ## En cours
 
@@ -68,8 +70,6 @@ Autre constat : le sujet demande des services dans `lib/`, le projet utilise `da
 ### Améliorations techniques
 
 - [ ] Bouton « Back » de la fiche : conserver le jeu et la catégorie (repoussé par Yann le 2026-12-11 ; possible maintenant que le jeu et la catégorie sont dans l'adresse).
-- [ ] Supprimer le scroll horizontal de la zone des catégories (encyclopédie, entre 768 et environ 860 px avec les grands boutons voulus par Yann), repoussé par Yann.
-- [ ] Barre des catégories : petite barre de défilement verticale (dépassement de 1 px).
 - [ ] SEO : suivre la liste de `docs/SEO.md`.
 - [ ] Supprimer le code commenté (`allItems`) dans `script/fetch-items.mts`.
 - [ ] `next/image` (en réserve, Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5. Si gardé, ce sera une nouvelle entrée d'`AI_LOG.md`, avec sa spécification écrite par Yann avant le code.

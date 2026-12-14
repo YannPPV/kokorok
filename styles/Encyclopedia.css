@@ -43,12 +43,7 @@
   grid-area: categories;
   display: flex;
   align-items: stretch;
-  /* Centré tant que ça tient, sinon défilement horizontal sans couper le début */
   justify-content: center;
-  justify-content: safe center;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
   gap: 4px;
   border-top: 1px solid rgba(114, 191, 236, 0.25);
   border-bottom: 1px solid rgba(114, 191, 236, 0.25);

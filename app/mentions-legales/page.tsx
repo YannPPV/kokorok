@@ -62,7 +62,11 @@ function MentionsLegales() {
         <p>
           Les données de l’encyclopédie (descriptions, lieux, effets, images) proviennent de l’API publique{' '}
           <a href="https://hyrule-compendium.com" target="_blank" rel="noopener noreferrer">Hyrule Compendium</a>.
-          Les icônes, illustrations et le code du site sont originaux, sauf mention contraire.
+          Les illustrations et le code du site sont originaux, sauf mention contraire.
+        </p>
+        <p>
+          Icônes : <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">Tabler Icons</a> (licence MIT) et, pour les monstres et l’encyclopédie, icônes de Lorc sur{' '}
+          <a href="https://game-icons.net/" target="_blank" rel="noopener noreferrer">game-icons.net</a>, sous licence <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> (fond retiré et couleur modifiée).
         </p>
         <p>
           Si vous êtes titulaire de droits et souhaitez le retrait d’un contenu, contactez l’éditeur à l’adresse

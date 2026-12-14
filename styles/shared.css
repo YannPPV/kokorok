@@ -205,3 +205,51 @@
 .reveal__shown {
   animation: materialize 800ms ease-out backwards;
 }
+
+/* Icône tirée d'un fichier de public/icons/, posée en masque : elle prend la couleur du texte. */
+.svg-icon {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--svg-icon) center / contain no-repeat;
+  mask: var(--svg-icon) center / contain no-repeat;
+}
+
+.svg-icon[data-icon='materials'] {
+  --svg-icon: url('/icons/materials.svg');
+}
+
+.svg-icon[data-icon='equipment'] {
+  --svg-icon: url('/icons/equipment.svg');
+}
+
+.svg-icon[data-icon='creatures'] {
+  --svg-icon: url('/icons/creatures.svg');
+}
+
+.svg-icon[data-icon='monsters'] {
+  --svg-icon: url('/icons/monsters.svg');
+}
+
+.svg-icon[data-icon='treasure'] {
+  --svg-icon: url('/icons/treasure.svg');
+}
+
+.svg-icon[data-icon='shield'] {
+  --svg-icon: url('/icons/shield.svg');
+}
+
+.svg-icon[data-icon='bow'] {
+  --svg-icon: url('/icons/bow.svg');
+}
+
+.svg-icon[data-icon='diamond'] {
+  --svg-icon: url('/icons/diamond.svg');
+}
+
+.svg-icon[data-icon='encyclopedia'] {
+  --svg-icon: url('/icons/encyclopedia.svg');
+}
+
+.svg-icon[data-icon='about'] {
+  --svg-icon: url('/icons/about.svg');
+}

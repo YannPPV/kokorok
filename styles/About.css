@@ -78,8 +78,14 @@
   box-shadow: 0 0 12px rgba(79, 216, 232, 0.3);
 }
 
-.about__ico svg {
+.about__ico svg,
+.about__ico .svg-icon {
   position: relative;
+}
+
+.about__ico .svg-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .about__feat-title {
@@ -261,8 +267,11 @@
   background: rgba(10, 22, 29, 0.8);
 }
 
-.about__note svg {
+.about__note-ico {
   flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  color: var(--orange);
 }
 
 .about__note p {

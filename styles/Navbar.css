@@ -65,6 +65,30 @@
   border-color: rgba(79, 216, 232, 0.6);
 }
 
+/* Icônes : fichiers de public/icons/ (Tabler Icons, MIT ; encyclopédie : game-icons.net, CC BY 3.0).
+   Le masque est sur ::before pour que le halo (filter) du <span> ne soit pas découpé. */
+.navbar__icon::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  -webkit-mask: var(--navbar-icon) center / contain no-repeat;
+  mask: var(--navbar-icon) center / contain no-repeat;
+}
+
+.navbar__icon[data-icon='home'] {
+  --navbar-icon: url('/icons/home.svg');
+}
+
+.navbar__icon[data-icon='encyclopedia'] {
+  --navbar-icon: url('/icons/encyclopedia.svg');
+}
+
+.navbar__icon[data-icon='about'] {
+  --navbar-icon: url('/icons/about.svg');
+}
+
 .navbar__tab:hover .navbar__icon {
   filter: drop-shadow(0 0 6px rgba(79, 216, 232, 0.8));
 }

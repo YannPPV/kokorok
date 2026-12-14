@@ -68,7 +68,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 
 ## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
 
-> **Statut (2026-12-14) : codé et testé.** Un critère d'acceptation reste non rempli (scroll horizontal, section 4).
+> **Statut (2026-12-14) : codé, testé et validé.** Un critère d'acceptation reste non rempli (retour depuis une fiche, section 3).
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** : afficher les items sur chacun des trois types d'écran. Il y a 12 items par page, et le reste passe sur la pagination.
@@ -97,6 +97,17 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
   - Quand on appuie sur un item puis sur retour, on retourne sur la catégorie sélectionnée, le bon jeu et la bonne page. Yann dit que c'est peut-être un autre élément que l'actuel : à trancher, même entrée ou entrée séparée.
   - Autres critères : non précisés avant le code.
 
+- **Complément du 2026-12-14 : filtres par catégorie (reformulé)**
+  - Comportement : à partir de 1280 px, tous les boutons sont sur une même ligne. De 768 à 1279 px, toujours une seule ligne, avec des boutons plus petits. Sous 768 px, 3 boutons par ligne (disposition choisie parmi les propositions de l'IA).
+  - Justification des seuils : non donnée avant le code.
+  - Contraintes : disposition en flex, responsive en Tailwind.
+  - Critères d'acceptation : aucun défilement horizontal ou vertical dans les filtres, tous les boutons visibles sans dépassement, `npm run build` et `npm run lint` sans erreur.
+  - Ajustement après essai : icônes et noms des filtres un peu plus grands à toutes les largeurs.
+  - Ajustement : icônes remplacées par des SVG Tabler Icons (licence MIT) que j’ai téléchargés, affichées en orange ; celle des monstres, ajoutée ensuite, vient de game-icons.net (CC BY 3.0, fond noir retiré par l’IA).
+  - Ajustement : les icônes de la navbar sont aussi remplacées par des SVG que j’ai téléchargés (Tabler Icons ; encyclopédie : game-icons.net).
+  - Ajustement : sur l’accueil, les 12 cases du mini inventaire reprennent les icônes des catégories, complétées par un bouclier, un arc et une gemme (anciens dessins de l’accueil).
+  - Ajustement (vérifié et validé après coup, le 2026-12-14) : icônes des cartes d’échange de l’accueil, et trois autres icônes (accueil et « à propos »), remplacées par les fichiers de `public/icons/`.
+
 ### 2. Prompt
 Comme pour l'entrée 1, il n'y a pas de prompt unique : le résultat vient de plusieurs échanges avec l'IA (spécification, précisions, puis corrections après essais). J'y ai notamment demandé d'utiliser Tailwind avec les classes CSS adéquates.
 
@@ -111,6 +122,9 @@ Tableau rédigé par l'IA à ma demande, à partir de mes décisions et de mes r
 | Retrait des `grid-template-columns`, `gap` et `@media` correspondants dans `styles/*.css` | Conservé | Un CSS écrit hors couche passe devant Tailwind : sans ce retrait, les classes ne s'appliqueraient pas. |
 | Import de Tailwind dans `styles/global.css` (thème + utilitaires, sans preflight) | Conservé | Tailwind est chargé sans son reset, qui aurait modifié le style existant du site. |
 | Navbar : noms des pages visibles sous les boutons sous 768 px, en CSS dans `styles/Navbar.css` | Corrigé : seuil porté à 1280 px | Sur tablette, sans survol, les noms n'étaient jamais visibles. |
+| Menu repliable pour les catégories sous 768 px (essai jetable demandé pour voir) | Rejeté | Peu utile pour si peu de catégories. Choisir la catégorie aide à trouver un objet : les filtres doivent rester bien visibles. |
+| Filtres en flex, 3 par ligne sous 768 px, une ligne au-dessus, sans défilement (`components/buttonCategory.tsx`) | Conservé | Disposition choisie à la place du menu : tous les filtres restent visibles. |
+| Icônes en fichiers SVG (`public/icons/`) à la place des dessins écrits dans le code : filtres, navbar, inventaire de l'accueil | Conservé | Je voulais de vraies icônes : j'ai choisi les SVG qui me convenaient et je les ai adaptés à chaque emplacement. |
 
 Critère d'acceptation non rempli : le retour depuis une fiche vers la même catégorie, le même jeu et la même page n'est pas fait (repoussé à plus tard).
 
@@ -126,7 +140,9 @@ Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13 et d
 - [x] `npm run build` sans erreur (relancé le 2026-12-13 après la correction de la navbar)
 
 Vérifications propres à cette entrée (critères d'acceptation) :
-- [ ] Aucun scroll horizontal : il en reste un seul, dans la zone des catégories de l'encyclopédie (correction reportée à plus tard)
+- [x] Aucun scroll horizontal ni dépassement, page et filtres (mesuré par l'IA dans un navigateur sans fenêtre à 320, 375, 767, 768, 1024, 1279, 1280 et 1920 px, le 2026-12-14)
+- [x] `npm run lint` (aucune erreur) et `npm run build` après la modification des filtres (lancés par l'IA le 2026-12-14)
+- [x] Nouveaux filtres et icônes testés et validés par Yann (2026-12-14) : 320, 768 et 1280 px, clavier, agrandissement à 200 %
 - [x] Dernière page : les items restants s'affichent
 - [x] Navbar sur mobile : les noms des pages ne se chevauchent pas
 - [x] Navbar entre 768 et 1279 px : noms des pages affichés sans chevauchement (après correction)

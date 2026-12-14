@@ -241,7 +241,8 @@
   font-size: 18px;
 }
 
-.home__feat svg {
+.home__feat svg,
+.home__feat-ico {
   flex-shrink: 0;
   margin-top: 2px;
   color: var(--glow);
@@ -267,15 +268,11 @@
     rgba(6, 15, 20, 0.85);
 }
 
-.home__slot svg {
+/* Icônes (voir .svg-icon dans shared.css) : tailles et couleurs propres à l'accueil. */
+.home__slot .svg-icon {
   width: 56%;
   height: 56%;
-}
-
-.home__slot path {
-  stroke: var(--blue);
-  stroke-width: 2;
-  stroke-linejoin: round;
+  color: var(--blue);
 }
 
 /* Case sélectionnée : bordure lumineuse + crochets d'angle (8 dégradés
@@ -467,4 +464,19 @@
 .home__soon-badge {
   height: 26px;
   padding: 0 10px;
+}
+
+.home__feat-ico .svg-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.home__mslot .svg-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--blue);
+}
+
+.home__card--hidden .home__mslot .svg-icon {
+  color: var(--gold);
 }
