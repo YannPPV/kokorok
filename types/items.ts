@@ -51,4 +51,5 @@ export type Item = ApiItem & { game: 'botw' | 'totk' } & {slug : string};
 
 export type ItemCardProps = {
   item: Item;
+  index: number; // position dans la page, pour décaler l'apparition
 };
