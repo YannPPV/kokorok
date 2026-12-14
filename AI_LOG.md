@@ -68,7 +68,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 
 ## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
 
-> **Statut (2026-12-13) : codé et en partie testé.** La navbar a été corrigée après les tests ; les vérifications non cochées (section 4) restent à faire.
+> **Statut (2026-12-14) : codé et testé.** Un critère d'acceptation reste non rempli (scroll horizontal, section 4).
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** : afficher les items sur chacun des trois types d'écran. Il y a 12 items par page, et le reste passe sur la pagination.
@@ -119,8 +119,8 @@ Problèmes rencontrés pendant la session (faits constatés) :
 - **Cache du serveur de dev** : après la correction, le serveur `next dev` servait un CSS Tailwind périmé (sans `md:` ni `lg:`), donc toujours 2 colonnes. Résolu après vidage du cache `.next` et redémarrage (Yann a confirmé que tout fonctionnait ensuite).
 
 ### 4. Vérification
-Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13, avant la correction de la navbar) :
-- [ ] Testé à 320px, 768px, 1280px (et 767/768px et 1279/1280px pour les seuils)
+Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13 et du 2026-12-14) :
+- [x] Testé à 320px, 768px, 1280px (et 767/768px et 1279/1280px pour les seuils)
 - [x] Testé au clavier (surtout la page de l'encyclopédie)
 - [x] Testé avec agrandissement à 200 %
 - [x] `npm run build` sans erreur (relancé le 2026-12-13 après la correction de la navbar)
@@ -133,7 +133,7 @@ Vérifications propres à cette entrée (critères d'acceptation) :
 
 Changements demandés après ces tests (2026-12-13, reformulés à ma demande) : agrandir les boutons de la navbar, puis placer le nom « kokorok » en haut à gauche, sur la même ligne que des boutons encore plus grands.
 
-Résultat : nom à gauche, boutons à droite (96 px, ou 70 px sous 860 px). Quand la place manque (petits téléphones), les boutons passent sous le nom : ce comportement a été proposé par l'IA. L'IA a contrôlé des captures d'écran à 320, 375, 768, 1024 et 1280 px. Je n'ai pas encore revérifié la navbar moi-même.
+Résultat : nom à gauche, boutons à droite (96 px, ou 70 px sous 860 px). Quand la place manque (petits téléphones), les boutons passent sous le nom : ce comportement a été proposé par l'IA. L'IA a contrôlé des captures d'écran à 320, 375, 768, 1024 et 1280 px. J'ai revérifié la navbar moi-même ensuite (2026-12-14).
 
 Demande suivante (2026-12-13) : nom « kokorok » tout à gauche et boutons centrés au milieu de la page. Sous 700 px, les boutons passent sous le nom, toujours centrés (seuil proposé par l'IA).
 
@@ -202,9 +202,10 @@ Tout ce qui suit est **proposé par l'IA** à ma demande.
 ### 3. Analyse du résultat
 | Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
 | --- | --- | --- |
-| Scan d'apparition en CSS (`styles/ItemDetail.css`) : `clip-path` sur l'image et premier passage rapide de la ligne | Rejeté | Retiré à ma demande après génération. |
+| Scan d'apparition en CSS (`styles/ItemDetail.css`) : `clip-path` sur l'image et premier passage rapide de la ligne | Rejeté | Retiré à ma demande : l'effet retardait l'affichage de l'image, et l'attente pouvait être longue pour l'utilisateur. |
 | Apparition des cartes (`styles/ItemCard.css`), décalée de 40 ms par carte avec une propriété `index` | Conservé | Validé après essai (2026-12-14). |
 | Onde au clic : `components/ripple.tsx` (un écouteur pour la page) et `styles/Ripple.css` | Conservé | Validé après essai (2026-12-14). |
+| Onde au clic sur les cartes, avec ouverture de la fiche retardée de 0,3 s | Conservé | Ajoutée à ma demande après essai. |
 | Apparition des blocs (`styles/shared.css`) : `.reveal` au défilement sur l'accueil (`components/reveal.tsx`), `.appear` au chargement ailleurs (CSS seul) | Conservé | Validé après essai (2026-12-14). |
 
 Problème rencontré : la révélation au défilement en CSS seul (`animation-timeline`) ne fonctionnait pas chez moi. L'IA l'a remplacée par un `IntersectionObserver` qui lance une animation de 800 ms.
@@ -214,10 +215,10 @@ Problème rencontré : la première version de l'onde était presque invisible (
 Demande après essai (2026-12-14, reformulée) : retirer le scan d'apparition et ajouter l'onde sur les cartes. Pour qu'elle se voie, l'IA retarde l'ouverture de la fiche de 0,3 s (sauf clic vers un nouvel onglet et animations réduites).
 
 ### 4. Vérification
-- [ ] Testé à 320px, 768px, 1280px
-- [ ] Testé au clavier
-- [ ] Testé avec agrandissement à 200 %
-- [ ] Testé avec les animations réduites
+- [x] Testé à 320px, 768px, 1280px
+- [x] Testé au clavier
+- [x] Testé avec agrandissement à 200 %
+- [x] Testé avec les animations réduites
 - [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
 
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
