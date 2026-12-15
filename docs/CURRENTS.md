@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-15 (page des régions testée et analysée)
+Dernière mise à jour : 2026-12-15 (refactorisation de la page des régions)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -35,7 +35,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## En cours
 
-- **Page des régions** : terminée, reste à commiter et à mettre en ligne.
+- **Page des régions** : refactorisation codée (`AI_LOG.md`, entrée 3). Reste : décisions de Yann, test sur téléphone, commit et mise en ligne.
 
 ## À faire
 

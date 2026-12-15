@@ -1,34 +1,9 @@
 'use client';
 import { useRef, useState } from 'react';
+import CardList from '@/components/CardList';
 import RegionMap from '@/components/RegionMap';
-import type { Region, Shrine } from '@/types/regions';
+import type { Region } from '@/types/regions';
 import '@/styles/Regions.css';
-
-// Listes de cartes : 1 colonne sur mobile, 2 à partir de 768 px.
-// Texte de la page plus grand à partir de 1280 px (classes xl:text-…), sauf les titres.
-const HEADING = 'regions__heading text-[12px] xl:text-[14px]';
-const EMPTY = 'regions__empty xl:text-[18px]';
-const CARDS = 'regions__cards text-[14px] xl:text-[16px] grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3';
-
-function ShrineList({ title, shrines, dlc }: { title: string; shrines: Shrine[]; dlc?: boolean }) {
-  return (
-    <>
-      <h3 className={dlc ? `${HEADING} regions__heading--dlc` : HEADING}>{title}</h3>
-      {shrines.length === 0 ? (
-        <p className={EMPTY}>None in this region.</p>
-      ) : (
-        <ul className={CARDS}>
-          {shrines.map((shrine) => (
-            <li className={dlc ? 'regions__card regions__card--dlc' : 'regions__card'} key={shrine.name}>
-              <strong className="regions__name">{shrine.name}</strong>
-              <span className="regions__puzzle">{shrine.puzzle}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
-  );
-}
 
 // Le choix de la région reste dans le navigateur (une seule page).
 function RegionExplorer({ regions }: { regions: Region[] }) {
@@ -94,21 +69,9 @@ function RegionExplorer({ regions }: { regions: Region[] }) {
               ))}
             </dl>
 
-            <ShrineList title="Shrines" shrines={region.shrines} />
-            <ShrineList title="DLC shrines" shrines={region.dlc_shrines} dlc />
-
-            <h3 className={HEADING}>Settlements</h3>
-            {region.settlements.length === 0 ? (
-              <p className={EMPTY}>None in this region.</p>
-            ) : (
-              <ul className={CARDS}>
-                {region.settlements.map((settlement) => (
-                  <li className="regions__card" key={settlement}>
-                    <strong className="regions__name">{settlement}</strong>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <CardList title="Shrines" cards={region.shrines.map(({ name, puzzle }) => ({ name, detail: puzzle }))} />
+            <CardList title="DLC shrines" cards={region.dlc_shrines.map(({ name, puzzle }) => ({ name, detail: puzzle }))} dlc />
+            <CardList title="Settlements" cards={region.settlements.map((name) => ({ name }))} />
           </section>
         ))}
       </div>

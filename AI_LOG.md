@@ -202,9 +202,12 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
   - Correction après le premier résultat (2026-12-15, reformulée) : sur ordinateur, un seul clic doit suffire pour agrandir, au lieu de deux, et la molette doit zoomer.
   - Ajustement (2026-12-15, reformulé) : sur la page Régions, sur ordinateur, texte un peu plus grand, sauf les titres (tailles et seuil de 1280 px choisis par l’IA).
   - Ajustement (2026-12-15, reformulé) : sur la page Régions seulement, interface un peu agrandie, et noms des régions plus grands dans la liste, sur ordinateur (agrandissement de 10 % et 19 px choisis par l’IA).
+  - Refactorisation demandée (2026-12-15, reformulée, avant le code) : le zoom de la carte n’est monté qu’à l’ouverture de la vue agrandie ; les listes de la région passent par un composant créé pour cela. Objectif : alléger la page grâce au chargement du zoom à la demande ; factoriser le code avec le composant, pour le relire et le comprendre plus facilement. Critères d’acceptation : non précisés avant le code.
 
 ### 2. Prompt
 Échanges en plusieurs messages (reformulés) : j'ai rappelé les données disponibles, fourni les deux maquettes et la spécification ci-dessus, puis répondu aux questions de l'IA (seuils, critères d'acceptation, villages, navbar, défilement, texte de la maquette).
+
+Pour la refactorisation (2026-12-15, reformulé) : j'ai demandé une relecture de la page des régions, puis choisi deux des propositions de l'IA et donné leur objectif (section 1).
 
 Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrandie sur toutes les plateformes, puis répondu aux questions de l'IA (objectif, gestes, fermeture, écrans, clavier, critères).
 
@@ -232,6 +235,8 @@ Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrand
 | Toucher sur l’image traité au relâchement du doigt (`pointerup`) au lieu du clic | Conservé | Après un déplacement rapide, le navigateur n’envoie pas toujours le clic du toucher suivant. |
 | Tout le site agrandi sur ordinateur (de 90 à 100 %) | Rejeté | Seule la page Régions devait être agrandie. |
 | Page Régions sur ordinateur : interface agrandie de 10 %, texte plus grand (sauf les titres), noms des régions à 19 px | Conservé | Meilleure lecture de la page. |
+| Refactorisation : `ZoomableImage` monté seulement quand la vue est ouverte (`RegionMap.tsx`), à la place de la clé qui le remettait à zéro |  |  |
+| Refactorisation : composant `components/CardList.tsx` pour les sanctuaires, ceux du DLC et les villages |  |  |
 
 ### 4. Vérification
 - [x] Testé à 320px, 768px, 1280px (2026-12-15)
@@ -244,6 +249,9 @@ Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrand
 - [x] Zoom : double toucher ou double clic, déplacement arrêté aux bords, retour à la taille normale, clic à côté, bouton « Back », Entrée, flèche et Échap, pincement sur les tailles tactiles (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 375×800, 800×375, 768×1024, 1280×800 et 1920×1080, le 2026-12-15 ; `npm run lint` et `npm run build` sans erreur)
 - [x] Sur ordinateur, un seul clic agrandit et la molette zoome (jusqu'à ×4 puis retour) sans faire défiler la page (mesuré par l'IA à 1280×800 et 1920×1080, le 2026-12-15, après la correction ; autres gestes relancés, `npm run lint` et `npm run build` sans erreur)
 - [x] Zoom testé sur un vrai téléphone (pincement, double toucher, retour du téléphone) (2026-12-15)
+- [x] Après la refactorisation : `npm run lint` (aucune erreur) et `npm run build` ; HTML de la page identique à la version précédente hors zoom, qui passe de 15 exemplaires au chargement à 0 (lancés par l'IA le 2026-12-15)
+- [x] Après la refactorisation : ouverture avec Entrée, zoom, flèche, molette, clics, Échap, réouverture à la taille normale, fermeture par clic à côté, focus revenu sur la carte, aucun défilement horizontal (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 768×1024 et 1280×800, le 2026-12-15)
+- [ ] Après la refactorisation : zoom retesté sur un vrai téléphone
 
 ## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
 
