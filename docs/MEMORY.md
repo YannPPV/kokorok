@@ -1,6 +1,6 @@
 # MEMORY — journal des conversations
 
-Dernière mise à jour : 2026-12-14
+Dernière mise à jour : 2026-12-15
 
 Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions avec l'agent IA. Il ne recopie pas le contenu des autres fichiers, il renvoie vers eux (répartition dans `AGENTS.md`). Les tâches sont dans `docs/CURRENTS.md`, les décisions détaillées dans `docs/CHOIX_TECHNIQUES.md`, les tests dans `AI_LOG.md`.
 
@@ -58,3 +58,4 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 ## 2026-12-15 — Zoom sur les cartes
 
 - **Demande de Yann** : pouvoir zoomer dans la carte agrandie sur toutes les plateformes (spécification : `AI_LOG.md`, entrée 3 ; choix : `docs/CHOIX_TECHNIQUES.md` §2).
+- **`next/image`** : écarté par Yann (`docs/CHOIX_TECHNIQUES.md` §5).

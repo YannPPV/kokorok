@@ -1,6 +1,6 @@
 # SEO — état actuel
 
-Dernière mise à jour : 2026-12-14 (page des régions)
+Dernière mise à jour : 2026-12-15 (`next/image` non retenu)
 
 Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (site déployé, pas encore audité). À mettre à jour dès qu'un point change.
 
@@ -47,7 +47,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - Pas de balises Open Graph ni Twitter. Ajouter `openGraph` dans `metadata` (titre, description, image) pour un bel aperçu au partage.
 
 ### Performance (influence le SEO)
-- Les images des objets sont des `<img>` simples venant de l'API externe : pas d'optimisation, pas de `width`/`height`. Risque de décalage de mise en page. Piste : `next/image`, en réserve (Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5.
+- Les images des objets sont des `<img>` simples venant de l'API externe : pas d'optimisation, pas de `width`/`height`. Risque de décalage de mise en page. `next/image` n'est pas retenu : voir `docs/CHOIX_TECHNIQUES.md` §5.
 
 - Les polices sont auto-hébergées (`docs/CHOIX_TECHNIQUES.md` §8).
 
@@ -64,8 +64,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 5. [ ] Définir `metadataBase` avec l'URL de production, après le déploiement.
 6. [ ] Ajouter Open Graph (titre, description, image).
 7. [ ] Ajouter du JSON-LD (par exemple `WebSite` sur l'accueil).
-8. [ ] Passer les images en `next/image` avec dimensions.
-9. [ ] Après la mise en ligne : lancer Lighthouse (SEO, performance, accessibilité) et noter les scores ci-dessous.
+8. [ ] Après la mise en ligne : lancer Lighthouse (SEO, performance, accessibilité) et noter les scores ci-dessous.
 
 ## Suivi des mesures
 
@@ -80,3 +79,4 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - 2026-12-13 : logo du site utilisé comme favicon et icône iOS.
 - 2026-12-14 : polices passées en `next/font`.
 - 2026-12-14 : page `/botw-regions` avec titre, description et les 15 régions dans le HTML.
+- 2026-12-15 : `next/image` non retenu, les images restent en `<img>`.

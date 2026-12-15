@@ -152,24 +152,29 @@ Décisions :
 - Sémantique : seulement deux corrections validées, `role="toolbar"` en `role="group"` sur les catégories (le rôle `toolbar` promet une navigation aux flèches que le code n'a pas) et `<h3>` en `<h2>` dans `ItemCard`.
 - Message d'erreur (en anglais, comme le reste du site) : « Data is temporarily unavailable. Please try again later. »
 
-## 5. Images : `next/image` (en réserve)
+## 5. Images : `next/image` (non retenu)
 
-**Date :** 2026-12-11 — **Statut :** non décidé (Yann : « on verra si je l'ajoute »). Rien n'est codé. Hors du plan API : ce serait une entrée `AI_LOG.md` à part.
+**Date :** 2026-12-15 — **Statut :** décidé par Yann : on garde les balises `<img>`. Aucun code modifié.
+
+**Raison :** le site a beaucoup d'images, la limite de Vercel pourrait être vite atteinte, et des images qui ne s'affichent plus seraient un vrai problème.
+
+### Choix et conséquences
+- Aucun risque lié au quota d'images de Vercel (voir les limites ci-dessous) et pas de configuration en plus.
+- Les images ne sont ni redimensionnées ni converties : les images d'objets restent en PNG. Aucun gain ou écart n'a été mesuré.
+- `npm run lint` garde 6 avertissements `@next/next/no-img-element` (0 erreur).
 
 ### Contexte
 - `npm run lint` signale 6 avertissements `@next/next/no-img-element` sur `components/ItemCard.tsx`, `components/navbar.tsx`, `components/RegionMap.tsx`, `components/ZoomableImage.tsx`, `app/encyclopedia/[game]/[slug]/page.tsx` et `app/not-found.tsx`. `next/image` redimensionne, convertit en format moderne, charge à la demande et réserve la place (pas de décalage de mise en page). Utile pour Lighthouse (LCP, CLS) et l'éco-conception (3 points du barème).
 - Mesures du 2026-12-11 : les 898 images (botw + totk) viennent toutes de `https://api.hyrule-compendium.com` et sont toutes différentes. Sur 8 images prises dans les deux jeux et les 5 catégories : toutes en **PNG de 280 × 280 px**, de 67 à 140 Ko. Les 898 n'ont pas toutes été mesurées. Les URLs d'images n'ont pas d'extension (`/v3/compendium/entry/{nom}/image`).
 
-### Proposition (non validée)
-- `width={280}` et `height={280}` (taille d'origine). Le CSS reste maître de la taille affichée (`styles/ItemCard.css` lignes 57-60, `styles/ItemDetail.css` lignes 57 et 116-119).
-- `sizes` à régler selon la vraie grille, donc après l'entrée 2. `preload` (`priority` est déprécié depuis Next 16) sur l'image de la fiche, pas sur la grille. L'image de `not-found.tsx` (`alt=""`, décorative) est à regarder.
-- À faire : déclarer l'hôte dans `next.config.ts` (`images.remotePatterns`) ; limiter formats et largeurs (`images.formats`, `deviceSizes`, `imageSizes`) ; remplacer les `<img>` ; mesurer le gain avec Lighthouse une fois en ligne (aucun gain mesuré à ce jour).
+### Options écartées
+- **`next/image` avec une seule largeur par image** (proposé par l'IA) : environ 915 transformations au maximum par période de cache de 31 jours.
+- **`next/image` avec `unoptimized`** : aucun quota consommé, mais aucun gain de poids.
 
 ### Limites Vercel, offre Hobby (pages officielles, consultées le 2026-12-11)
 - 5 000 transformations d'image par mois, 300 000 lectures du cache d'images, 100 000 écritures du cache. Une transformation est comptée à chaque image, taille et format générés pour la première fois.
 - Au-delà : les nouvelles images renvoient une erreur HTTP 402, bloquée environ 30 jours : images cassées, sans repli automatique.
 - L'offre Hobby est réservée à un usage non commercial (un devoir convient). Sources : https://vercel.com/docs/image-optimization/limits-and-pricing et https://vercel.com/changelog/increased-hobby-usage-limits-for-image-optimization . Compte Vercel de Yann non vérifié (onglet Usage).
-- Risque : environ 898 transformations si chaque image n'est demandée que dans une taille et un format ; plus si Next génère plusieurs largeurs et formats. Les robots d'indexation peuvent en déclencher d'autres.
 
 ---
 

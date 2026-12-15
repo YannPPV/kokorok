@@ -35,7 +35,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## En cours
 
-- **Page des régions** : refactorisation codée (`AI_LOG.md`, entrée 3). Reste : décisions de Yann, test sur téléphone, commit et mise en ligne.
+- **Page des régions** : refactorisation codée (`AI_LOG.md`, entrée 3). Reste : commit, mise en ligne, puis test du zoom sur téléphone.
 
 ## À faire
 
@@ -73,8 +73,6 @@ Autre constat : le sujet demande des services dans `lib/`, le projet utilise `da
 - [ ] Bouton « Back » de la fiche : conserver le jeu et la catégorie (repoussé par Yann le 2026-12-11 ; possible maintenant que le jeu et la catégorie sont dans l'adresse).
 - [ ] SEO : suivre la liste de `docs/SEO.md`.
 - [ ] Supprimer le code commenté (`allItems`) dans `script/fetch-items.mts`.
-- [ ] `next/image` (en réserve, Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5. Si gardé, ce sera une nouvelle entrée d'`AI_LOG.md`, avec sa spécification écrite par Yann avant le code.
-
 ### Plus tard (hors devoir)
 
 - [ ] Fonctionnalités d'échange et de partage de créations (annoncées « à venir » sur le site).

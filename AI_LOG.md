@@ -235,8 +235,8 @@ Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrand
 | Toucher sur l’image traité au relâchement du doigt (`pointerup`) au lieu du clic | Conservé | Après un déplacement rapide, le navigateur n’envoie pas toujours le clic du toucher suivant. |
 | Tout le site agrandi sur ordinateur (de 90 à 100 %) | Rejeté | Seule la page Régions devait être agrandie. |
 | Page Régions sur ordinateur : interface agrandie de 10 %, texte plus grand (sauf les titres), noms des régions à 19 px | Conservé | Meilleure lecture de la page. |
-| Refactorisation : `ZoomableImage` monté seulement quand la vue est ouverte (`RegionMap.tsx`), à la place de la clé qui le remettait à zéro |  |  |
-| Refactorisation : composant `components/CardList.tsx` pour les sanctuaires, ceux du DLC et les villages |  |  |
+| Refactorisation : `ZoomableImage` monté seulement quand la vue est ouverte (`RegionMap.tsx`), à la place de la clé qui le remettait à zéro | Conservé | La page est optimisée et allégée. |
+| Refactorisation : composant `components/CardList.tsx` pour les sanctuaires, ceux du DLC et les villages | Conservé | Le code est plus facile à comprendre. |
 
 ### 4. Vérification
 - [x] Testé à 320px, 768px, 1280px (2026-12-15)
@@ -251,7 +251,7 @@ Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrand
 - [x] Zoom testé sur un vrai téléphone (pincement, double toucher, retour du téléphone) (2026-12-15)
 - [x] Après la refactorisation : `npm run lint` (aucune erreur) et `npm run build` ; HTML de la page identique à la version précédente hors zoom, qui passe de 15 exemplaires au chargement à 0 (lancés par l'IA le 2026-12-15)
 - [x] Après la refactorisation : ouverture avec Entrée, zoom, flèche, molette, clics, Échap, réouverture à la taille normale, fermeture par clic à côté, focus revenu sur la carte, aucun défilement horizontal (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 768×1024 et 1280×800, le 2026-12-15)
-- [ ] Après la refactorisation : zoom retesté sur un vrai téléphone
+- [ ] Après la refactorisation : zoom retesté sur un vrai téléphone (à faire après la mise en ligne)
 
 ## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
 
@@ -305,6 +305,14 @@ Onde sur les cartes (mise à jour de la section 1) : pour qu'elle se voie, l'IA 
 - [x] L'onde part du point cliqué, ou du centre au clavier (confirmé le 2026-12-14)
 - [x] Les effets n'empêchent pas de cliquer (confirmé le 2026-12-14)
 - [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
+
+## Proposition écartée : `next/image` (2026-12-15)
+
+Pas de code généré, donc pas de spécification.
+
+- **Demande** (reformulée) : connaître les avertissements de `npm run lint` et la façon de les corriger, puis les effets du quota d'images de Vercel.
+- **Proposition de l'IA** : remplacer les `<img>` par `<Image />` en ne générant qu'une largeur par image.
+- **Ma décision** : rejetée. Le site contient beaucoup d'images, et la limite pourrait être vite atteinte. Les images ne s'afficheraient alors plus : c'est un problème sérieux que je préfère éviter. Détail : `docs/CHOIX_TECHNIQUES.md` §5.
 
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
 
