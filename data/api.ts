@@ -1,11 +1,14 @@
 import { cacheLife } from 'next/cache';
 import { slugify } from './slug';
 import type { ApiItem, Category, Game, Item } from '@/types/items';
+import type { Region } from '@/types/regions';
 
 const API_URL = 'https://api.hyrule-compendium.com/v3/compendium';
+const REGIONS_URL = 'https://api.hyrule-compendium.com/v3/regions/all';
 
 // Forme de la réponse de l'API : les objets sont dans la clé `data`.
 type ApiResponse = { data: ApiItem[] };
+type RegionsResponse = { data: Region[] };
 
 export const games: Game[] = ['botw', 'totk'];
 export const categories: Category[] = [
@@ -45,4 +48,16 @@ export async function getItemsByCategory(
   'use cache';
   cacheLife('days');
   return fetchItems(`${API_URL}/category/${category}?game=${game}`, game);
+}
+
+// Endpoint 3 : les régions de BOTW (l'API n'en a pas pour TOTK).
+export async function getRegions(): Promise<Region[]> {
+  'use cache';
+  cacheLife('days');
+  const response = await fetch(REGIONS_URL);
+  if (!response.ok) {
+    throw new Error(`Hyrule Compendium API error: ${response.status}`);
+  }
+  const json: RegionsResponse = await response.json();
+  return json.data;
 }

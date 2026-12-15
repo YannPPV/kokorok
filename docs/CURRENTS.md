@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-14 (`fact/css` fusionnée jusque dans `main` ; page des régions : spécification à écrire)
+Dernière mise à jour : 2026-12-15 (site en anglais, défilement horizontal vérifié)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -17,6 +17,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## Fait
 
+- Page des régions de BOTW (`/botw-regions`), avec zoom sur les cartes : testée par Yann, entrée 3 d’`AI_LOG.md` terminée.
 - Migration de React vers Next.js (partie encyclopédie).
 - Slugs dans les URLs, fiche détaillée en composant serveur avec `generateStaticParams`.
 - Pages : accueil, « à propos », mentions légales, 404.
@@ -29,12 +30,13 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 - Migration du responsive vers Tailwind : plus aucun `@media` de largeur. Fusionnée dans `dev`, puis `dev` dans `main`.
 - Effets visuels : apparition des cartes et des pages, onde au clic (`docs/CHOIX_TECHNIQUES.md` §9), validés par Yann.
 - Responsive et effets visuels testés par Yann.
-- Filtres par catégorie (3 par ligne sous 768 px, sans défilement) et icônes SVG (filtres, navbar, accueil) : testés et validés par Yann, **pas encore commités**.
+- Filtres par catégorie (3 par ligne sous 768 px, sans défilement) et icônes SVG (filtres, navbar, accueil) : testés et validés par Yann.
 - Dernières icônes (cartes d’échange, accueil, « à propos ») et crédits des icônes (« à propos », mentions légales) : validés par Yann.
 
 ## En cours
 
-- **Page des régions de BOTW** (3e endpoint) : choix validé, rien de codé. **Yann doit d'abord écrire la spécification** dans `AI_LOG.md`, entrée 3. Décisions : `docs/CHOIX_TECHNIQUES.md` §2.
+- **Vitesse d'affichage de l'encyclopédie** : animation des cartes raccourcie et `preconnect` vers l'API ajoutés. Reste : essai par Yann, commit.
+- **Page des régions** : refactorisation codée (`AI_LOG.md`, entrée 3). Reste : mise en ligne (`main` ne la contient pas, `/botw-regions` répond 404), puis test du zoom sur téléphone.
 
 ## À faire
 
@@ -42,28 +44,29 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 - [ ] Corriger les exigences non remplies (tableau ci-dessous).
 - [ ] Relever les scores Lighthouse (mobile) et EcoIndex sur la version compilée.
-- [ ] Compléter le README : URL en ligne, public cible, justification du CSS et des seuils, captures, scores.
+- [ ] Compléter le README : justification du choix de Tailwind, captures, scores.
 
 #### Exigences obligatoires : état au 2026-12-14
 
 | Exigence | État | Constat |
 |---|---|---|
 | Mise en page qui change de structure sur au moins 2 supports | ✅ | Codé en Tailwind, testé par Yann. |
-| Au moins 3 endpoints d'une même API exploités | ⚠️ 2 sur 3 | `all` et `category` (`data/api.ts`). Le 3e sera `regions/all` (page des régions de BOTW) : voir « En cours » et `docs/CHOIX_TECHNIQUES.md` §2. |
-| Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`. |
+| Aucun défilement horizontal de 320 à 1920 px, sans `overflow-x: hidden` | ✅ | Règle retirée de `body` ; mesuré le 2026-12-15 dans Edge sans fenêtre (9 pages, 11 largeurs). Pas testé sur un vrai téléphone. |
+| Au moins 3 endpoints d'une même API exploités | ✅ | `all`, `category` et `regions/all` (`data/api.ts`). |
+| Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/botw-regions`, `/mentions-legales`. |
 | Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
 | `npm run build` sans erreur | ✅ | Relancé le 2026-12-14. |
-| Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). URL à noter ici. |
-| `AI_LOG.md`, 3 entrées minimum | ⚠️ | Entrées 1 (API) et 2 (responsive) terminées ; entrée 3 (régions) ouverte, spécification à écrire ; entrée 4 (effets) testée, spécification en grande partie rédigée par l'IA. |
+| Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). La page des régions n'est pas encore en ligne. |
+| `AI_LOG.md`, 3 entrées minimum | ✅ | Entrées 1 (API), 2 (responsive) et 3 (régions) terminées ; entrée 4 (effets) testée, spécification en grande partie rédigée par l'IA. |
 
-Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
+Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ✅.
 
 Autre constat : le sujet demande des services dans `lib/`, le projet utilise `data/`.
 
 ### Mise en ligne
 
-- [ ] Noter l'URL Vercel ici et dans le README.
+- URL en ligne : https://kokorok.vercel.app/
 - [ ] Tester le site en ligne : toutes les pages, les fiches des deux jeux, la 404, les images en production.
 - [ ] Vérifier l'accessibilité : contrastes, `alt`, navigation clavier, titres.
 
@@ -72,8 +75,6 @@ Autre constat : le sujet demande des services dans `lib/`, le projet utilise `da
 - [ ] Bouton « Back » de la fiche : conserver le jeu et la catégorie (repoussé par Yann le 2026-12-11 ; possible maintenant que le jeu et la catégorie sont dans l'adresse).
 - [ ] SEO : suivre la liste de `docs/SEO.md`.
 - [ ] Supprimer le code commenté (`allItems`) dans `script/fetch-items.mts`.
-- [ ] `next/image` (en réserve, Yann décidera) : voir `docs/CHOIX_TECHNIQUES.md` §5. Si gardé, ce sera une nouvelle entrée d'`AI_LOG.md`, avec sa spécification écrite par Yann avant le code.
-
 ### Plus tard (hors devoir)
 
 - [ ] Fonctionnalités d'échange et de partage de créations (annoncées « à venir » sur le site).

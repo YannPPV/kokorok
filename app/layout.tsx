@@ -19,7 +19,7 @@ const nunitoSans = Nunito_Sans({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${marcellus.variable} ${nunitoSans.variable}`}>
+    <html lang="en" className={`${marcellus.variable} ${nunitoSans.variable}`}>
       <body>
         <div className="site-layout">
           <header>

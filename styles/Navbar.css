@@ -40,7 +40,6 @@
 .navbar__nav {
   display: flex;
   align-items: center;
-  gap: 16px;
 }
 
 .navbar__tab {
@@ -83,6 +82,11 @@
 
 .navbar__icon[data-icon='encyclopedia'] {
   --navbar-icon: url('/icons/encyclopedia.svg');
+}
+
+/* Tabler Icons (map-search). */
+.navbar__icon[data-icon='regions'] {
+  --navbar-icon: url('/icons/regions.svg');
 }
 
 .navbar__icon[data-icon='about'] {

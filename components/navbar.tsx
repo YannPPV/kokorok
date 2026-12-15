@@ -27,7 +27,7 @@ export function NavBar() {
           <img className="navbar__logo" src="/images/logo.png" alt="" width="44" height="44" />
           <span aria-hidden="true">okorok</span>
         </span>
-        <nav className="navbar__nav max-md:justify-self-center" aria-label="Main">
+        <nav className="navbar__nav gap-2 max-md:justify-self-center md:gap-4" aria-label="Main">
           <Link href="/" className={TAB} aria-current={current('/')}>
             <span className="navbar__brackets" aria-hidden="true" />
             <span className={ICON} data-icon="home" aria-hidden="true" />
@@ -37,6 +37,11 @@ export function NavBar() {
             <span className="navbar__brackets" aria-hidden="true" />
             <span className={ICON} data-icon="encyclopedia" aria-hidden="true" />
             <span className={TIP}>Encyclopedia</span>
+          </Link>
+          <Link href="/botw-regions" className={TAB} aria-current={current('/botw-regions')}>
+            <span className="navbar__brackets" aria-hidden="true" />
+            <span className={ICON} data-icon="regions" aria-hidden="true" />
+            <span className={TIP}>Regions</span>
           </Link>
           <Link href="/about" className={TAB} aria-current={current('/about')}>
             <span className="navbar__brackets" aria-hidden="true" />
