@@ -72,7 +72,7 @@ function EncyclopediaList({
         </svg>
         <input
           id="item-search"
-          className="encyclopedia__input min-h-[52px] py-0 pr-[20px] pl-[54px] text-[16px] leading-[normal] md:min-h-[60px] md:pl-[62px] md:text-[18px]"
+          className="encyclopedia__input min-h-[52px] py-0 pr-[20px] pl-[54px] text-[17.8px] leading-[normal] md:min-h-[60px] md:pl-[62px] md:text-[18px]"
           aria-label="Search items by name"
           value={inputFilter}
           onChange={(e) => {
