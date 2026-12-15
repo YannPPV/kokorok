@@ -243,6 +243,14 @@ Le CSS Tailwind du serveur de dev peut être périmé après un changement de cl
   - Le filtre par nom est dans `data/search.ts`, partagé par le serveur et la liste.
   - Le serveur répond `200` même pour la 404 (la page est diffusée en flux) ; la page affichée est bien la 404, avec `noindex`.
 
+## 11. Barre de recherche : texte de 17,8 px sur téléphone (zoom automatique de Safari)
+
+- **Contexte** : sur iPhone, toucher la barre de recherche zoomait la page, qui restait agrandie et coupée à droite jusqu'à un pincement. Safari zoome quand le texte d'un champ fait moins de 16 px **à l'écran**. Or `html { zoom: 0.9 }` (`styles/global.css`) réduit tout le site : un champ à `text-[16px]` s'affichait à 14,4 px.
+- **Options** : (a) `text-[17.8px]` sous 768 px (16 ÷ 0,9 ≈ 17,8) ; (b) retirer le zoom de 90 % sous 768 px, ce qui change l'apparence de tout le site sur téléphone ; (c) interdire le zoom avec `maximum-scale=1` dans le viewport, écarté car cela bloque le zoom volontaire (accessibilité).
+- **Choix (Yann)** : (a), sans entrée d'`AI_LOG.md` (petite correction). Dans `components/EncyclopediaList.tsx`, le champ passe de `text-[16px]` à `text-[17.8px]` ; à partir de 768 px, `md:text-[18px]` ne change pas.
+- **Conséquence** : si la valeur du `zoom` de `html` change, ce 17,8 px est à recalculer (16 ÷ zoom).
+- **Test** : validé par Yann (à rouvrir si le zoom revient sur iPhone).
+
 ## Annexe — options de cache de Next 16 avec Cache Components
 
 Source : `node_modules/next/dist/docs/app/getting-started/caching.md` et `functions/cacheLife.md`.

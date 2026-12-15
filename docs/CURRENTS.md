@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-15 (bouton « Back » codé)
+Dernière mise à jour : 2026-12-15 (zoom de la barre de recherche corrigé)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -17,6 +17,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## Fait
 
+- Zoom de la barre de recherche sur iPhone corrigé (texte à 17,8 px sous 768 px, `docs/CHOIX_TECHNIQUES.md` §11) : validé par Yann, à rouvrir si le défaut revient.
 - Bouton « Back » de la fiche : recherche et page dans l'adresse, retour à la même liste (`docs/CHOIX_TECHNIQUES.md` §10) : testé par Yann, entrée 5 d'`AI_LOG.md` terminée.
 - Page des régions de BOTW (`/botw-regions`), avec zoom sur les cartes : testée par Yann, entrée 3 d’`AI_LOG.md` terminée.
 - Migration de React vers Next.js (partie encyclopédie).

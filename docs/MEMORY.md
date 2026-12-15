@@ -64,4 +64,4 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 ## 2026-12-15 (suite) — Retour de la fiche
 
 - **Demande de Yann** : après un clic sur « Back », retrouver la même page, catégorie, jeu et recherche. Il choisit `window.history.replaceState` et `router.back()` ; spécification : `AI_LOG.md`, entrée 5 ; choix : `docs/CHOIX_TECHNIQUES.md` §10.
-- **À suivre** : zoom de l'écran sur la barre de recherche (téléphone), après le test du bouton.
+- **Zoom de la barre de recherche** : cause trouvée (`html { zoom: 0.9 }` réduit le texte à 14,4 px), corrigée à la demande de Yann sans entrée d'`AI_LOG.md` : `docs/CHOIX_TECHNIQUES.md` §11.
