@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import BackButton from '@/components/BackButton';
 import DetailArray from '@/components/detailArray';
 import DetailProperties from '@/components/detailProperties';
 import ItemDetailDLC from '@/components/itemDetailDLC';
@@ -88,7 +88,7 @@ async function ItemDetail({
       <section className="item-detail__content">
         <DetailsItem item={item} />
       </section>
-      <Link className="item-detail__back mt-[20px] mb-[12px] md:mt-[28px] md:mb-[20px]" href={'/encyclopedia'}> Back </Link>
+      <BackButton />
     </main>
   );
 }

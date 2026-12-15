@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { notFound, redirect } from 'next/navigation';
 import ButtonCategory from '@/components/buttonCategory';
 import EncyclopediaList from '@/components/EncyclopediaList';
 import GameSelection from '@/components/gameSelection';
@@ -9,6 +10,7 @@ import {
   getItemsByCategory,
   getItemsByGame,
 } from '@/data/api';
+import { filterByName, ITEMS_PER_PAGE } from '@/data/search';
 import '@/styles/Encyclopedia.css';
 import type { Category, Game } from '@/types/items';
 
@@ -23,6 +25,22 @@ function toCategory(value: string | string[] | undefined): Category | '' {
   return categories.find((category) => category === value) ?? '';
 }
 
+// Texte de recherche : une seule valeur, limitée à 100 caractères.
+function toQuery(value: string | string[] | undefined): string {
+  return typeof value === 'string' ? value.slice(0, 100) : '';
+}
+
+// Numéro de page : absent = 1 ; un nombre entier supérieur ou égal à 1, sinon page 404.
+function toPage(value: string | string[] | undefined): number {
+  if (value === undefined) {
+    return 1;
+  }
+  if (typeof value === 'string' && /^[1-9]\d{0,5}$/.test(value)) {
+    return Number(value);
+  }
+  notFound();
+}
+
 async function EncyclopediaContent({
   searchParams,
 }: {
@@ -31,11 +49,26 @@ async function EncyclopediaContent({
   const params = await searchParams;
   const selectGame = toGame(params.game);
   const selectCategorie = toCategory(params.category);
+  const query = toQuery(params.q);
+  const page = toPage(params.page);
 
   const items =
     selectCategorie === ''
       ? await getItemsByGame(selectGame)
       : await getItemsByCategory(selectGame, selectCategorie);
+
+  // Page trop grande (ex. changement de jeu avec moins de pages) : on va à la dernière page.
+  const lastPage = Math.max(
+    1,
+    Math.ceil(filterByName(items, query).length / ITEMS_PER_PAGE),
+  );
+  if (page > lastPage) {
+    const target = new URLSearchParams({ game: selectGame });
+    if (selectCategorie !== '') target.set('category', selectCategorie);
+    if (query !== '') target.set('q', query);
+    if (lastPage > 1) target.set('page', String(lastPage));
+    redirect(`/encyclopedia?${target}`);
+  }
 
   return (
     <>
@@ -55,7 +88,11 @@ async function EncyclopediaContent({
         />
       </div>
 
-      <EncyclopediaList items={items} key={`${selectGame}-${selectCategorie}`} />
+      <EncyclopediaList
+        items={items}
+        initialQuery={query}
+        initialPage={page}
+        key={`${selectGame}-${selectCategorie}`} />
     </>
   );
 }

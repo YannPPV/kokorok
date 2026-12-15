@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-15 (site en anglais, défilement horizontal vérifié)
+Dernière mise à jour : 2026-12-15 (bouton « Back » codé)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -17,6 +17,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## Fait
 
+- Bouton « Back » de la fiche : recherche et page dans l'adresse, retour à la même liste (`docs/CHOIX_TECHNIQUES.md` §10) : testé par Yann, entrée 5 d'`AI_LOG.md` terminée.
 - Page des régions de BOTW (`/botw-regions`), avec zoom sur les cartes : testée par Yann, entrée 3 d’`AI_LOG.md` terminée.
 - Migration de React vers Next.js (partie encyclopédie).
 - Slugs dans les URLs, fiche détaillée en composant serveur avec `generateStaticParams`.
@@ -36,7 +37,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 ## En cours
 
 - **Vitesse d'affichage de l'encyclopédie** : animation des cartes raccourcie et `preconnect` vers l'API ajoutés. Reste : essai par Yann, commit.
-- **Page des régions** : refactorisation codée (`AI_LOG.md`, entrée 3). Reste : mise en ligne (`main` ne la contient pas, `/botw-regions` répond 404), puis test du zoom sur téléphone.
+- **Page des régions** : refactorisation testée par Yann (zoom sur téléphone compris, `AI_LOG.md`, entrée 3). Reste : vérifier que `/botw-regions` répond en ligne (`main` est à jour).
 
 ## À faire
 
@@ -72,7 +73,6 @@ Autre constat : le sujet demande des services dans `lib/`, le projet utilise `da
 
 ### Améliorations techniques
 
-- [ ] Bouton « Back » de la fiche : conserver le jeu et la catégorie (repoussé par Yann le 2026-12-11 ; possible maintenant que le jeu et la catégorie sont dans l'adresse).
 - [ ] SEO : suivre la liste de `docs/SEO.md`.
 - [ ] Supprimer le code commenté (`allItems`) dans `script/fetch-items.mts`.
 ### Plus tard (hors devoir)

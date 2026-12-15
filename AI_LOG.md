@@ -26,7 +26,7 @@ Projet : kokorok (devoir Responsive Web Design, rendu le 20 décembre 2026).
   - Fichiers qui ne sont plus utilisés : ne pas mettre leur code en commentaire. Ajouter en haut du fichier un commentaire qui explique pourquoi il n'est plus utilisé.
   - Code inutile dans un fichier qui reste utilisé : le supprimer, sans le mettre en commentaire.
   - Structure validée : la page de l'encyclopédie devient un composant serveur qui lit le jeu et la catégorie dans l'adresse. Les sélecteurs de jeu et de catégorie deviennent des liens. La recherche et la pagination restent côté navigateur, dans un composant client.
-- **Hors périmètre** : le bouton « Retour » de la fiche, qui ramènerait au bon filtre, sera traité plus tard.
+- **Hors périmètre** : le bouton « Retour » de la fiche, qui ramènerait au bon filtre : traité dans l'entrée 5.
 - **Fonctionnement voulu** :
   - Chaque catégorie fait un appel à l'API.
   - Le jeu et la catégorie suffisent dans l'adresse (pas la page de pagination).
@@ -68,7 +68,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 
 ## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
 
-> **Statut (2026-12-14) : codé, testé et validé.** Un critère d'acceptation reste non rempli (retour depuis une fiche, section 3).
+> **Statut (2026-12-14) : codé, testé et validé.** Le critère sur le retour depuis une fiche est traité dans l'entrée 5.
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** : afficher les items sur chacun des trois types d'écran. Il y a 12 items par page, et le reste passe sur la pagination.
@@ -94,7 +94,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 - **Critères d'acceptation** :
   - Il n'y a aucun scroll horizontal.
   - Sur la dernière page de pagination, s'il reste moins de 12 items, elle affiche les derniers restants.
-  - Quand on appuie sur un item puis sur retour, on retourne sur la catégorie sélectionnée, le bon jeu et la bonne page. Yann dit que c'est peut-être un autre élément que l'actuel : à trancher, même entrée ou entrée séparée.
+  - Quand on appuie sur un item puis sur retour, on retourne sur la catégorie sélectionnée, le bon jeu et la bonne page. Traité dans l'entrée 5.
   - Autres critères : non précisés avant le code.
 
 - **Complément du 2026-12-14 : filtres par catégorie (reformulé)**
@@ -126,7 +126,7 @@ Tableau rédigé par l'IA à ma demande, à partir de mes décisions et de mes r
 | Filtres en flex, 3 par ligne sous 768 px, une ligne au-dessus, sans défilement (`components/buttonCategory.tsx`) | Conservé | Disposition choisie à la place du menu : tous les filtres restent visibles. |
 | Icônes en fichiers SVG (`public/icons/`) à la place des dessins écrits dans le code : filtres, navbar, inventaire de l'accueil | Conservé | Je voulais de vraies icônes : j'ai choisi les SVG qui me convenaient et je les ai adaptés à chaque emplacement. |
 
-Critère d'acceptation non rempli : le retour depuis une fiche vers la même catégorie, le même jeu et la même page n'est pas fait (repoussé à plus tard).
+Critère d'acceptation sur le retour depuis une fiche vers la même catégorie, le même jeu et la même page : traité dans l'entrée 5.
 
 Problèmes rencontrés pendant la session (faits constatés) :
 - **1ʳᵉ version non fonctionnelle** : Tailwind n'était chargé nulle part (`@import "tailwindcss"` dans `app/globals.css`, jamais importé) et j'avais retiré `display: grid` du CSS. Résultat : un item par ligne. C'est Yann qui l'a constaté. Corrigé par l'import dans `styles/global.css`.
@@ -177,7 +177,6 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
   - Accessibilité : la page est navigable au clavier avec Tab.
   - Structure : reprendre la structure du code des pages précédentes, par exemple l'encyclopédie.
   - Typage : typer la réponse de l'API, comme pour les objets.
-  - Performance et sémantique : non précisées avant le code.
 - **Compléments** :
   - Sur mobile et tablette, après le choix d'une région, la page défile jusqu'aux informations qui s'affichent.
   - Les villages sont affichés avec leur nombre et leurs noms.
@@ -251,7 +250,7 @@ Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrand
 - [x] Zoom testé sur un vrai téléphone (pincement, double toucher, retour du téléphone) (2026-12-15)
 - [x] Après la refactorisation : `npm run lint` (aucune erreur) et `npm run build` ; HTML de la page identique à la version précédente hors zoom, qui passe de 15 exemplaires au chargement à 0 (lancés par l'IA le 2026-12-15)
 - [x] Après la refactorisation : ouverture avec Entrée, zoom, flèche, molette, clics, Échap, réouverture à la taille normale, fermeture par clic à côté, focus revenu sur la carte, aucun défilement horizontal (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 768×1024 et 1280×800, le 2026-12-15)
-- [ ] Après la refactorisation : zoom retesté sur un vrai téléphone (à faire après la mise en ligne)
+- [x] Après la refactorisation : zoom retesté sur un vrai téléphone, testé et validé (confirmé par Yann le 2026-12-15)
 
 ## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
 
@@ -313,6 +312,58 @@ Pas de code généré, donc pas de spécification.
 - **Demande** (reformulée) : connaître les avertissements de `npm run lint` et la façon de les corriger, puis les effets du quota d'images de Vercel.
 - **Proposition de l'IA** : remplacer les `<img>` par `<Image />` en ne générant qu'une largeur par image.
 - **Ma décision** : rejetée. Le site contient beaucoup d'images, et la limite pourrait être vite atteinte. Les images ne s'afficheraient alors plus : c'est un problème sérieux que je préfère éviter. Détail : `docs/CHOIX_TECHNIQUES.md` §5.
+
+## Entrée 5 : Retour de la fiche vers la liste (recherche et page dans l'adresse)
+
+> Entrée ouverte le 2026-12-15. Spécification validée avant le code ; code écrit le 2026-12-15, validé et testé (entrée terminée).
+>
+> Contexte : le bouton « Back » de la fiche renvoie vers `/encyclopedia` sans rien retenir. Le jeu et la catégorie sont dans l'adresse, mais pas la recherche ni la page (`useState` dans `EncyclopediaList.tsx`, perdus à la navigation). Choix technique et alternatives écartées : `docs/CHOIX_TECHNIQUES.md` §10.
+
+### 1. Spécification (rédigée avant le prompt)
+- **Objectif** : depuis une fiche, un clic sur « Back » ramène sur la même page de la liste, avec le même jeu, la même catégorie et la même recherche.
+- **Choix techniques** :
+  - La recherche et le numéro de page vont dans l'adresse, mise à jour avec `window.history.replaceState` : pas de requête serveur supplémentaire, la frappe reste fluide et les résultats s'affichent en temps réel.
+  - Le bouton « Back » utilise `router.back()`.
+- **Règles de retour à la page 1** :
+  - Changement de catégorie : retour à la page 1.
+  - Changement du texte de recherche : retour à la page 1.
+  - Changement de jeu : la page et la recherche sont conservées. Si cette page n'existe pas dans l'autre jeu, on bascule sur une page qui existe (la dernière).
+  - Changement de catégorie : la recherche est conservée.
+- **Comportement responsive** :
+  - Petit, moyen et grand écran : même bouton et même comportement, aucun changement de mise en page.
+- **Cas particuliers** :
+  - Fiche ouverte par un lien direct (pas d'historique) : le bouton mène à `/encyclopedia`.
+  - Page invalide dans l'adresse (`?page=999`, `?page=abc`, `?page=0`) : afficher la page 404. (Conflit vu au code : `?page=999` ne peut pas donner 404 si le changement de jeu doit basculer sur une page existante ; voir section 3.)
+- **Contraintes** :
+  - Accessibilité : le bouton « Back » reste un vrai bouton, utilisable au clavier, avec un focus visible.
+  - Typage : `q` et `page` sont validés et typés comme `game` et `category` dans `app/encyclopedia/page.tsx`.
+  - Performance : aucune requête serveur à la frappe.
+- **Critères d'acceptation** :
+  - Je cherche `sword`, je vais en page 2, j'ouvre une fiche, je clique « Back » : je retrouve la page 2 de `sword`.
+  - Même chose avec un jeu et une catégorie choisis.
+  - Lien direct vers une fiche, puis « Back » : j'arrive sur `/encyclopedia`.
+  - Aucune requête serveur à la frappe (onglet Réseau).
+  - `npm run lint` et `npm run build` passent sans erreur.
+
+### 2. Prompt
+Échanges en plusieurs messages (reformulés) : j'ai décrit les deux problèmes (zoom sur la barre de recherche, retour de la fiche) et demandé de traiter d'abord le retour. J'ai demandé ce que change l'ajout de la recherche et de la page dans l'adresse, puis si la page se recharge à chaque lettre. J'ai choisi `window.history.replaceState` et `router.back()`, fixé les règles de retour à la page 1 (catégorie, recherche, jeu) et les cas particuliers, avec une 404 pour la page invalide. Puis j'ai demandé le code.
+
+### 3. Analyse du résultat
+| Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
+| --- | --- | --- |
+| `q` et `page` écrits dans l'adresse avec `window.history.replaceState` (`EncyclopediaList.tsx`) | Conservé | Choix que j'ai fait : pas de requête serveur, frappe fluide. `router.replace` aurait demandé une requête à chaque lettre. |
+| `BackButton` : vrai `<button>` avec `router.back()`, ou `router.push('/encyclopedia')` si la liste n'a pas été visitée dans l'onglet (`sessionStorage`) | Conservé | Répond au lien direct ; limite connue : `docs/CHOIX_TECHNIQUES.md` §10. |
+| Boutons de catégorie et de jeu rendus en composants clients qui lisent l'adresse (`useSearchParams`) | Conservé | Les liens doivent connaître la recherche et la page, qui changent sans passer par le serveur. |
+| Page invalide : 404 pour `abc` ou `0`, mais redirection vers la dernière page pour une page trop grande (au lieu de la 404 que j'avais demandée pour `?page=999`) | Conservé (validé par moi après test) | Je voulais une 404 pour `?page=999` et un basculement vers une page existante au changement de jeu. Le serveur ne peut pas distinguer les deux cas : j'ai gardé le basculement, qui est indispensable. |
+| Filtre par nom déplacé dans `data/search.ts`, partagé entre le serveur et la liste | Conservé | Une seule règle pour calculer la dernière page et pour afficher la liste. |
+| Reset du style du `<button>` dans `ItemDetail.css` | Conservé | Le bouton garde l'apparence de l'ancien lien. |
+
+### 4. Vérification
+- [x] `npm run lint` (aucune erreur, 6 avertissements `<img>` connus) et `npm run build` sans erreur (lancés par l'IA le 2026-12-15)
+- [x] Réponses du serveur sur la version compilée (testées par l'IA le 2026-12-15 avec `curl`) : `?page=abc` affiche la 404 avec `noindex` ; `?game=botw&page=999` redirige vers la page 33 ; `?q=sword&page=2` affiche `sword` dans le champ et « 2 / 2 »
+- [x] Critères d'acceptation testés dans le navigateur par Yann et validés (retour avec recherche et page 2, avec jeu et catégorie, lien direct, aucune requête à la frappe dans l'onglet Réseau) — confirmé par Yann le 2026-12-15
+- Largeurs (320, 768, 1280 px) : non concernées, la modification ne change pas la mise en page.
+- [x] Clavier : le bouton « Back » reste atteignable (Tab) et activable (Entrée). C'était un lien, c'est maintenant un `<button>` natif. Confirmé par Yann le 2026-12-15 : il revient à la bonne liste.
 
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
 
