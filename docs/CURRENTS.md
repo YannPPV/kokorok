@@ -35,7 +35,8 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## En cours
 
-- **Page des régions** : refactorisation codée (`AI_LOG.md`, entrée 3). Reste : commit, mise en ligne, puis test du zoom sur téléphone.
+- **Vitesse d'affichage de l'encyclopédie** : animation des cartes raccourcie et `preconnect` vers l'API ajoutés. Reste : essai par Yann, commit.
+- **Page des régions** : refactorisation codée (`AI_LOG.md`, entrée 3). Reste : mise en ligne (`main` ne la contient pas, `/botw-regions` répond 404), puis test du zoom sur téléphone.
 
 ## À faire
 
@@ -43,7 +44,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 - [ ] Corriger les exigences non remplies (tableau ci-dessous).
 - [ ] Relever les scores Lighthouse (mobile) et EcoIndex sur la version compilée.
-- [ ] Compléter le README : URL en ligne, public cible, justification du CSS et des seuils, captures, scores.
+- [ ] Compléter le README : justification du choix de Tailwind, captures, scores.
 
 #### Exigences obligatoires : état au 2026-12-14
 
@@ -56,16 +57,16 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 | Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
 | `npm run build` sans erreur | ✅ | Relancé le 2026-12-14. |
-| Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). URL à noter ici. |
+| Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). La page des régions n'est pas encore en ligne. |
 | `AI_LOG.md`, 3 entrées minimum | ✅ | Entrées 1 (API), 2 (responsive) et 3 (régions) terminées ; entrée 4 (effets) testée, spécification en grande partie rédigée par l'IA. |
 
-Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
+Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ✅.
 
 Autre constat : le sujet demande des services dans `lib/`, le projet utilise `data/`.
 
 ### Mise en ligne
 
-- [ ] Noter l'URL Vercel ici et dans le README.
+- URL en ligne : https://kokorok.vercel.app/
 - [ ] Tester le site en ligne : toutes les pages, les fiches des deux jeux, la 404, les images en production.
 - [ ] Vérifier l'accessibilité : contrastes, `alt`, navigation clavier, titres.
 

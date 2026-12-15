@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { preconnect } from 'react-dom';
 import ItemCard from '@/components/ItemCard';
 import type { Item } from '@/types/items';
 
@@ -17,6 +18,9 @@ const EMPTY_STATE =
 function EncyclopediaList({ items }: { items: Item[] }) {
   const [inputFilter, setInputFilter] = useState('');
   const [numPage, setNumPage] = useState(1);
+
+  // Ouvre à l'avance la connexion vers le serveur des images.
+  preconnect('https://api.hyrule-compendium.com');
 
   const itemsSort = items.filter((item) =>
     item.name
