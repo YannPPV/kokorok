@@ -15,14 +15,14 @@ function NotFound() {
         <span className="not-found__code">404</span>
       </div>
       <div className="not-found__content">
-        <h1>Yahaha ! Tu as trouvé une page qui n’existe pas !</h1>
+        <h1>Yahaha! You found a page that doesn’t exist!</h1>
         <p className="text-[16px] md:text-[17px]">
-          Il semblerait que tu te sois perdu dans les bois d’Hyrule.
-          Prends cette noix korogu (elle sent un peu bizarre) et retourne
-          sur le droit chemin.
+          It looks like you got lost in the woods of Hyrule.
+          Take this Korok seed (it smells a bit funny) and head back to
+          the right path.
         </p>
         <Link className="not-found__home w-full md:w-auto" href="/">
-          Retourner à l’accueil
+          Back to home
         </Link>
       </div>
     </main>

@@ -39,7 +39,7 @@ async function EncyclopediaContent({
 
   return (
     <>
-      <div className="encyclopedia__categories px-0 md:px-[4px]" role="group" aria-label="Category">
+      <div className="encyclopedia__categories flex-wrap px-0 md:flex-nowrap md:px-[4px]" role="group" aria-label="Category">
         <ButtonCategory
           categories={categories}
           selectCategorie={selectCategorie}

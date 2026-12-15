@@ -42,9 +42,7 @@ function About() {
         <div className="about__feats grid grid-cols-1 gap-4 xl:grid-cols-3 xl:gap-6.5">
           <div className="about__feat panel">
             <span className="about__ico" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3 L18 9 L12 21 L6 9 Z M6 9 H18" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
+              <span className="svg-icon" data-icon="encyclopedia" />
             </span>
             <h3 className="about__feat-title">Encyclopedia</h3>
             <p className="about__feat-text">Look up every item of both games: description, locations, effects and drops.</p>
@@ -171,13 +169,11 @@ function About() {
 
       {/* Avertissement */}
       <section className="about__note mt-[48px] md:mt-[68px]" role="note" aria-label="Disclaimer">
-        <svg width="32" height="32" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M8 1.5 L14.5 8 L8 14.5 L1.5 8 Z" stroke="#F29A2E" strokeWidth="1.2" />
-          <path d="M8 5 V8.5 M8 10.5 V11" stroke="#F29A2E" strokeWidth="1.4" />
-        </svg>
+        <span className="svg-icon about__note-ico" data-icon="about" aria-hidden="true" />
         <p>
           <strong>Fan project:</strong> not affiliated with or endorsed by Nintendo. Game names belong to their
-          owners; icons and illustrations here are original.
+          owners. Icons: <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">Tabler Icons</a> (MIT) and Lorc on{' '}
+          <a href="https://game-icons.net/" target="_blank" rel="noopener noreferrer">game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, recoloured).
         </p>
       </section>
     </main>

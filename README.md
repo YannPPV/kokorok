@@ -2,8 +2,8 @@
 
 Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et *Tears of the Kingdom* (TOTK). Projet individuel du module Responsive Web Design.
 
-- **URL en ligne** : _à compléter après le déploiement sur Vercel_
-- **Dépôt** : _à compléter_
+- **URL en ligne** : https://kokorok.vercel.app/
+- **Dépôt** : https://github.com/YannPPV/kokorok
 
 ## 1. Fiche de cadrage
 
@@ -11,17 +11,17 @@ Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et
 |---|---|
 | Nom | kokorok |
 | Objectif | Consulter et rechercher les objets des deux jeux : description, lieux, effets, drops. À terme, partager des créations (annoncé « à venir » sur le site). |
-| Public | Joueurs de BOTW et TOTK _(à confirmer / préciser)_ |
+| Public | Les joueurs de *Zelda* qui jouent à BOTW et TOTK |
 | API | [Hyrule Compendium](https://api.hyrule-compendium.com) v3, publique, sans clé |
-| Endpoints | `GET /v3/compendium/all?game=botw|totk` (liste complète d'un jeu) ; `GET /v3/compendium/category/{catégorie}?game=botw|totk` (liste d'une catégorie) ; `GET /v3/compendium/entry/{nom}/image` (image d'un objet, chargée par le navigateur) |
-| Parcours principal | Accueil → Encyclopédie → choix du jeu et de la catégorie, filtre par nom → fiche détaillée d'un objet |
+| Endpoints | `GET /v3/compendium/all?game=botw|totk` (liste complète d'un jeu) ; `GET /v3/compendium/category/{catégorie}?game=botw|totk` (liste d'une catégorie) ; `GET /v3/compendium/entry/{nom}/image` (image d'un objet, chargée par le navigateur) ; `GET /v3/regions/all` (régions de BOTW) |
+| Parcours principal | Accueil → Encyclopédie → choix du jeu et de la catégorie, filtre par nom → fiche détaillée d'un objet. Aussi : Régions → choix d'une région → carte (agrandissable et zoomable), sanctuaires et villages |
 
 > Les modalités du devoir sont résumées dans `docs/EVALUATION.md`.
 
 ## 2. Stack
 
 - **Next.js 16** (App Router), **React 19**, **TypeScript**.
-- **Tailwind CSS 4** via `@tailwindcss/turbopack`, utilisé pour la répartition en colonnes (seuils 768 et 1280 px), complété par des fichiers CSS par composant dans `styles/`.
+- **Tailwind CSS 4** via `@tailwindcss/turbopack`, seul framework CSS : il gère tout ce qui change avec la largeur d'écran. Des fichiers CSS dans `styles/` gardent ce qui ne change pas (couleurs, lueurs, dégradés, animations).
 - `fetch()` natif côté serveur, avec le cache de Next (`'use cache'`).
 - Effets visuels (apparitions, onde au clic) en CSS et deux petits composants, sans bibliothèque ; désactivés si les animations sont réduites.
 - Hébergement : Vercel.
@@ -49,11 +49,12 @@ app/
   encyclopedia/page.tsx             liste (jeu et catégorie lus dans l'adresse)
   encyclopedia/error.tsx            message d'erreur si l'API est indisponible
   encyclopedia/[game]/[slug]/       fiche détaillée (page.tsx + loading.tsx)
+  botw-regions/                     régions de BOTW (page.tsx + error.tsx)
   mentions-legales/page.tsx         mentions légales
   not-found.tsx                     page 404
 components/                         Navbar, Footer, ItemCard, EncyclopediaList (recherche, pagination),
                                     gameSelection, buttonCategory, detailArray, detailProperties,
-                                    itemDetailDLC, ripple (onde au clic), reveal (apparition au défilement)
+                                    itemDetailDLC, RegionExplorer (choix d'une région), CardList (sanctuaires et villages), RegionMap (carte agrandissable), ZoomableImage (zoom et déplacement), ripple (onde au clic), reveal (apparition au défilement)
 data/
   api.ts                            appels à l'API (avec cache) et ajout de `game` et `slug`
   slug.ts                           génération des slugs
@@ -74,13 +75,17 @@ Les raisons de ces choix sont dans `docs/CHOIX_TECHNIQUES.md`.
 
 ### Types
 
-`types/items.ts` décrit les catégories renvoyées par l'API (`Material`, `Monster`, `Treasure`, `Equipment`, `Creature`) et l'objet enrichi `Item` (avec `game` et `slug`).
+`types/items.ts` décrit les catégories renvoyées par l'API (`Material`, `Monster`, `Treasure`, `Equipment`, `Creature`) et l'objet enrichi `Item` (avec `game` et `slug`). `types/regions.ts` décrit les régions et leurs sanctuaires.
 
 ## 5. Points de rupture
 
 La mise en page change à deux seuils Tailwind : `md` (768 px) et `xl` (1280 px). Tout ce qui dépend de la largeur est écrit en classes Tailwind.
 
-_Justification de chaque seuil, fondée sur le contenu : à compléter._
+| Largeur | Grille de l'encyclopédie | Liste des régions | Pourquoi |
+|---|---|---|---|
+| Moins de 768 px | 2 colonnes | 2 par ligne | Sur téléphone, 3 objets par ligne donneraient des images et des descriptions trop petites. |
+| 768 à 1279 px | 3 colonnes | 3 par ligne | La tablette offre plus de place : une colonne de plus reste lisible. |
+| 1280 px et plus | 4 colonnes | à gauche des informations | 1024 px correspond encore à des tablettes : la mise en page d'ordinateur commence à 1280 px. |
 
 ## 6. Captures d'écran
 
@@ -97,10 +102,10 @@ Le suivi SEO est dans `docs/SEO.md`.
 
 ## 8. Limites connues
 
-- Deux endpoints de l'API sont appelés (`all` et `category`) ; le sujet en demande trois.
+- Les régions n'existent que pour BOTW.
 - La liste est rendue à la demande (elle lit l'adresse) ; seules les fiches sont pré-générées.
 - Une fiche inconnue affiche la page 404 avec le code HTTP 200.
-- `npm run lint` : 0 erreur, 4 avertissements (`<img>` au lieu de `next/image`).
+- `npm run lint` : 0 erreur, 6 avertissements (`<img>` au lieu de `next/image`).
 
 ## 9. Démarche
 

@@ -2,10 +2,12 @@ import Link from "next/link";
 import type { ButtonCategoryType } from "../types/button";
 import "../styles/ButtonCategory.css";
 
-// Boutons réduits sous 768 px ; sous 1280 px ils ne rétrécissent pas, la barre défile.
+// Sous 768 px : 3 boutons par ligne. De 768 à 1279 px : une ligne, largeurs égales.
+// À partir de 1280 px : une ligne, grands boutons.
 const BUTTON =
-  'button-category shrink-0 min-h-[84px] min-w-[96px] tracking-[0.14em] before:h-[30px] before:w-[30px] ' +
-  'md:min-h-[100px] md:min-w-[136px] md:tracking-[0.18em] md:before:h-[34px] md:before:w-[34px] xl:shrink';
+  'button-category min-w-0 grow basis-[30%] min-h-[84px] px-[2px] py-[8px] text-[12px] tracking-[0.02em] before:h-[36px] before:w-[36px] ' +
+  'md:basis-0 md:min-h-[90px] md:text-[14px] md:tracking-[0.08em] md:before:h-[38px] md:before:w-[38px] ' +
+  'xl:grow-0 xl:basis-auto xl:min-w-[136px] xl:min-h-[100px] xl:px-[10px] xl:tracking-[0.18em] xl:text-[15px] xl:before:h-[42px] xl:before:w-[42px]';
 
 function ButtonCategory(
   button : ButtonCategoryType

@@ -68,7 +68,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 
 ## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
 
-> **Statut (2026-12-14) : codé et testé.** Un critère d'acceptation reste non rempli (scroll horizontal, section 4).
+> **Statut (2026-12-14) : codé, testé et validé.** Un critère d'acceptation reste non rempli (retour depuis une fiche, section 3).
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** : afficher les items sur chacun des trois types d'écran. Il y a 12 items par page, et le reste passe sur la pagination.
@@ -97,6 +97,17 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
   - Quand on appuie sur un item puis sur retour, on retourne sur la catégorie sélectionnée, le bon jeu et la bonne page. Yann dit que c'est peut-être un autre élément que l'actuel : à trancher, même entrée ou entrée séparée.
   - Autres critères : non précisés avant le code.
 
+- **Complément du 2026-12-14 : filtres par catégorie (reformulé)**
+  - Comportement : à partir de 1280 px, tous les boutons sont sur une même ligne. De 768 à 1279 px, toujours une seule ligne, avec des boutons plus petits. Sous 768 px, 3 boutons par ligne (disposition choisie parmi les propositions de l'IA).
+  - Justification des seuils : non donnée avant le code.
+  - Contraintes : disposition en flex, responsive en Tailwind.
+  - Critères d'acceptation : aucun défilement horizontal ou vertical dans les filtres, tous les boutons visibles sans dépassement, `npm run build` et `npm run lint` sans erreur.
+  - Ajustement après essai : icônes et noms des filtres un peu plus grands à toutes les largeurs.
+  - Ajustement : icônes remplacées par des SVG Tabler Icons (licence MIT) que j’ai téléchargés, affichées en orange ; celle des monstres, ajoutée ensuite, vient de game-icons.net (CC BY 3.0, fond noir retiré par l’IA).
+  - Ajustement : les icônes de la navbar sont aussi remplacées par des SVG que j’ai téléchargés (Tabler Icons ; encyclopédie : game-icons.net).
+  - Ajustement : sur l’accueil, les 12 cases du mini inventaire reprennent les icônes des catégories, complétées par un bouclier, un arc et une gemme (anciens dessins de l’accueil).
+  - Ajustement (vérifié et validé après coup, le 2026-12-14) : icônes des cartes d’échange de l’accueil, et trois autres icônes (accueil et « à propos »), remplacées par les fichiers de `public/icons/`.
+
 ### 2. Prompt
 Comme pour l'entrée 1, il n'y a pas de prompt unique : le résultat vient de plusieurs échanges avec l'IA (spécification, précisions, puis corrections après essais). J'y ai notamment demandé d'utiliser Tailwind avec les classes CSS adéquates.
 
@@ -111,6 +122,9 @@ Tableau rédigé par l'IA à ma demande, à partir de mes décisions et de mes r
 | Retrait des `grid-template-columns`, `gap` et `@media` correspondants dans `styles/*.css` | Conservé | Un CSS écrit hors couche passe devant Tailwind : sans ce retrait, les classes ne s'appliqueraient pas. |
 | Import de Tailwind dans `styles/global.css` (thème + utilitaires, sans preflight) | Conservé | Tailwind est chargé sans son reset, qui aurait modifié le style existant du site. |
 | Navbar : noms des pages visibles sous les boutons sous 768 px, en CSS dans `styles/Navbar.css` | Corrigé : seuil porté à 1280 px | Sur tablette, sans survol, les noms n'étaient jamais visibles. |
+| Menu repliable pour les catégories sous 768 px (essai jetable demandé pour voir) | Rejeté | Peu utile pour si peu de catégories. Choisir la catégorie aide à trouver un objet : les filtres doivent rester bien visibles. |
+| Filtres en flex, 3 par ligne sous 768 px, une ligne au-dessus, sans défilement (`components/buttonCategory.tsx`) | Conservé | Disposition choisie à la place du menu : tous les filtres restent visibles. |
+| Icônes en fichiers SVG (`public/icons/`) à la place des dessins écrits dans le code : filtres, navbar, inventaire de l'accueil | Conservé | Je voulais de vraies icônes : j'ai choisi les SVG qui me convenaient et je les ai adaptés à chaque emplacement. |
 
 Critère d'acceptation non rempli : le retour depuis une fiche vers la même catégorie, le même jeu et la même page n'est pas fait (repoussé à plus tard).
 
@@ -126,10 +140,13 @@ Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13 et d
 - [x] `npm run build` sans erreur (relancé le 2026-12-13 après la correction de la navbar)
 
 Vérifications propres à cette entrée (critères d'acceptation) :
-- [ ] Aucun scroll horizontal : il en reste un seul, dans la zone des catégories de l'encyclopédie (correction reportée à plus tard)
+- [x] Aucun scroll horizontal ni dépassement, page et filtres (mesuré par l'IA dans un navigateur sans fenêtre à 320, 375, 767, 768, 1024, 1279, 1280 et 1920 px, le 2026-12-14)
+- [x] `npm run lint` (aucune erreur) et `npm run build` après la modification des filtres (lancés par l'IA le 2026-12-14)
+- [x] Nouveaux filtres et icônes testés et validés par Yann (2026-12-14) : 320, 768 et 1280 px, clavier, agrandissement à 200 %
 - [x] Dernière page : les items restants s'affichent
 - [x] Navbar sur mobile : les noms des pages ne se chevauchent pas
 - [x] Navbar entre 768 et 1279 px : noms des pages affichés sans chevauchement (après correction)
+- [x] Logo utilisé comme « K » de « kokorok » : vérifié, y compris à 320 px (confirmé le 2026-12-14)
 
 Changements demandés après ces tests (2026-12-13, reformulés à ma demande) : agrandir les boutons de la navbar, puis placer le nom « kokorok » en haut à gauche, sur la même ligne que des boutons encore plus grands.
 
@@ -143,37 +160,102 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
 
 ## Entrée 3 : Page des régions de BOTW (3e endpoint de l'API)
 
-> Entrée ouverte le 2026-12-11. **La spécification (section 1) est à rédiger par Yann avant tout code.** Rien n'est codé pour l'instant.
+> Entrée ouverte le 2026-12-11. Codée le 2026-12-14, zoom ajouté le 2026-12-15 ; analysée et testée.
 >
 > Contexte (voir `docs/CHOIX_TECHNIQUES.md` §2) : l'API propose `GET /v3/regions/all` (15 régions de BOTW : sanctuaires, sanctuaires du DLC, villages) et `GET /v3/regions/{nom}`. Yann a validé une page à part, sans lien avec les objets de l'encyclopédie.
 
 ### 1. Spécification (rédigée avant le prompt)
-- **Objectif** :
+- **Objectif** (précisé le 2026-12-15, après le code) : une meilleure lecture de l’image de la carte et une meilleure expérience d’utilisation.
+- **Fonctionnement** : une page unique pour le moment. Un clic sur une région fait apparaître ses informations plus bas (à côté de la liste sur grand écran, comme sur la maquette).
+- **Maquettes** : deux maquettes fournies, bureau (`Regions.dc.html`) et mobile (`Regions-m.dc.html`).
 - **Comportement responsive** :
-  - Petit écran :
-  - Moyen écran :
-  - Grand écran :
-  - Justification des seuils :
+  - Petit écran (moins de 768 px) : les régions sont affichées 2 par ligne. Les informations de la région tiennent sur une seule colonne, sauf les trois nombres (sanctuaires, sanctuaires du DLC, villages), qui restent sur la même ligne.
+  - Moyen écran (de 768 à 1279 px) : la liste des régions passe à 3 par ligne. Les trois nombres restent sur la même ligne. Les noms et informations des sanctuaires sont affichés 2 par ligne, comme sur la maquette bureau.
+  - Grand écran (1280 px et plus) : comme sur la maquette, avec la liste des régions à gauche.
+  - Justification des seuils : ce sont les seuils standards déjà utilisés sur le reste du site.
 - **Contraintes** (accessibilité, performance, sémantique, typage) :
+  - Accessibilité : la page est navigable au clavier avec Tab.
+  - Structure : reprendre la structure du code des pages précédentes, par exemple l'encyclopédie.
+  - Typage : typer la réponse de l'API, comme pour les objets.
+  - Performance et sémantique : non précisées avant le code.
+- **Compléments** :
+  - Sur mobile et tablette, après le choix d'une région, la page défile jusqu'aux informations qui s'affichent.
+  - Les villages sont affichés avec leur nombre et leurs noms.
+  - Un 4e bouton dans la navbar, avant « About ». L'icône SVG sera fournie plus tard.
+  - Garder la navbar et le footer actuels du site.
+  - Remplacer la mention « Layout 2 · Master and detail » de la maquette par un texte en lien avec la page.
+  - Utiliser les noms fournis par l'API.
+- **Mise à jour de la spécification (2026-12-14, reformulée)** : afficher pour chaque région l'image de carte correspondante (15 images fournies). Elle se place sous le nom de la région, dans le bloc des informations. Sur mobile comme sur ordinateur, elle est seule sur sa ligne et se réduit avec la fenêtre.
+- **Seconde mise à jour (2026-12-14, reformulée)** : un clic sur une carte l'agrandit pour mieux la voir, sur toutes les plateformes. Ajouter aussi une mention pour les cartes.
 - **Critères d'acceptation** :
+  - `npm run lint` et `npm run build` passent sans erreur.
+  - Aucun défilement horizontal, ni défilement vertical à l'intérieur des blocs.
+  - Aucun dépassement : aucun élément ne sort de l'écran.
+- **Correction demandée : zoom sur la carte agrandie (2026-12-15, reformulée, rédigée avant le code)** :
+  - Objectif : que la carte soit lisible sur toutes les plateformes.
+  - Gestes sur téléphone et tablette : pincer à deux doigts et toucher deux fois pour agrandir ; une fois la carte zoomée, se déplacer avec un doigt.
+  - Retour à la taille normale : un clic sur l'image.
+  - Fermeture et retour à la page : un clic en dehors de l'image, ou le bouton retour.
+  - Responsive : même comportement sur tous les écrans, géré avec Tailwind.
+  - Accessibilité : utilisable au clavier.
+  - Critères d'acceptation : l'image ne dépasse pas ; elle reste dans le sens paysage.
+  - Correction après le premier résultat (2026-12-15, reformulée) : sur ordinateur, un seul clic doit suffire pour agrandir, au lieu de deux, et la molette doit zoomer.
+  - Ajustement (2026-12-15, reformulé) : sur la page Régions, sur ordinateur, texte un peu plus grand, sauf les titres (tailles et seuil de 1280 px choisis par l’IA).
+  - Ajustement (2026-12-15, reformulé) : sur la page Régions seulement, interface un peu agrandie, et noms des régions plus grands dans la liste, sur ordinateur (agrandissement de 10 % et 19 px choisis par l’IA).
+  - Refactorisation demandée (2026-12-15, reformulée, avant le code) : le zoom de la carte n’est monté qu’à l’ouverture de la vue agrandie ; les listes de la région passent par un composant créé pour cela. Objectif : alléger la page grâce au chargement du zoom à la demande ; factoriser le code avec le composant, pour le relire et le comprendre plus facilement. Critères d’acceptation : non précisés avant le code.
 
 ### 2. Prompt
-> (à remplir après la spécification)
+Échanges en plusieurs messages (reformulés) : j'ai rappelé les données disponibles, fourni les deux maquettes et la spécification ci-dessus, puis répondu aux questions de l'IA (seuils, critères d'acceptation, villages, navbar, défilement, texte de la maquette).
+
+Pour la refactorisation (2026-12-15, reformulé) : j'ai demandé une relecture de la page des régions, puis choisi deux des propositions de l'IA et donné leur objectif (section 1).
+
+Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrandie sur toutes les plateformes, puis répondu aux questions de l'IA (objectif, gestes, fermeture, écrans, clavier, critères).
 
 ### 3. Analyse du résultat
 | Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
 | --- | --- | --- |
-|  |  |  |
+| Adresse `/botw-regions` et titre « Breath of the Wild Regions and Shrines » | Conservé | Une page à part : les lieux des objets ne portent pas les mêmes noms que les régions. Le titre indique que seul Breath of the Wild est couvert. |
+| `getRegions()` dans `data/api.ts` (`regions/all`, cache `days`) et types dans `types/regions.ts` | Conservé | C’est le 3e endpoint exigé par le devoir, avec une réponse typée comme pour les objets. |
+| Page en composant serveur, choix de la région dans un composant client (`RegionExplorer.tsx`) | Conservé | Même structure que l’encyclopédie. La page est unique, le choix de la région reste dans le navigateur. |
+| Les 15 régions écrites dans le HTML, une seule affichée (référencement) | Conservé | Le contenu reste lisible par les moteurs de recherche. |
+| Première région affichée au chargement | Conservé | Conforme à la maquette. |
+| Sous 1280 px : défilement vers les informations, et focus clavier déplacé avec lui | Conservé | Les informations sont sous la liste. Sans déplacer le focus, la touche Tab ramènerait à la liste. |
+| « Layout 2 · Master and detail » remplacé par « Breath of the Wild · Field guide », phrase sous le titre retirée | Conservé | La mention de la maquette devait être remplacée par un texte en lien avec la page. |
+| 4e bouton « Regions » dans la navbar, icône Tabler (`regions.svg`), boutons rapprochés sous 768 px | Conservé | Bouton placé avant « About », comme prévu dans la spécification. |
+| `error.tsx` avec le même message que l’encyclopédie | Conservé | Une panne de l’API reste visible, avec le même message partout. |
+| Images dans `public/images/regions/`, nommées d’après l’API, chargées seulement pour la région affichée (`loading="lazy"`) | Conservé | Les régions masquées ne téléchargent pas leur image. |
+| Carte agrandie dans un `<dialog>` (`RegionMap.tsx`), fermée par Échap, « Close » ou un clic | Corrigé : bouton « Back », Échap ou clic à côté de l’image | Un clic sur l’image sert maintenant au zoom, et un bouton retour était demandé. |
+| Sur écran en hauteur, carte tournée d’un quart de tour | Rejeté | La carte doit rester dans le sens paysage ; le zoom permet de la lire. |
+| Mention « © Nintendo » sous la carte et dans les mentions légales | Conservé | Les cartes sont des images du jeu. |
+| Zoom écrit à la main avec les Pointer Events (`ZoomableImage.tsx`), sans bibliothèque | Conservé | Un même code pour le doigt et la souris. |
+| À la souris : double clic pour agrandir, sans molette (première version) | Corrigé : un seul clic, et zoom à la molette | Sur ordinateur, un seul clic doit suffire. |
+| Molette et pincement sur pavé tactile : zoom sur l’endroit survolé, sans zoom du navigateur | Conservé | On agrandit l’endroit visé, sans faire défiler la page. |
+| Au clavier : Entrée ou Espace, + et −, flèches, Échap | Conservé | La carte doit être utilisable au clavier. |
+| Zoom maximum ×4, double toucher à ×2,5 | Conservé | La carte devient lisible sur petit écran. Limite connue : au-delà d’environ ×2, elle devient floue sur grand écran. |
+| Toucher sur l’image traité au relâchement du doigt (`pointerup`) au lieu du clic | Conservé | Après un déplacement rapide, le navigateur n’envoie pas toujours le clic du toucher suivant. |
+| Tout le site agrandi sur ordinateur (de 90 à 100 %) | Rejeté | Seule la page Régions devait être agrandie. |
+| Page Régions sur ordinateur : interface agrandie de 10 %, texte plus grand (sauf les titres), noms des régions à 19 px | Conservé | Meilleure lecture de la page. |
+| Refactorisation : `ZoomableImage` monté seulement quand la vue est ouverte (`RegionMap.tsx`), à la place de la clé qui le remettait à zéro | Conservé | La page est optimisée et allégée. |
+| Refactorisation : composant `components/CardList.tsx` pour les sanctuaires, ceux du DLC et les villages | Conservé | Le code est plus facile à comprendre. |
 
 ### 4. Vérification
-- [ ] Testé à 320px, 768px, 1280px
-- [ ] Testé au clavier
-- [ ] Testé avec agrandissement à 200 %
-- [ ] `npm run build` sans erreur
+- [x] Testé à 320px, 768px, 1280px (2026-12-15)
+- [x] Testé au clavier (2026-12-15)
+- [x] Testé avec agrandissement à 200 % (2026-12-15)
+- [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
+- [x] Aucun défilement horizontal, dépassement ni bloc défilant, les 15 régions choisies une à une (mesuré par l'IA dans un navigateur sans fenêtre à 320, 375, 767, 768, 1279, 1280 et 1920 px, le 2026-12-14, relancé après l'ajout des images)
+- [x] Carte agrandie : entière à l'écran sans défilement, ouverte avec Entrée, fermée avec Échap, focus revenu sur la carte (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 375×800, 800×375, 768×1024, 1280×800 et 1920×1080, le 2026-12-14)
+- [x] Message d'erreur quand l'API est coupée (2026-12-15)
+- [x] Zoom : double toucher ou double clic, déplacement arrêté aux bords, retour à la taille normale, clic à côté, bouton « Back », Entrée, flèche et Échap, pincement sur les tailles tactiles (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 375×800, 800×375, 768×1024, 1280×800 et 1920×1080, le 2026-12-15 ; `npm run lint` et `npm run build` sans erreur)
+- [x] Sur ordinateur, un seul clic agrandit et la molette zoome (jusqu'à ×4 puis retour) sans faire défiler la page (mesuré par l'IA à 1280×800 et 1920×1080, le 2026-12-15, après la correction ; autres gestes relancés, `npm run lint` et `npm run build` sans erreur)
+- [x] Zoom testé sur un vrai téléphone (pincement, double toucher, retour du téléphone) (2026-12-15)
+- [x] Après la refactorisation : `npm run lint` (aucune erreur) et `npm run build` ; HTML de la page identique à la version précédente hors zoom, qui passe de 15 exemplaires au chargement à 0 (lancés par l'IA le 2026-12-15)
+- [x] Après la refactorisation : ouverture avec Entrée, zoom, flèche, molette, clics, Échap, réouverture à la taille normale, fermeture par clic à côté, focus revenu sur la carte, aucun défilement horizontal (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 768×1024 et 1280×800, le 2026-12-15)
+- [ ] Après la refactorisation : zoom retesté sur un vrai téléphone (à faire après la mise en ligne)
 
 ## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
 
-> Entrée ouverte le 2026-12-14. **Seul l'objectif vient de moi.** Faute de l'avoir rédigé, j'ai demandé à l'IA de compléter le reste de la spécification avant le code.
+> Entrée ouverte le 2026-12-14
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** (le mien) : rendre la navigation sur le site plus agréable et renforcer l'immersion.
@@ -195,6 +277,7 @@ Tout ce qui suit est **proposé par l'IA** à ma demande.
   - `npm run lint` et `npm run build` passent sans erreur.
 
 - **Mise à jour de la spécification (2026-12-14, reformulée)** : ajouter un effet d'affichage à l'accueil et aux autres pages. Parmi les propositions de l'IA, j'ai choisi la révélation au défilement pour l'accueil et la matérialisation au chargement pour les autres pages.
+- **Mise à jour après essai (2026-12-14, reformulée)** : retirer le scan d'apparition et ajouter l'onde au clic sur les cartes. Cela remplace les points « Scan d'apparition » et « Pas sur les cartes » ci-dessus.
 
 ### 2. Prompt
 Échanges en plusieurs messages (reformulés) : j'ai demandé quels effets se rapprocheraient de la tablette Sheikah, puis de mettre en place le scan d'apparition, la matérialisation des cartes et l'onde au clic. J'ai donné l'objectif, puis demandé à l'IA de compléter la spécification.
@@ -212,14 +295,24 @@ Problème rencontré : la révélation au défilement en CSS seul (`animation-ti
 
 Problème rencontré : la première version de l'onde était presque invisible (constaté par Yann). Anneau fin, transparent au centre et trop grand pour les petits boutons. L'IA l'a remplie, dimensionnée selon le bouton et portée de 500 à 600 ms, puis a contrôlé par capture d'écran. Elle restait ensuite peu visible sur le choix du jeu (cyan sur fond bleu clair) et sur la pagination : couleur sombre sur le jeu choisi et disque plus opaque.
 
-Demande après essai (2026-12-14, reformulée) : retirer le scan d'apparition et ajouter l'onde sur les cartes. Pour qu'elle se voie, l'IA retarde l'ouverture de la fiche de 0,3 s (sauf clic vers un nouvel onglet et animations réduites).
+Onde sur les cartes (mise à jour de la section 1) : pour qu'elle se voie, l'IA retarde l'ouverture de la fiche de 0,3 s (sauf clic vers un nouvel onglet et animations réduites).
 
 ### 4. Vérification
 - [x] Testé à 320px, 768px, 1280px
 - [x] Testé au clavier
 - [x] Testé avec agrandissement à 200 %
 - [x] Testé avec les animations réduites
+- [x] L'onde part du point cliqué, ou du centre au clavier (confirmé le 2026-12-14)
+- [x] Les effets n'empêchent pas de cliquer (confirmé le 2026-12-14)
 - [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
+
+## Proposition écartée : `next/image` (2026-12-15)
+
+Pas de code généré, donc pas de spécification.
+
+- **Demande** (reformulée) : connaître les avertissements de `npm run lint` et la façon de les corriger, puis les effets du quota d'images de Vercel.
+- **Proposition de l'IA** : remplacer les `<img>` par `<Image />` en ne générant qu'une largeur par image.
+- **Ma décision** : rejetée. Le site contient beaucoup d'images, et la limite pourrait être vite atteinte. Les images ne s'afficheraient alors plus : c'est un problème sérieux que je préfère éviter. Détail : `docs/CHOIX_TECHNIQUES.md` §5.
 
 <!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
 

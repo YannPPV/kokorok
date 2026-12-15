@@ -72,9 +72,7 @@ function Home() {
                 </div>
               </li>
               <li>
-                <svg width="24" height="24" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 2 L18 10 L10 18 L2 10 Z M7 10 H13" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
+                <span className="home__feat-ico" aria-hidden="true"><span className="svg-icon" data-icon="encyclopedia" /></span>
                 <div>
                   <strong>Open a full entry</strong>
                   <span className="home__muted">Description, locations, effects and drops.</span>
@@ -91,18 +89,18 @@ function Home() {
 
           {/* Mini inventaire décoratif (12 cases écrites en dur, sans boucle) */}
           <div className="home__mini" aria-hidden="true">
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 12 L37 23 L28 44 L19 23 Z M19 23 H37 M28 12 V44" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 8 L31 13 V35 H25 V13 Z M19 35 H37 M28 35 V45 M25 45 H31" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 10 L42 15 C42 30 37 40 28 46 C19 40 14 30 14 15 Z M28 17 V39" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M20 10 C38 16 38 40 20 46 M20 10 V46 M20 28 H40 M36 24 L40 28 L36 32" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M10 30 C18 18 34 18 42 28 L48 22 V38 L42 32 C34 42 18 42 10 30 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
-            <span className="home__slot home__slot--on"><svg viewBox="0 0 56 56" fill="none"><path d="M12 29 H44 C44 38 37 44 28 44 C19 44 12 38 12 29 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 12 L37 23 L28 44 L19 23 Z M19 23 H37 M28 12 V44" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 8 L31 13 V35 H25 V13 Z M19 35 H37 M28 35 V45 M25 45 H31" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M28 10 L42 15 C42 30 37 40 28 46 C19 40 14 30 14 15 Z M28 17 V39" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M20 10 C38 16 38 40 20 46 M20 10 V46 M20 28 H40 M36 24 L40 28 L36 32" /></svg><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M10 30 C18 18 34 18 42 28 L48 22 V38 L42 32 C34 42 18 42 10 30 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
-            <span className="home__slot"><svg viewBox="0 0 56 56" fill="none"><path d="M12 29 H44 C44 38 37 44 28 44 C19 44 12 38 12 29 Z" /></svg><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="materials" /><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="equipment" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="creatures" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="monsters" /><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="treasure" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot home__slot--on"><span className="svg-icon" data-icon="shield" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="diamond" /><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="equipment" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="creatures" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="monsters" /><span className="home__slot-tag home__slot-tag--botw">BOTW</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="bow" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
+            <span className="home__slot"><span className="svg-icon" data-icon="shield" /><span className="home__slot-tag home__slot-tag--totk">TOTK</span></span>
           </div>
         </div>
       </section>
@@ -180,8 +178,8 @@ function Home() {
               </div>
               <div className="home__card-label">Offering</div>
               <div className="home__row">
-                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M28 12 L37 23 L28 44 L19 23 Z M19 23 H37 M28 12 V44" stroke="#72BFEC" strokeWidth="2.6" /></svg></span>
-                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M28 8 L31 13 V35 H25 V13 Z M19 35 H37 M28 35 V45 M25 45 H31" stroke="#72BFEC" strokeWidth="2.6" /></svg></span>
+                <span className="home__mslot"><span className="svg-icon" data-icon="diamond" /></span>
+                <span className="home__mslot"><span className="svg-icon" data-icon="equipment" /></span>
               </div>
             </div>
 
@@ -199,8 +197,8 @@ function Home() {
               </div>
               <div className="home__card-label">Has what you need</div>
               <div className="home__row home__blur">
-                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M28 10 L42 15 C42 30 37 40 28 46 C19 40 14 30 14 15 Z" stroke="#D9B65A" strokeWidth="2.6" /></svg></span>
-                <span className="home__mslot"><svg width="28" height="28" viewBox="0 0 56 56" fill="none"><path d="M20 10 C38 16 38 40 20 46 M20 10 V46" stroke="#D9B65A" strokeWidth="2.6" /></svg></span>
+                <span className="home__mslot"><span className="svg-icon" data-icon="shield" /></span>
+                <span className="home__mslot"><span className="svg-icon" data-icon="bow" /></span>
               </div>
             </div>
           </div>

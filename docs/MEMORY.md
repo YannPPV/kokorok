@@ -1,6 +1,6 @@
 # MEMORY — journal des conversations
 
-Dernière mise à jour : 2026-12-14
+Dernière mise à jour : 2026-12-15
 
 Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions avec l'agent IA. Il ne recopie pas le contenu des autres fichiers, il renvoie vers eux (répartition dans `AGENTS.md`). Les tâches sont dans `docs/CURRENTS.md`, les décisions détaillées dans `docs/CHOIX_TECHNIQUES.md`, les tests dans `AI_LOG.md`.
 
@@ -48,3 +48,15 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Spécification** : Yann a donné l'objectif puis demandé à l'IA de compléter ; c'est signalé dans `AI_LOG.md`, entrée 4.
 - **Après essais** : scan d'apparition retiré, onde ajoutée aux cartes, puis effet d'affichage des pages (révélation au défilement pour l'accueil, matérialisation ailleurs). Choix : `docs/CHOIX_TECHNIQUES.md` §9.
 - **Validation** : Yann indique que tout est bon.
+
+## 2026-12-14 (soir) — Page des régions
+
+- **Demande de Yann** : coder la page à partir de ses deux maquettes et de sa spécification (`AI_LOG.md`, entrée 3).
+- **Décisions** : page unique, 4e bouton « Regions » avant « About » (icône fournie ensuite par Yann), navbar et footer actuels, noms de l’API : `docs/CHOIX_TECHNIQUES.md` §2.
+- **Cartes des régions** : 15 images fournies par Yann, sous le nom de chaque région, agrandies au clic, avec mention Nintendo : `docs/CHOIX_TECHNIQUES.md` §2.
+
+## 2026-12-15 — Zoom sur les cartes
+
+- **Demande de Yann** : pouvoir zoomer dans la carte agrandie sur toutes les plateformes (spécification : `AI_LOG.md`, entrée 3 ; choix : `docs/CHOIX_TECHNIQUES.md` §2).
+- **`next/image`** : écarté par Yann (`docs/CHOIX_TECHNIQUES.md` §5).
+- **Langue** : Yann veut un site en anglais et déclaré comme tel (`docs/SEO.md`, « Langue »).

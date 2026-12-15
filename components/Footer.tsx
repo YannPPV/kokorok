@@ -11,7 +11,7 @@ export default async function Footer() {
             <Link
               className="footer__logo"
               href="/"
-              aria-label="kokorok, accueil"
+              aria-label="kokorok, home"
             >
               <svg
                 width="30"
@@ -35,22 +35,22 @@ export default async function Footer() {
               <span>kokorok</span>
             </Link>
             <p className="footer__description">
-              Explore les objets d’Hyrule et partage bientôt tes créations avec la
-              communauté.
+              Explore the items of Hyrule and soon share your creations with the
+              community.
             </p>
           </div>
 
-          <nav className="footer__nav" aria-label="Navigation du pied de page">
-            <h2 className="footer__heading">Explorer</h2>
+          <nav className="footer__nav" aria-label="Footer">
+            <h2 className="footer__heading">Explore</h2>
             <ul>
               <li>
-                <Link href="/">Accueil</Link>
+                <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/encyclopedia">Encyclopédie</Link>
+                <Link href="/encyclopedia">Encyclopedia</Link>
               </li>
               <li>
-                <Link href="/mentions-legales">Mentions légales</Link>
+                <Link href="/mentions-legales">Legal notice</Link>
               </li>
             </ul>
           </nav>
