@@ -160,12 +160,12 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
 
 ## Entrée 3 : Page des régions de BOTW (3e endpoint de l'API)
 
-> Entrée ouverte le 2026-12-11. Codée le 2026-12-14 ; analyse et tests de Yann à faire.
+> Entrée ouverte le 2026-12-11. Codée le 2026-12-14, zoom ajouté le 2026-12-15 ; analysée et testée.
 >
 > Contexte (voir `docs/CHOIX_TECHNIQUES.md` §2) : l'API propose `GET /v3/regions/all` (15 régions de BOTW : sanctuaires, sanctuaires du DLC, villages) et `GET /v3/regions/{nom}`. Yann a validé une page à part, sans lien avec les objets de l'encyclopédie.
 
 ### 1. Spécification (rédigée avant le prompt)
-- **Objectif** :
+- **Objectif** (précisé le 2026-12-15, après le code) : une meilleure lecture de l’image de la carte et une meilleure expérience d’utilisation.
 - **Fonctionnement** : une page unique pour le moment. Un clic sur une région fait apparaître ses informations plus bas (à côté de la liste sur grand écran, comme sur la maquette).
 - **Maquettes** : deux maquettes fournies, bureau (`Regions.dc.html`) et mobile (`Regions-m.dc.html`).
 - **Comportement responsive** :
@@ -191,35 +191,59 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
   - `npm run lint` et `npm run build` passent sans erreur.
   - Aucun défilement horizontal, ni défilement vertical à l'intérieur des blocs.
   - Aucun dépassement : aucun élément ne sort de l'écran.
+- **Correction demandée : zoom sur la carte agrandie (2026-12-15, reformulée, rédigée avant le code)** :
+  - Objectif : que la carte soit lisible sur toutes les plateformes.
+  - Gestes sur téléphone et tablette : pincer à deux doigts et toucher deux fois pour agrandir ; une fois la carte zoomée, se déplacer avec un doigt.
+  - Retour à la taille normale : un clic sur l'image.
+  - Fermeture et retour à la page : un clic en dehors de l'image, ou le bouton retour.
+  - Responsive : même comportement sur tous les écrans, géré avec Tailwind.
+  - Accessibilité : utilisable au clavier.
+  - Critères d'acceptation : l'image ne dépasse pas ; elle reste dans le sens paysage.
+  - Correction après le premier résultat (2026-12-15, reformulée) : sur ordinateur, un seul clic doit suffire pour agrandir, au lieu de deux, et la molette doit zoomer.
+  - Ajustement (2026-12-15, reformulé) : sur la page Régions, sur ordinateur, texte un peu plus grand, sauf les titres (tailles et seuil de 1280 px choisis par l’IA).
+  - Ajustement (2026-12-15, reformulé) : sur la page Régions seulement, interface un peu agrandie, et noms des régions plus grands dans la liste, sur ordinateur (agrandissement de 10 % et 19 px choisis par l’IA).
 
 ### 2. Prompt
 Échanges en plusieurs messages (reformulés) : j'ai rappelé les données disponibles, fourni les deux maquettes et la spécification ci-dessus, puis répondu aux questions de l'IA (seuils, critères d'acceptation, villages, navbar, défilement, texte de la maquette).
 
+Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrandie sur toutes les plateformes, puis répondu aux questions de l'IA (objectif, gestes, fermeture, écrans, clavier, critères).
+
 ### 3. Analyse du résultat
 | Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
 | --- | --- | --- |
-| Adresse `/botw-regions` et titre « Breath of the Wild Regions and Shrines » |  |  |
-| `getRegions()` dans `data/api.ts` (`regions/all`, cache `days`) et types dans `types/regions.ts` |  |  |
-| Page en composant serveur, choix de la région dans un composant client (`RegionExplorer.tsx`) |  |  |
-| Les 15 régions écrites dans le HTML, une seule affichée (référencement) |  |  |
-| Première région affichée au chargement, comme sur la maquette |  |  |
-| Sous 1280 px : défilement vers les informations, et focus clavier déplacé avec lui (le focus est un ajout de l'IA) |  |  |
-| « Layout 2 · Master and detail » remplacé par « Breath of the Wild · Field guide », phrase sous le titre retirée |  |  |
-| 4e bouton « Regions » dans la navbar, icône Tabler choisie par Yann (`regions.svg`), boutons rapprochés sous 768 px |  |  |
-| `error.tsx` avec le même message que l'encyclopédie |  |  |
-| Images dans `public/images/regions/`, nommées d'après l'API, chargées seulement pour la région affichée (`loading="lazy"`) |  |  |
-| Carte agrandie dans un `<dialog>` (`RegionMap.tsx`), fermée par Échap, « Close » ou un clic |  |  |
-| Sur écran en hauteur, carte tournée d'un quart de tour (proposition de l'IA) |  |  |
-| Mention « © Nintendo » sous la carte et dans les mentions légales |  |  |
+| Adresse `/botw-regions` et titre « Breath of the Wild Regions and Shrines » | Conservé | Une page à part : les lieux des objets ne portent pas les mêmes noms que les régions. Le titre indique que seul Breath of the Wild est couvert. |
+| `getRegions()` dans `data/api.ts` (`regions/all`, cache `days`) et types dans `types/regions.ts` | Conservé | C’est le 3e endpoint exigé par le devoir, avec une réponse typée comme pour les objets. |
+| Page en composant serveur, choix de la région dans un composant client (`RegionExplorer.tsx`) | Conservé | Même structure que l’encyclopédie. La page est unique, le choix de la région reste dans le navigateur. |
+| Les 15 régions écrites dans le HTML, une seule affichée (référencement) | Conservé | Le contenu reste lisible par les moteurs de recherche. |
+| Première région affichée au chargement | Conservé | Conforme à la maquette. |
+| Sous 1280 px : défilement vers les informations, et focus clavier déplacé avec lui | Conservé | Les informations sont sous la liste. Sans déplacer le focus, la touche Tab ramènerait à la liste. |
+| « Layout 2 · Master and detail » remplacé par « Breath of the Wild · Field guide », phrase sous le titre retirée | Conservé | La mention de la maquette devait être remplacée par un texte en lien avec la page. |
+| 4e bouton « Regions » dans la navbar, icône Tabler (`regions.svg`), boutons rapprochés sous 768 px | Conservé | Bouton placé avant « About », comme prévu dans la spécification. |
+| `error.tsx` avec le même message que l’encyclopédie | Conservé | Une panne de l’API reste visible, avec le même message partout. |
+| Images dans `public/images/regions/`, nommées d’après l’API, chargées seulement pour la région affichée (`loading="lazy"`) | Conservé | Les régions masquées ne téléchargent pas leur image. |
+| Carte agrandie dans un `<dialog>` (`RegionMap.tsx`), fermée par Échap, « Close » ou un clic | Corrigé : bouton « Back », Échap ou clic à côté de l’image | Un clic sur l’image sert maintenant au zoom, et un bouton retour était demandé. |
+| Sur écran en hauteur, carte tournée d’un quart de tour | Rejeté | La carte doit rester dans le sens paysage ; le zoom permet de la lire. |
+| Mention « © Nintendo » sous la carte et dans les mentions légales | Conservé | Les cartes sont des images du jeu. |
+| Zoom écrit à la main avec les Pointer Events (`ZoomableImage.tsx`), sans bibliothèque | Conservé | Un même code pour le doigt et la souris. |
+| À la souris : double clic pour agrandir, sans molette (première version) | Corrigé : un seul clic, et zoom à la molette | Sur ordinateur, un seul clic doit suffire. |
+| Molette et pincement sur pavé tactile : zoom sur l’endroit survolé, sans zoom du navigateur | Conservé | On agrandit l’endroit visé, sans faire défiler la page. |
+| Au clavier : Entrée ou Espace, + et −, flèches, Échap | Conservé | La carte doit être utilisable au clavier. |
+| Zoom maximum ×4, double toucher à ×2,5 | Conservé | La carte devient lisible sur petit écran. Limite connue : au-delà d’environ ×2, elle devient floue sur grand écran. |
+| Toucher sur l’image traité au relâchement du doigt (`pointerup`) au lieu du clic | Conservé | Après un déplacement rapide, le navigateur n’envoie pas toujours le clic du toucher suivant. |
+| Tout le site agrandi sur ordinateur (de 90 à 100 %) | Rejeté | Seule la page Régions devait être agrandie. |
+| Page Régions sur ordinateur : interface agrandie de 10 %, texte plus grand (sauf les titres), noms des régions à 19 px | Conservé | Meilleure lecture de la page. |
 
 ### 4. Vérification
-- [ ] Testé à 320px, 768px, 1280px
-- [ ] Testé au clavier
-- [ ] Testé avec agrandissement à 200 %
+- [x] Testé à 320px, 768px, 1280px (2026-12-15)
+- [x] Testé au clavier (2026-12-15)
+- [x] Testé avec agrandissement à 200 % (2026-12-15)
 - [x] `npm run lint` (aucune erreur) et `npm run build` (lancés par l'IA le 2026-12-14)
 - [x] Aucun défilement horizontal, dépassement ni bloc défilant, les 15 régions choisies une à une (mesuré par l'IA dans un navigateur sans fenêtre à 320, 375, 767, 768, 1279, 1280 et 1920 px, le 2026-12-14, relancé après l'ajout des images)
 - [x] Carte agrandie : entière à l'écran sans défilement, ouverte avec Entrée, fermée avec Échap, focus revenu sur la carte (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 375×800, 800×375, 768×1024, 1280×800 et 1920×1080, le 2026-12-14)
-- [ ] Message d'erreur quand l'API est coupée
+- [x] Message d'erreur quand l'API est coupée (2026-12-15)
+- [x] Zoom : double toucher ou double clic, déplacement arrêté aux bords, retour à la taille normale, clic à côté, bouton « Back », Entrée, flèche et Échap, pincement sur les tailles tactiles (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 375×800, 800×375, 768×1024, 1280×800 et 1920×1080, le 2026-12-15 ; `npm run lint` et `npm run build` sans erreur)
+- [x] Sur ordinateur, un seul clic agrandit et la molette zoome (jusqu'à ×4 puis retour) sans faire défiler la page (mesuré par l'IA à 1280×800 et 1920×1080, le 2026-12-15, après la correction ; autres gestes relancés, `npm run lint` et `npm run build` sans erreur)
+- [x] Zoom testé sur un vrai téléphone (pincement, double toucher, retour du téléphone) (2026-12-15)
 
 ## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
 

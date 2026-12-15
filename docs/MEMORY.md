@@ -54,3 +54,7 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Demande de Yann** : coder la page à partir de ses deux maquettes et de sa spécification (`AI_LOG.md`, entrée 3).
 - **Décisions** : page unique, 4e bouton « Regions » avant « About » (icône fournie ensuite par Yann), navbar et footer actuels, noms de l’API : `docs/CHOIX_TECHNIQUES.md` §2.
 - **Cartes des régions** : 15 images fournies par Yann, sous le nom de chaque région, agrandies au clic, avec mention Nintendo : `docs/CHOIX_TECHNIQUES.md` §2.
+
+## 2026-12-15 — Zoom sur les cartes
+
+- **Demande de Yann** : pouvoir zoomer dans la carte agrandie sur toutes les plateformes (spécification : `AI_LOG.md`, entrée 3 ; choix : `docs/CHOIX_TECHNIQUES.md` §2).

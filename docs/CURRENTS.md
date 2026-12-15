@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-14 (page des régions codée, tests de Yann à faire)
+Dernière mise à jour : 2026-12-15 (page des régions testée et analysée)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -17,6 +17,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## Fait
 
+- Page des régions de BOTW (`/botw-regions`), avec zoom sur les cartes : testée par Yann, entrée 3 d’`AI_LOG.md` terminée.
 - Migration de React vers Next.js (partie encyclopédie).
 - Slugs dans les URLs, fiche détaillée en composant serveur avec `generateStaticParams`.
 - Pages : accueil, « à propos », mentions légales, 404.
@@ -34,7 +35,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 
 ## En cours
 
-- **Page des régions de BOTW** (`/botw-regions`) : codée, avec cartes agrandissables. Reste : tests et analyse de Yann (`AI_LOG.md`, entrée 3).
+- **Page des régions** : terminée, reste à commiter et à mettre en ligne.
 
 ## À faire
 
@@ -55,7 +56,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 | Clé d'API côté serveur, `.env*` et `node_modules` non versionnés | ✅ | Pas de clé ; `.env*` et `/node_modules` sont dans `.gitignore`. Si une clé apparaît : ajouter `.env.example` et `!.env.example` au `.gitignore`. |
 | `npm run build` sans erreur | ✅ | Relancé le 2026-12-14. |
 | Déploiement Vercel public | ✅ | Déployé (confirmé par Yann le 2026-12-14). URL à noter ici. |
-| `AI_LOG.md`, 3 entrées minimum | ⚠️ | Entrées 1 (API) et 2 (responsive) terminées ; entrée 3 (régions) codée, analyse et tests à faire ; entrée 4 (effets) testée, spécification en grande partie rédigée par l'IA. |
+| `AI_LOG.md`, 3 entrées minimum | ✅ | Entrées 1 (API), 2 (responsive) et 3 (régions) terminées ; entrée 4 (effets) testée, spécification en grande partie rédigée par l'IA. |
 
 Points valorisés : route dynamique ✅, `loading.tsx` ✅, `error.tsx` ✅, historique « données simulées puis API réelle » ❌ (à faire par le commit séparé), Lighthouse ≥ 85 ❓ (non mesuré), seuils justifiés dans le README ❌.
 

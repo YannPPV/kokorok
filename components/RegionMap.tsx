@@ -1,5 +1,6 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import ZoomableImage from '@/components/ZoomableImage';
 import { slugify } from '@/data/slug';
 import '@/styles/RegionMap.css';
 
@@ -7,6 +8,7 @@ import '@/styles/RegionMap.css';
 // Échap le ferme, et le focus revient ensuite sur la carte.
 function RegionMap({ name, eager }: { name: string; eager: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [opening, setOpening] = useState(0);
   const src = `/images/regions/${slugify(name)}.jpg`;
   const alt = `Map of the ${name} region`;
   // Les régions masquées ne téléchargent pas leur image.
@@ -21,23 +23,14 @@ function RegionMap({ name, eager }: { name: string; eager: boolean }) {
         onClick={() => dialog.current?.showModal()}
       >
         <img className="region-map__image h-auto w-full" src={src} alt={alt} width={1200} height={600} loading={loading} />
-        <span className="region-map__hint" aria-hidden="true">Enlarge</span>
+        <span className="region-map__hint text-[11px] xl:text-[13px]" aria-hidden="true">Enlarge</span>
       </button>
-      <figcaption className="region-map__credit">Map: The Legend of Zelda: Breath of the Wild © Nintendo</figcaption>
+      <figcaption className="region-map__credit text-[12px] xl:text-[14px]">Map: The Legend of Zelda: Breath of the Wild © Nintendo</figcaption>
 
-      {/* Un clic n'importe où ferme la carte agrandie. */}
-      <dialog ref={dialog} className="region-map__dialog" aria-label={alt} onClick={() => dialog.current?.close()}>
-        <button type="button" className="region-map__close">Close</button>
-        {/* Écran en hauteur : la carte est tournée d’un quart de tour pour être bien plus grande.
-            Les valeurs dépassent 100 à cause du zoom à 90 % du site (global.css). */}
-        <img
-          className="region-map__large absolute top-1/2 left-1/2 h-auto w-[min(106dvw,210dvh,1600px)] -translate-x-1/2 -translate-y-1/2 portrait:w-[min(90dvh,204dvw)] portrait:rotate-90"
-          src={src}
-          alt={alt}
-          width={1200}
-          height={600}
-          loading="lazy"
-        />
+      {/* À la fermeture, la clé change : le zoom repart de la taille normale. */}
+      <dialog ref={dialog} className="region-map__dialog" aria-label={alt} onClose={() => setOpening((n) => n + 1)}>
+        <button type="button" className="region-map__close" onClick={() => dialog.current?.close()}>Back</button>
+        <ZoomableImage key={opening} src={src} alt={alt} onClose={() => dialog.current?.close()} />
       </dialog>
     </figure>
   );

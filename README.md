@@ -14,7 +14,7 @@ Encyclopédie des objets de *The Legend of Zelda : Breath of the Wild* (BOTW) et
 | Public | Joueurs de BOTW et TOTK _(à confirmer / préciser)_ |
 | API | [Hyrule Compendium](https://api.hyrule-compendium.com) v3, publique, sans clé |
 | Endpoints | `GET /v3/compendium/all?game=botw|totk` (liste complète d'un jeu) ; `GET /v3/compendium/category/{catégorie}?game=botw|totk` (liste d'une catégorie) ; `GET /v3/compendium/entry/{nom}/image` (image d'un objet, chargée par le navigateur) ; `GET /v3/regions/all` (régions de BOTW) |
-| Parcours principal | Accueil → Encyclopédie → choix du jeu et de la catégorie, filtre par nom → fiche détaillée d'un objet. Aussi : Régions → choix d'une région → carte (agrandissable), sanctuaires et villages |
+| Parcours principal | Accueil → Encyclopédie → choix du jeu et de la catégorie, filtre par nom → fiche détaillée d'un objet. Aussi : Régions → choix d'une région → carte (agrandissable et zoomable), sanctuaires et villages |
 
 > Les modalités du devoir sont résumées dans `docs/EVALUATION.md`.
 
@@ -54,7 +54,7 @@ app/
   not-found.tsx                     page 404
 components/                         Navbar, Footer, ItemCard, EncyclopediaList (recherche, pagination),
                                     gameSelection, buttonCategory, detailArray, detailProperties,
-                                    itemDetailDLC, RegionExplorer (choix d'une région), RegionMap (carte agrandissable), ripple (onde au clic), reveal (apparition au défilement)
+                                    itemDetailDLC, RegionExplorer (choix d'une région), RegionMap (carte agrandissable), ZoomableImage (zoom et déplacement), ripple (onde au clic), reveal (apparition au défilement)
 data/
   api.ts                            appels à l'API (avec cache) et ajout de `game` et `slug`
   slug.ts                           génération des slugs

@@ -5,14 +5,17 @@ import type { Region, Shrine } from '@/types/regions';
 import '@/styles/Regions.css';
 
 // Listes de cartes : 1 colonne sur mobile, 2 à partir de 768 px.
-const CARDS = 'regions__cards grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3';
+// Texte de la page plus grand à partir de 1280 px (classes xl:text-…), sauf les titres.
+const HEADING = 'regions__heading text-[12px] xl:text-[14px]';
+const EMPTY = 'regions__empty xl:text-[18px]';
+const CARDS = 'regions__cards text-[14px] xl:text-[16px] grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3';
 
 function ShrineList({ title, shrines, dlc }: { title: string; shrines: Shrine[]; dlc?: boolean }) {
   return (
     <>
-      <h3 className={dlc ? 'regions__heading regions__heading--dlc' : 'regions__heading'}>{title}</h3>
+      <h3 className={dlc ? `${HEADING} regions__heading--dlc` : HEADING}>{title}</h3>
       {shrines.length === 0 ? (
-        <p className="regions__empty">None in this region.</p>
+        <p className={EMPTY}>None in this region.</p>
       ) : (
         <ul className={CARDS}>
           {shrines.map((shrine) => (
@@ -53,13 +56,13 @@ function RegionExplorer({ regions }: { regions: Region[] }) {
             <li key={region.name}>
               <button
                 type="button"
-                className="regions__button"
+                className="regions__button text-[14px] xl:text-[19px]"
                 aria-pressed={index === selected}
                 onClick={() => pick(index)}
               >
                 <span className="regions__name">{region.name}</span>
                 {/* Nombre de sanctuaires, DLC compris. */}
-                <span className="regions__count">
+                <span className="regions__count text-[12px] xl:text-[14px]">
                   {region.shrines.length + region.dlc_shrines.length}
                   <span className="sr-only"> shrines</span>
                 </span>
@@ -85,8 +88,8 @@ function RegionExplorer({ regions }: { regions: Region[] }) {
                 ['Settlements', region.settlements.length],
               ].map(([label, count]) => (
                 <div className="regions__stat px-[6px] py-[12px] md:px-[18px] md:py-[16px]" key={label}>
-                  <dt className="regions__stat-label text-[9px] tracking-[0.02em] md:text-[11px] md:tracking-[0.18em]">{label}</dt>
-                  <dd className="regions__stat-value">{count}</dd>
+                  <dt className="regions__stat-label text-[9px] tracking-[0.02em] md:text-[11px] md:tracking-[0.18em] xl:text-[13px]">{label}</dt>
+                  <dd className="regions__stat-value text-[24px] xl:text-[28px]">{count}</dd>
                 </div>
               ))}
             </dl>
@@ -94,9 +97,9 @@ function RegionExplorer({ regions }: { regions: Region[] }) {
             <ShrineList title="Shrines" shrines={region.shrines} />
             <ShrineList title="DLC shrines" shrines={region.dlc_shrines} dlc />
 
-            <h3 className="regions__heading">Settlements</h3>
+            <h3 className={HEADING}>Settlements</h3>
             {region.settlements.length === 0 ? (
-              <p className="regions__empty">None in this region.</p>
+              <p className={EMPTY}>None in this region.</p>
             ) : (
               <ul className={CARDS}>
                 {region.settlements.map((settlement) => (

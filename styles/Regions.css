@@ -1,5 +1,5 @@
 /* Page des régions — maquettes Regions.dc.html et Regions-m.dc.html (.kr-*, .krm-*).
-   Ce qui change avec la largeur est en Tailwind dans components/RegionExplorer.tsx. */
+   Ce qui change avec la largeur (dont la taille du texte) est en Tailwind dans components/RegionExplorer.tsx. */
 .regions__list,
 .regions__cards {
   margin: 0;
@@ -19,7 +19,6 @@
   border: 1px solid rgba(114, 191, 236, 0.45);
   border-radius: 3px;
   background: rgba(10, 22, 29, 0.72);
-  font-size: 14px;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
@@ -43,7 +42,6 @@
 }
 
 .regions__count {
-  font-size: 12px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -79,7 +77,6 @@
 
 .regions__stat-value {
   margin: 0;
-  font-size: 24px;
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -87,7 +84,6 @@
 
 .regions__heading {
   margin: 28px 0 12px;
-  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -102,7 +98,6 @@
   border: 1px solid rgba(114, 191, 236, 0.3);
   border-radius: 3px;
   background: rgba(10, 22, 29, 0.55);
-  font-size: 14px;
 }
 
 .regions__card--dlc {
