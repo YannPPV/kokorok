@@ -60,3 +60,8 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Demande de Yann** : pouvoir zoomer dans la carte agrandie sur toutes les plateformes (spécification : `AI_LOG.md`, entrée 3 ; choix : `docs/CHOIX_TECHNIQUES.md` §2).
 - **`next/image`** : écarté par Yann (`docs/CHOIX_TECHNIQUES.md` §5).
 - **Langue** : Yann veut un site en anglais et déclaré comme tel (`docs/SEO.md`, « Langue »).
+
+## 2026-12-15 (suite) — Retour de la fiche
+
+- **Demande de Yann** : après un clic sur « Back », retrouver la même page, catégorie, jeu et recherche. Il choisit `window.history.replaceState` et `router.back()` ; spécification : `AI_LOG.md`, entrée 5 ; choix : `docs/CHOIX_TECHNIQUES.md` §10.
+- **Zoom de la barre de recherche** : cause trouvée (`html { zoom: 0.9 }` réduit le texte à 14,4 px), corrigée à la demande de Yann sans entrée d'`AI_LOG.md` : `docs/CHOIX_TECHNIQUES.md` §11.

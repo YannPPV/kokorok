@@ -1,4 +1,6 @@
+'use client';
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { ButtonCategoryType } from "../types/button";
 import "../styles/ButtonCategory.css";
 
@@ -12,11 +14,14 @@ const BUTTON =
 function ButtonCategory(
   button : ButtonCategoryType
 ) {
+  // Changer de catégorie garde la recherche (q) mais revient à la page 1 (pas de page dans le lien).
+  const query = useSearchParams().get('q');
+  const queryPart = query ? `&q=${encodeURIComponent(query)}` : '';
   return (
     <>
       <Link
         className={BUTTON}
-        href={`/encyclopedia?game=${button.selectGame}`}
+        href={`/encyclopedia?game=${button.selectGame}${queryPart}`}
         aria-current={button.selectCategorie === '' ? 'page' : undefined}
       >
         All
@@ -27,7 +32,7 @@ function ButtonCategory(
           <Link
             className={BUTTON}
             data-category={categorie}
-            href={`/encyclopedia?game=${button.selectGame}&category=${categorie}`}
+            href={`/encyclopedia?game=${button.selectGame}&category=${categorie}${queryPart}`}
             aria-current={button.selectCategorie === categorie ? 'page' : undefined}
           >
             {categorie}

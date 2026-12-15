@@ -1,15 +1,16 @@
-import type { ReactElement } from 'react';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import BackButton from '@/components/BackButton';
 import DetailArray from '@/components/detailArray';
 import DetailProperties from '@/components/detailProperties';
 import ItemDetailDLC from '@/components/itemDetailDLC';
-import { games, getItemsByGame } from '@/data/api';
-import type { Item } from '@/types/items';
+import { games, getItemsByGame } from '@/lib/api';
 import '@/styles/ItemDetail.css';
+import type { Item } from '@/types/items';
+import { notFound } from 'next/navigation';
+import type { ReactElement } from 'react';
 
 // Ligne de la fiche : libellé au-dessus de la valeur sur mobile, à côté à partir de 768 px.
-const ROW = 'item-detail__row grid-cols-[minmax(0,1fr)] gap-[4px] md:grid-cols-[210px_minmax(0,1fr)] md:gap-[20px]';
+const ROW =
+  'item-detail__row grid-cols-[minmax(0,1fr)] gap-[4px] md:grid-cols-[210px_minmax(0,1fr)] md:gap-[20px]';
 
 function DetailsItem({ item }: { item: Item }) {
   let details: ReactElement[] = [];
@@ -55,7 +56,12 @@ function DetailsItem({ item }: { item: Item }) {
     }
   }
   // Variables lues par ItemDetail.css : retrait des lignes et mise en forme de la description.
-  return <ul className="item-detail__rows [--row-pad:12px] [--desc-pad:24px] [--desc-size:18px] md:[--row-pad:24px] md:[--desc-pad:34px] md:[--desc-size:21px]"> {details} </ul>;
+  return (
+    <ul className="item-detail__rows [--row-pad:12px] [--desc-pad:24px] [--desc-size:18px] md:[--row-pad:24px] md:[--desc-pad:34px] md:[--desc-size:21px]">
+      {' '}
+      {details}{' '}
+    </ul>
+  );
 }
 
 // Pré-génère au build une fiche par objet, pour les deux jeux.
@@ -88,7 +94,7 @@ async function ItemDetail({
       <section className="item-detail__content">
         <DetailsItem item={item} />
       </section>
-      <Link className="item-detail__back mt-[20px] mb-[12px] md:mt-[28px] md:mb-[20px]" href={'/encyclopedia'}> Back </Link>
+      <BackButton />
     </main>
   );
 }

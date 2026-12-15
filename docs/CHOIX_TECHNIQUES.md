@@ -230,6 +230,27 @@ Le CSS Tailwind du serveur de dev peut être périmé après un changement de cl
 - **Accessibilité** : avec les animations réduites, ni apparition, ni onde, ni délai.
 - **Écarté** : le scan d'apparition de la fiche, retiré à la demande de Yann.
 
+## 10. Retour de la fiche : recherche et page dans l'adresse
+
+- **Contexte** : le bouton « Back » de la fiche renvoyait vers `/encyclopedia` sans retenir le jeu, la catégorie, la recherche ni la page. Le jeu et la catégorie étaient déjà dans l'adresse ; la recherche et la page étaient des `useState`.
+- **Options** : (a) `router.replace` à chaque lettre : chaque changement d'adresse déclenche une requête serveur, car `page.tsx` lit `searchParams` ; (b) `window.history.replaceState` : adresse mise à jour sans requête ni rechargement (doc : `linking-and-navigating.md`) ; (c) lien « Back » recalculé avec un paramètre `from` sur la fiche : adresses de fiche alourdies.
+- **Choix (Yann)** : (b), avec `router.back()` pour le bouton. Spécification : `AI_LOG.md`, entrée 5.
+- **Conséquences** :
+  - `q` et `page` sont lus par le serveur (`toQuery`, `toPage` dans `app/encyclopedia/page.tsx`) pour initialiser la liste. Un `page` invalide (`abc`, `0`) donne la page 404.
+  - Changer de catégorie garde `q` et revient à la page 1 ; changer de jeu garde `q` et `page` (`buttonCategory.tsx` et `gameSelection.tsx` lisent l'adresse avec `useSearchParams`).
+  - Une page trop grande (ex. changement de jeu) est ramenée à la dernière page par `redirect` côté serveur. Elle ne donne donc **pas** de 404, sinon le changement de jeu serait impossible.
+  - Le bouton `BackButton` utilise `router.back()` seulement si la liste a été visitée dans l'onglet (`sessionStorage`), sinon il mène à `/encyclopedia`. Limite : un lien direct tapé dans un onglet qui a déjà visité la liste fait un `router.back()` vers la page précédente.
+  - Le filtre par nom est dans `data/search.ts`, partagé par le serveur et la liste.
+  - Le serveur répond `200` même pour la 404 (la page est diffusée en flux) ; la page affichée est bien la 404, avec `noindex`.
+
+## 11. Barre de recherche : texte de 17,8 px sur téléphone (zoom automatique de Safari)
+
+- **Contexte** : sur iPhone, toucher la barre de recherche zoomait la page, qui restait agrandie et coupée à droite jusqu'à un pincement. Safari zoome quand le texte d'un champ fait moins de 16 px **à l'écran**. Or `html { zoom: 0.9 }` (`styles/global.css`) réduit tout le site : un champ à `text-[16px]` s'affichait à 14,4 px.
+- **Options** : (a) `text-[17.8px]` sous 768 px (16 ÷ 0,9 ≈ 17,8) ; (b) retirer le zoom de 90 % sous 768 px, ce qui change l'apparence de tout le site sur téléphone ; (c) interdire le zoom avec `maximum-scale=1` dans le viewport, écarté car cela bloque le zoom volontaire (accessibilité).
+- **Choix (Yann)** : (a), sans entrée d'`AI_LOG.md` (petite correction). Dans `components/EncyclopediaList.tsx`, le champ passe de `text-[16px]` à `text-[17.8px]` ; à partir de 768 px, `md:text-[18px]` ne change pas.
+- **Conséquence** : si la valeur du `zoom` de `html` change, ce 17,8 px est à recalculer (16 ÷ zoom).
+- **Test** : validé par Yann (à rouvrir si le zoom revient sur iPhone).
+
 ## Annexe — options de cache de Next 16 avec Cache Components
 
 Source : `node_modules/next/dist/docs/app/getting-started/caching.md` et `functions/cacheLife.md`.

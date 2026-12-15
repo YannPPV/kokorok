@@ -25,6 +25,12 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
+  /* Reset du <button> : il doit ressembler à l'ancien lien. */
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 /* Chevron « < » dessiné en CSS : un carré coloré découpé par un masque SVG. */
