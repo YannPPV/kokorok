@@ -1,12 +1,13 @@
 'use client';
+import ItemCard from '@/components/ItemCard';
+import { filterByName, ITEMS_PER_PAGE } from '@/lib/search';
+import type { Item } from '@/types/items';
 import { useEffect, useState } from 'react';
 import { preconnect } from 'react-dom';
-import ItemCard from '@/components/ItemCard';
-import { filterByName, ITEMS_PER_PAGE } from '@/data/search';
-import type { Item } from '@/types/items';
 
 // Boutons et numéro de page : même taille.
-const PAGE_SIZE = 'h-[48px] min-w-[48px] text-[16px] md:h-[54px] md:min-w-[54px] md:text-[17px]';
+const PAGE_SIZE =
+  'h-[48px] min-w-[48px] text-[16px] md:h-[54px] md:min-w-[54px] md:text-[17px]';
 // Variables lues par Encyclopedia.css pour le panneau « aucun résultat ».
 const EMPTY_STATE =
   '[--empty-pad:112px_16px_40px] [--empty-size:18px] [--empty-icon-y:32px] [--empty-icon-size:64px] ' +
@@ -21,7 +22,11 @@ function updateUrl(query: string, page: number) {
   if (page === 1) params.delete('page');
   else params.set('page', String(page));
   const search = params.toString();
-  window.history.replaceState(null, '', `${window.location.pathname}${search ? `?${search}` : ''}`);
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${search ? `?${search}` : ''}`,
+  );
 }
 
 // Recherche par nom et pagination : le filtrage se fait dans le navigateur.
@@ -56,7 +61,9 @@ function EncyclopediaList({
   const maxPage = Math.ceil(itemsSort.length / ITEMS_PER_PAGE);
   return (
     <>
-      <p className="encyclopedia__label mx-0 mt-[24px] mb-[8px] text-[12px] tracking-[0.18em] md:mt-[36px] md:text-[13px] md:tracking-[0.24em]">Item catalog · {itemsSort.length} entries</p>
+      <p className="encyclopedia__label mx-0 mt-[24px] mb-[8px] text-[12px] tracking-[0.18em] md:mt-[36px] md:text-[13px] md:tracking-[0.24em]">
+        Item catalog · {itemsSort.length} entries
+      </p>
 
       <div className="encyclopedia__search my-[16px] md:my-[22px]">
         <svg
@@ -67,7 +74,13 @@ function EncyclopediaList({
           fill="none"
           aria-hidden="true"
         >
-          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.6" />
+          <circle
+            cx="8.5"
+            cy="8.5"
+            r="5.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          />
           <path d="M13 13 L17.5 17.5" stroke="currentColor" strokeWidth="1.6" />
         </svg>
         <input
@@ -91,17 +104,36 @@ function EncyclopediaList({
           ))}
       </div>
 
-      <nav className="encyclopedia__pages mt-[24px] md:mt-[30px]" aria-label="Pages">
+      <nav
+        className="encyclopedia__pages mt-[24px] md:mt-[30px]"
+        aria-label="Pages"
+      >
         {numPage > 1 && (
-          <button className={`encyclopedia__page-btn ${PAGE_SIZE}`} aria-label="Previous page" onClick={() => goToPage(numPage - 1)}> {'<'} </button>
+          <button
+            className={`encyclopedia__page-btn ${PAGE_SIZE}`}
+            aria-label="Previous page"
+            onClick={() => goToPage(numPage - 1)}
+          >
+            {' '}
+            {'<'}{' '}
+          </button>
         )}
-        <span className={`encyclopedia__status ${PAGE_SIZE} ${EMPTY_STATE}`} aria-live="polite">
+        <span
+          className={`encyclopedia__status ${PAGE_SIZE} ${EMPTY_STATE}`}
+          aria-live="polite"
+        >
           {itemsSort.length === 0
             ? 'There is nothing here, try another research'
             : `${numPage} / ${maxPage}`}
         </span>
         {numPage < maxPage && (
-          <button className={`encyclopedia__page-btn ${PAGE_SIZE}`} aria-label="Next page" onClick={() => goToPage(numPage + 1)}>{'>'} </button>
+          <button
+            className={`encyclopedia__page-btn ${PAGE_SIZE}`}
+            aria-label="Next page"
+            onClick={() => goToPage(numPage + 1)}
+          >
+            {'>'}{' '}
+          </button>
         )}
       </nav>
     </>

@@ -2,9 +2,8 @@
 // L'application appelle désormais l'API directement (data/api.ts), ces JSON ne sont plus lus.
 // Gardé pour l'historique de la migration.
 import { writeFile } from 'node:fs/promises';
+import { slugify } from '../lib/slug.ts';
 import type { ApiItem, Item } from '../types/items';
-import { slugify } from '../data/slug.ts';
-
 
 async function listItemsZelda(zelda: 'botw' | 'totk'): Promise<ApiItem[]> {
   const response = await fetch(
@@ -21,13 +20,13 @@ function findGame(listItem: ApiItem[], zelda: 'botw' | 'totk') {
     listGame = listItem.map((elt) => ({
       ...elt,
       game: 'botw',
-      slug : slugify(elt.name)
+      slug: slugify(elt.name),
     }));
   } else {
     listGame = listItem.map((elt) => ({
       ...elt,
       game: 'totk',
-      slug : slugify(elt.name)
+      slug: slugify(elt.name),
     }));
   }
   return listGame;
