@@ -1,6 +1,6 @@
 # CURRENTS — état du projet
 
-Dernière mise à jour : 2026-12-15 (refactorisation de la page des régions)
+Dernière mise à jour : 2026-12-15 (site en anglais, défilement horizontal vérifié)
 
 **Objectif : mettre en ligne kokorok pour le devoir de web design** (rendu le 20/12/2026 à 23h59).
 
@@ -50,6 +50,7 @@ Branche de travail : `dev`. Les données viennent de l'API (`data/api.ts`) ; le 
 | Exigence | État | Constat |
 |---|---|---|
 | Mise en page qui change de structure sur au moins 2 supports | ✅ | Codé en Tailwind, testé par Yann. |
+| Aucun défilement horizontal de 320 à 1920 px, sans `overflow-x: hidden` | ✅ | Règle retirée de `body` ; mesuré le 2026-12-15 dans Edge sans fenêtre (9 pages, 11 largeurs). Pas testé sur un vrai téléphone. |
 | Au moins 3 endpoints d'une même API exploités | ✅ | `all`, `category` et `regions/all` (`data/api.ts`). |
 | Au moins 2 routes | ✅ | `/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/botw-regions`, `/mentions-legales`. |
 | Réponses d'API typées | ✅ | `ApiResponse` dans `data/api.ts`. |

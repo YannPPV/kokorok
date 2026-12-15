@@ -59,3 +59,4 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 
 - **Demande de Yann** : pouvoir zoomer dans la carte agrandie sur toutes les plateformes (spécification : `AI_LOG.md`, entrée 3 ; choix : `docs/CHOIX_TECHNIQUES.md` §2).
 - **`next/image`** : écarté par Yann (`docs/CHOIX_TECHNIQUES.md` §5).
+- **Langue** : Yann veut un site en anglais et déclaré comme tel (`docs/SEO.md`, « Langue »).
