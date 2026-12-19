@@ -1,5 +1,5 @@
 // Script plus utilisé par l'application : il génère public/data/botw.json et totk.json.
-// L'application appelle désormais l'API directement (data/api.ts), ces JSON ne sont plus lus.
+// L'application appelle désormais l'API directement (lib/api.ts), ces JSON ne sont plus lus.
 // Gardé pour l'historique de la migration.
 import { writeFile } from 'node:fs/promises';
 import { slugify } from '../lib/slug.ts';
@@ -46,19 +46,3 @@ const totk = findGame(listTotk, 'totk');
 await itemToJson('botw', botw);
 await itemToJson('totk', totk);
 
-// function allItems(botw: Item[], totk: Item[]) {
-//   let items : Item[] = [];
-//   items = botw.map((element : Item) => ({ ...element, botw: true, totk: false }));
-//   totk.forEach((element : Item) => {
-//     const botwItem = items.find(
-//       (item : Item) => item.name.toLowerCase() === element.name.toLowerCase(),
-//     );
-//     if (botwItem) {
-//       botwItem.totk = true;
-//     } else {
-//       let item = { ...element, botw: false, totk: true };
-//       items = [...items, item];
-//     }
-//   });
-//   return items;
-// }
