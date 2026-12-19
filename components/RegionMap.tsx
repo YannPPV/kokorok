@@ -10,7 +10,7 @@ function RegionMap({ name, eager }: { name: string; eager: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   // Le zoom n'est monté que pendant que la vue agrandie est ouverte.
   const [open, setOpen] = useState(false);
-  const src = `/images/regions/${slugify(name)}.jpg`;
+  const src = `/images/regions/${slugify(name)}.webp`;
   const alt = `Map of the ${name} region`;
   // Les régions masquées ne téléchargent pas leur image.
   const loading = eager ? 'eager' : 'lazy';
