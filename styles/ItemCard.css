@@ -73,7 +73,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
-  padding: 16%;
+  padding: 10%;
   object-fit: contain;
   border-radius: 2px;
   border: 1px solid rgba(114, 191, 236, 0.14);
@@ -84,7 +84,7 @@
 }
 
 .item-card:hover .item-card__img {
-  padding: 12%;
+  padding: 6%;
 }
 
 .item-card__name {
