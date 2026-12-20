@@ -1,10 +1,10 @@
 # SEO — état actuel
 
-Dernière mise à jour : 2026-12-20 (page des régions : une seule région dans le HTML)
+Dernière mise à jour : 2026-12-20
 
-**Le SEO est prévu pour une autre version du site** (décision de Yann, 2026-12-19) : il n'est pas traité pour le rendu du devoir.
+**Le SEO est prévu pour une autre version du site** (décision du 2026-12-19) : il n'est pas traité pour le rendu du devoir.
 
-Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (site déployé, pas encore audité). À mettre à jour dès qu'un point change.
+Ce fichier décrit l'état du référencement de kokorok. Il est basé sur une lecture du code et sur les mesures Lighthouse du 2026-12-19 (README §7).
 
 Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 
@@ -30,10 +30,10 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - `app/layout.tsx` définit seulement `title: 'kokorok'`, sans description ni modèle de titre.
 - `app/mentions-legales/page.tsx` et `app/botw-regions/page.tsx` ont un `title` et une `description`.
 - Manque : `metadata` pour `/`, `/about`, `/encyclopedia`.
-- Manque : `generateMetadata` pour les fiches (titre = nom de l'objet, description = description de l'objet). Possible : la fiche est maintenant un composant serveur.
+- Manque : `generateMetadata` pour les fiches (titre = nom de l'objet, description = description de l'objet).
 
 ### Langue
-- `<html lang="en">` dans `app/layout.tsx` et tout le contenu affiché est en anglais (décision de Yann). L'adresse `/mentions-legales` reste en français.
+- `<html lang="en">` dans `app/layout.tsx` et tout le contenu affiché est en anglais. L'adresse `/mentions-legales` reste en français.
 
 ### Rendu côté serveur (le plus gros chantier)
 - Fait : `app/encyclopedia/page.tsx` et la fiche sont des composants serveur. La fiche est pré-générée pour les deux jeux (`generateStaticParams`). Choix et appels API : `docs/CHOIX_TECHNIQUES.md` §2 à §4.
@@ -41,8 +41,8 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - Une fiche inconnue affiche la page 404 avec `noindex`, mais le code HTTP est 200 (flux dû à `loading.tsx`). À surveiller pour le référencement.
 
 ### Indexation
-- Pas de `app/robots.ts` ni de `app/sitemap.ts`. À créer, avec les URLs de toutes les fiches une fois `generateStaticParams` en place.
-- Pas d'URL canonique définie (`metadataBase` absent dans `app/layout.tsx`). Nécessaire une fois le domaine connu.
+- Pas de `app/robots.ts` ni de `app/sitemap.ts`.
+- Pas d'URL canonique définie (`metadataBase` absent dans `app/layout.tsx`).
 
 ### Réseaux sociaux
 - Pas de balises Open Graph ni Twitter. Ajouter `openGraph` dans `metadata` (titre, description, image) pour un bel aperçu au partage.
@@ -54,17 +54,17 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 
 ### Accessibilité (proche du SEO)
 - Bon point : `alt` renseignés, `h1` uniques, sections avec `aria-labelledby`.
-- À vérifier : contrastes, navigation au clavier.
+- Contrastes et navigation au clavier vérifiés à la main (2026-12-19) ; Lighthouse accessibilité : 100 sur les 6 pages.
 
-## À faire (par priorité)
+## Pistes pour une autre version (par priorité)
 
-1. [ ] Ajouter `metadata` (titre + description) à `/`, `/about`, `/encyclopedia` et un modèle de titre dans le layout (`%s | kokorok`).
-2. [ ] Ajouter `generateMetadata` aux fiches (la fiche est déjà un composant serveur avec `generateStaticParams`).
-3. [ ] Créer `app/sitemap.ts` et `app/robots.ts`.
-4. [ ] Définir `metadataBase` avec l'URL de production, après le déploiement.
-5. [ ] Ajouter Open Graph (titre, description, image).
-6. [ ] Ajouter du JSON-LD (par exemple `WebSite` sur l'accueil).
-7. [ ] Relancer Lighthouse après chaque correction (CLS de `/encyclopedia`) et mettre à jour les scores (README §7).
+1. Ajouter `metadata` (titre + description) à `/`, `/about`, `/encyclopedia` et un modèle de titre dans le layout (`%s | kokorok`).
+2. Ajouter `generateMetadata` aux fiches (la fiche est déjà un composant serveur avec `generateStaticParams`).
+3. Créer `app/sitemap.ts` et `app/robots.ts`.
+4. Définir `metadataBase` avec l'URL de production.
+5. Ajouter Open Graph (titre, description, image).
+6. Ajouter du JSON-LD (par exemple `WebSite` sur l'accueil).
+7. Relancer Lighthouse après chaque correction (CLS de `/encyclopedia`).
 
 ## Suivi des mesures
 
@@ -82,4 +82,4 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - 2026-12-15 : `next/image` non retenu, les images restent en `<img>`.
 - 2026-12-15 : site entièrement en anglais, `lang="en"`.
 - 2026-12-19 : premier relevé Lighthouse (README §7) ; dimensions des images ajoutées.
-- 2026-12-20 : `/botw-regions` n'écrit plus que la région choisie dans le HTML (au lieu des 15), pour réduire le DOM ; les 14 autres ne sont plus lisibles par les moteurs de recherche. À reprendre avec le SEO d'une autre version.
+- 2026-12-20 : `/botw-regions` n'écrit plus que la région choisie dans le HTML (au lieu des 15), pour réduire le DOM ; les 14 autres ne sont plus lisibles par les moteurs de recherche. Compromis assumé : le SEO est traité dans une autre version.
