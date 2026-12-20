@@ -41,11 +41,11 @@ Projet : kokorok (devoir Responsive Web Design, rendu le 20 décembre 2026).
   - `npm run lint` et `npm run build` passent sans erreur.
 
 ### 2. Prompt
-Pas de prompt unique : le code est issu d'**échanges en plusieurs messages** avec l'IA (spécification, puis précisions et corrections de Yann au fil de la discussion). Les messages exacts n'ont pas été conservés (l'historique de la session n'est pas consultable).
+Pas de prompt unique : le code est issu d'**échanges en plusieurs messages** avec l'IA (spécification, puis précisions et corrections de ma part au fil de la discussion). Les messages exacts n'ont pas été conservés (l'historique de la session n'est pas consultable).
 
 ### 3. Analyse du résultat
 
-Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiquées).
+Mes décisions, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiquées).
 
 | Élément proposé | Décision | Justification |
 | --- | --- | --- |
@@ -55,16 +55,16 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 | Fiche en composant serveur (`generateStaticParams`, `find` par slug, `notFound()`) | Conservé | Pas d'appel en plus : l'objet est cherché dans la liste du jeu déjà en cache (§2). |
 | `error.tsx` avec message en anglais | Conservé | Panne de l'API visible, sans repli sur le JSON (§2). |
 | `<h3>` devenu `<h2>` dans `ItemCard` | Conservé | Correction de sémantique validée (§4). |
-| Fichiers inutilisés gardés avec un commentaire en tête, sans code commenté | Conservé | Décision de Yann du 2026-12-11 (§1). |
+| Fichiers inutilisés gardés avec un commentaire en tête, sans code commenté | Conservé | Ma décision du 2026-12-11 (§1). |
 
-Écarts connus : une fiche inconnue affiche la 404 avec le code HTTP 200 (le flux a déjà démarré quand `notFound()` s'exécute, avec Cache Components). Yann a choisi de ne pas le corriger : Next ajoute `noindex`, comportement documenté dans ses guides ; la liste est rendue à la demande car elle lit l'adresse (§3).
+Écarts connus : une fiche inconnue affiche la 404 avec le code HTTP 200 (le flux a déjà démarré quand `notFound()` s'exécute, avec Cache Components). J'ai choisi de ne pas le corriger : Next ajoute `noindex`, comportement documenté dans ses guides ; la liste est rendue à la demande car elle lit l'adresse (§3).
 
 ### 4. Vérification
 - [ ] Testé à 320px, 768px, 1280px : non fait ici, volontairement (sera vu à l'entrée suivante, responsive)
-- [x] Testé au clavier (Yann, 2026-12-11)
-- [x] Testé avec agrandissement à 200 % (Yann, 2026-12-11)
+- [x] Testé au clavier (2026-12-11)
+- [x] Testé avec agrandissement à 200 % (2026-12-11)
 - [x] `npm run build` sans erreur (907 pages, relancé le 2026-12-11)
-- [x] Critères d'acceptation de la spécification : Yann a testé dans le navigateur et indique que tout est OK, sauf le responsive (2026-12-11)
+- [x] Critères d'acceptation de la spécification : testés par moi dans le navigateur, tout est OK sauf le responsive (2026-12-11)
 
 ## Entrée 2 : Grille d'objets de l'encyclopédie (responsive)
 
@@ -82,7 +82,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
   - Pagination : chaque page affiche 12 items. Le système de pagination est déjà mis en place, je mets juste des < et >. Quand on change de jeu ou de catégorie, on revient à la page 1.
   - Accessibilité : la grille et la pagination doivent être navigables au clavier.
   - Performance, sémantique, typage, page dans l'URL : non précisés avant le code.
-- **Mise à jour de la spécification (2026-12-11, dite par Yann, citée telle quelle)** :
+- **Mise à jour de la spécification (2026-12-11, dite par moi, citée telle quelle)** :
   - « sous 768 px : tous ce qui est dans et about accueil bascule sur une seule colonne. Pareil entre 768 et 1280. Et au dessus de 1280 tu gardes la version qui est sur le site actuellement. »
   - « pour la page encyclopédie […] tu passeras juste à 4 à partir de 1280 et pas 1024 » (remplace le seuil de 1024 px écrit plus haut pour la grille).
   - « favorise tailwind au css actuel. »
@@ -129,8 +129,8 @@ Tableau rédigé par l'IA à ma demande, à partir de mes décisions et de mes r
 Critère d'acceptation sur le retour depuis une fiche vers la même catégorie, le même jeu et la même page : traité dans l'entrée 5.
 
 Problèmes rencontrés pendant la session (faits constatés) :
-- **1ʳᵉ version non fonctionnelle** : Tailwind n'était chargé nulle part (`@import "tailwindcss"` dans `app/globals.css`, jamais importé) et j'avais retiré `display: grid` du CSS. Résultat : un item par ligne. C'est Yann qui l'a constaté. Corrigé par l'import dans `styles/global.css`.
-- **Cache du serveur de dev** : après la correction, le serveur `next dev` servait un CSS Tailwind périmé (sans `md:` ni `lg:`), donc toujours 2 colonnes. Résolu après vidage du cache `.next` et redémarrage (Yann a confirmé que tout fonctionnait ensuite).
+- **1ʳᵉ version non fonctionnelle** : Tailwind n'était chargé nulle part (`@import "tailwindcss"` dans `app/globals.css`, jamais importé) et j'avais retiré `display: grid` du CSS. Résultat : un item par ligne. Je l'ai constaté. Corrigé par l'import dans `styles/global.css`.
+- **Cache du serveur de dev** : après la correction, le serveur `next dev` servait un CSS Tailwind périmé (sans `md:` ni `lg:`), donc toujours 2 colonnes. Résolu après vidage du cache `.next` et redémarrage (j'ai confirmé que tout fonctionnait ensuite).
 
 ### 4. Vérification
 Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13 et du 2026-12-14) :
@@ -142,7 +142,7 @@ Seuls les tests réellement faits sont cochés (tests manuels du 2026-12-13 et d
 Vérifications propres à cette entrée (critères d'acceptation) :
 - [x] Aucun scroll horizontal ni dépassement, page et filtres (mesuré par l'IA dans un navigateur sans fenêtre à 320, 375, 767, 768, 1024, 1279, 1280 et 1920 px, le 2026-12-14)
 - [x] `npm run lint` (aucune erreur) et `npm run build` après la modification des filtres (lancés par l'IA le 2026-12-14)
-- [x] Nouveaux filtres et icônes testés et validés par Yann (2026-12-14) : 320, 768 et 1280 px, clavier, agrandissement à 200 %
+- [x] Nouveaux filtres et icônes testés et validés par moi (2026-12-14) : 320, 768 et 1280 px, clavier, agrandissement à 200 %
 - [x] Dernière page : les items restants s'affichent
 - [x] Navbar sur mobile : les noms des pages ne se chevauchent pas
 - [x] Navbar entre 768 et 1279 px : noms des pages affichés sans chevauchement (après correction)
@@ -162,7 +162,7 @@ Demande suivante : le logo devient la première lettre de « kokorok » dans la 
 
 > Entrée ouverte le 2026-12-11. Codée le 2026-12-14, zoom ajouté le 2026-12-15 ; analysée et testée.
 >
-> Contexte (voir `docs/CHOIX_TECHNIQUES.md` §2) : l'API propose `GET /v3/regions/all` (15 régions de BOTW : sanctuaires, sanctuaires du DLC, villages) et `GET /v3/regions/{nom}`. Yann a validé une page à part, sans lien avec les objets de l'encyclopédie.
+> Contexte (voir `docs/CHOIX_TECHNIQUES.md` §2) : l'API propose `GET /v3/regions/all` (15 régions de BOTW : sanctuaires, sanctuaires du DLC, villages) et `GET /v3/regions/{nom}`. J'ai validé une page à part, sans lien avec les objets de l'encyclopédie.
 
 ### 1. Spécification (rédigée avant le prompt)
 - **Objectif** (précisé le 2026-12-15, après le code) : une meilleure lecture de l’image de la carte et une meilleure expérience d’utilisation.
@@ -250,7 +250,7 @@ Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrand
 - [x] Zoom testé sur un vrai téléphone (pincement, double toucher, retour du téléphone) (2026-12-15)
 - [x] Après la refactorisation : `npm run lint` (aucune erreur) et `npm run build` ; HTML de la page identique à la version précédente hors zoom, qui passe de 15 exemplaires au chargement à 0 (lancés par l'IA le 2026-12-15)
 - [x] Après la refactorisation : ouverture avec Entrée, zoom, flèche, molette, clics, Échap, réouverture à la taille normale, fermeture par clic à côté, focus revenu sur la carte, aucun défilement horizontal (mesuré par l'IA dans un navigateur sans fenêtre à 320×640, 768×1024 et 1280×800, le 2026-12-15)
-- [x] Après la refactorisation : zoom retesté sur un vrai téléphone, testé et validé (confirmé par Yann le 2026-12-15)
+- [x] Après la refactorisation : zoom retesté sur un vrai téléphone, testé et validé (confirmé le 2026-12-15)
 
 ## Entrée 4 : Effets visuels (apparition des cartes et des pages, onde au clic)
 
@@ -292,7 +292,7 @@ Tout ce qui suit est **proposé par l'IA** à ma demande.
 
 Problème rencontré : la révélation au défilement en CSS seul (`animation-timeline`) ne fonctionnait pas chez moi. L'IA l'a remplacée par un `IntersectionObserver` qui lance une animation de 800 ms.
 
-Problème rencontré : la première version de l'onde était presque invisible (constaté par Yann). Anneau fin, transparent au centre et trop grand pour les petits boutons. L'IA l'a remplie, dimensionnée selon le bouton et portée de 500 à 600 ms, puis a contrôlé par capture d'écran. Elle restait ensuite peu visible sur le choix du jeu (cyan sur fond bleu clair) et sur la pagination : couleur sombre sur le jeu choisi et disque plus opaque.
+Problème rencontré : la première version de l'onde était presque invisible (constaté par moi). Anneau fin, transparent au centre et trop grand pour les petits boutons. L'IA l'a remplie, dimensionnée selon le bouton et portée de 500 à 600 ms, puis a contrôlé par capture d'écran. Elle restait ensuite peu visible sur le choix du jeu (cyan sur fond bleu clair) et sur la pagination : couleur sombre sur le jeu choisi et disque plus opaque.
 
 Onde sur les cartes (mise à jour de la section 1) : pour qu'elle se voie, l'IA retarde l'ouverture de la fiche de 0,3 s (sauf clic vers un nouvel onglet et animations réduites).
 
@@ -361,36 +361,6 @@ Pas de code généré, donc pas de spécification.
 ### 4. Vérification
 - [x] `npm run lint` (aucune erreur, 6 avertissements `<img>` connus) et `npm run build` sans erreur (lancés par l'IA le 2026-12-15)
 - [x] Réponses du serveur sur la version compilée (testées par l'IA le 2026-12-15 avec `curl`) : `?page=abc` affiche la 404 avec `noindex` ; `?game=botw&page=999` redirige vers la page 33 ; `?q=sword&page=2` affiche `sword` dans le champ et « 2 / 2 »
-- [x] Critères d'acceptation testés dans le navigateur par Yann et validés (retour avec recherche et page 2, avec jeu et catégorie, lien direct, aucune requête à la frappe dans l'onglet Réseau) — confirmé par Yann le 2026-12-15
+- [x] Critères d'acceptation testés par moi dans le navigateur et validés (retour avec recherche et page 2, avec jeu et catégorie, lien direct, aucune requête à la frappe dans l'onglet Réseau) — confirmé le 2026-12-15
 - Largeurs (320, 768, 1280 px) : non concernées, la modification ne change pas la mise en page.
-- [x] Clavier : le bouton « Back » reste atteignable (Tab) et activable (Entrée). C'était un lien, c'est maintenant un `<button>` natif. Confirmé par Yann le 2026-12-15 : il revient à la bonne liste.
-
-<!-- Copier le modèle ci-dessous pour chaque nouvelle entrée, en le remplissant avec tes propres mots.
-
-## Entrée N : [composant / fonctionnalité]
-
-### 1. Spécification (rédigée avant le prompt)
-- **Objectif** :
-- **Comportement responsive** :
-  - Petit écran :
-  - Moyen écran :
-  - Grand écran :
-  - Justification des seuils :
-- **Contraintes** (accessibilité, performance, sémantique, typage) :
-- **Critères d'acceptation** :
-
-### 2. Prompt
-> (copie du prompt)
-
-### 3. Analyse du résultat
-| Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
-| --- | --- | --- |
-|  |  |  |
-
-### 4. Vérification
-- [ ] Testé à 320px, 768px, 1280px
-- [ ] Testé au clavier
-- [ ] Testé avec agrandissement à 200 %
-- [ ] `npm run build` sans erreur
-
--->
+- [x] Clavier : le bouton « Back » reste atteignable (Tab) et activable (Entrée). C'était un lien, c'est maintenant un `<button>` natif. Confirmé le 2026-12-15 : il revient à la bonne liste.

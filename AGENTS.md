@@ -20,7 +20,6 @@ Règles qui changent ma façon de travailler (usage de l'IA) :
 - Le style est dans des fichiers CSS (un par composant, plus `shared.css` pour les styles communs) dans `styles/`, et en classes Tailwind dans le JSX.
 - **Règle responsive** : tout ce qui change avec la largeur d'écran s'écrit en Tailwind ; les fichiers CSS gardent ce qui ne change pas. Ne pas ajouter de `@media` de largeur. Mode d'emploi : `docs/CHOIX_TECHNIQUES.md` §6.
 - Les données viennent de l'API Hyrule Compendium, appelée côté serveur par `lib/api.ts` (cache `'use cache'`). Chaque objet reçoit `game` et un `slug` (calculé par `lib/slug.ts`). Détail des appels et des choix : `docs/CHOIX_TECHNIQUES.md`.
-- `script/fetch-items.mts` et `public/data/*.json` ne sont plus utilisés par l'application (gardés pour l'historique).
 
 ### Structure
 - `app/` : pages (`/`, `/about`, `/encyclopedia`, `/encyclopedia/[game]/[slug]`, `/mentions-legales`, `not-found`) et `app/encyclopedia/error.tsx`.
