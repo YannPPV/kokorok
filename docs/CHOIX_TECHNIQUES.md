@@ -10,16 +10,16 @@ Chaque choix suit le même plan : contexte, options, décision, conséquences.
 
 ## 1. Source des données : API Hyrule Compendium au lieu du JSON local
 
-**Date :** 2026-12-10 — **Statut :** décidé et codé le 2026-12-11 (`data/api.ts`)
+**Date :** 2026-12-10 — **Statut :** décidé et codé le 2026-12-11 (`lib/api.ts`)
 
 ### Contexte
-- Avant la migration, `data/item.tsx` lisait `public/data/botw.json` et `totk.json` avec `fetch('/data/${game}.json')`, côté client, dans des `useEffect`.
+- Avant la migration, `lib/item.tsx` lisait `public/data/botw.json` et `totk.json` avec `fetch('/data/${game}.json')`, côté client, dans des `useEffect`.
 - `script/fetch-items.mts` télécharge ces JSON depuis l'API et ajoute `game` et `slug` à chaque objet.
 - Le devoir exige au moins 3 endpoints d'une même API exploités par l'application. Seul `/compendium/all` était utilisé, et par le script, pas par l'application.
 - Yann voulait remplacer la lecture du JSON par un appel à l'API (retour en arrière possible, et historique « données simulées puis API réelle »).
 
 ### Décision
-Passer à l'API, dans un commit séparé. L'ancien code **n'est pas mis en commentaire** (décision de Yann, 2026-12-11) : les fichiers qui ne servent plus (`data/item.tsx`, `script/fetch-items.mts`) gardent leur code, avec un commentaire en haut qui explique pourquoi. L'historique « données simulées puis API réelle » se lit dans les commits.
+Passer à l'API, dans un commit séparé. L'ancien code **n'est pas mis en commentaire** (décision de Yann, 2026-12-11) : les fichiers qui ne servent plus (`lib/item.tsx`, `script/fetch-items.mts`) gardent leur code, avec un commentaire en haut qui explique pourquoi. `lib/item.tsx` a ensuite été supprimé le 2026-12-19 (décision de Yann), il reste lisible dans l'historique Git ; le code commenté de `script/fetch-items.mts` a aussi été retiré. L'historique « données simulées puis API réelle » se lit dans les commits.
 
 ---
 
@@ -46,7 +46,7 @@ Remarque : l'option B n'est pas un back. Le code serveur ne tourne qu'au build, 
 **Option B.**
 
 ### Conséquences
-- Les données sont lues par une fonction serveur dans `data/` avec `'use cache'`. Elle est appelée depuis des composants serveur, plus depuis des `useEffect`.
+- Les données sont lues par une fonction serveur dans `lib/` avec `'use cache'`. Elle est appelée depuis des composants serveur, plus depuis des `useEffect`.
 - La fiche `app/encyclopedia/[game]/[slug]/page.tsx` devient un composant serveur avec `generateStaticParams` (cela remplace le `'use client'` + `useEffect` actuel et règle aussi un point de `docs/CURRENTS.md`).
 - Les données ne se rafraîchissent qu'au prochain déploiement. C'est acceptable : le compendium change très rarement.
 - Il faudra typer la réponse (`{ data: ApiItem[] }`), ce qui règle l'exigence « réponses d'API typées ».
@@ -83,10 +83,10 @@ Les deux renvoient `{ data: [...] }`. Les 5 catégories sont identiques dans les
 - Contenu réel (vérifié le 2026-12-11 sur les 15 régions) : seulement ces 4 champs, rien d'autre. Pas de description, d'image, de coordonnées ni de quêtes secondaires, et aucun lien avec les objets. `regions/{nom}` renvoie les mêmes champs que `regions/all`, pour une seule région : il n'apporte pas de données en plus.
   - `shrines` et `dlc_shrines` : des sanctuaires. Leur `puzzle` est le nom de l'épreuve ou de la quête du sanctuaire (`magnesis trial`, `twin memories`…), en anglais. Plusieurs régions n'ont aucun `dlc_shrines`.
   - `settlements` : 9 villages au total (`kakariko village`, `goron city`…), de simples noms sans détail ; 8 régions sur 15 n'en ont aucun.
-  - Images de région : cartes de BOTW fournies par Yann (2026-12-14), dans `public/images/regions/{slug du nom de l'API}.jpg`. Ce sont des images du jeu, créditées à Nintendo sous la carte et dans les mentions légales. Agrandissement dans un `<dialog>` natif (`components/RegionMap.tsx`), carte toujours en paysage. Zoom écrit à la main avec les Pointer Events (`components/ZoomableImage.tsx`), sans bibliothèque et monté seulement quand la vue est ouverte : un même code pour le doigt et la souris (un clic agrandit à la souris, il faut toucher deux fois au doigt ; la molette zoome), image déplacée avec `transform` et bloquée à ses bords. Zoom maximum ×4 ; au-delà d'environ ×2 la carte (1200 × 600 px) devient floue sur grand écran.
+  - Images de région : cartes de BOTW fournies par Yann (2026-12-14), dans `public/images/regions/{slug du nom de l'API}.webp` (WebP qualité 80, converti depuis les JPEG d'origine : 1,7 Mo → 1,0 Mo pour les 15 cartes). Ce sont des images du jeu, créditées à Nintendo sous la carte et dans les mentions légales. Agrandissement dans un `<dialog>` natif (`components/RegionMap.tsx`), carte toujours en paysage. Zoom écrit à la main avec les Pointer Events (`components/ZoomableImage.tsx`), sans bibliothèque et monté seulement quand la vue est ouverte : un même code pour le doigt et la souris (un clic agrandit à la souris, il faut toucher deux fois au doigt ; la molette zoome), image déplacée avec `transform` et bloquée à ses bords. Zoom maximum ×4 ; au-delà d'environ ×2 la carte (1200 × 600 px) devient floue sur grand écran.
 - Limite : BOTW seulement. `regions/all?game=totk` renvoie une erreur 500 et le paramètre `game` est ignoré. La page doit donc dire qu'elle ne couvre que BOTW.
 - Une page unique pour le moment (décision de Yann, 2026-12-14) : seul `regions/all` est utilisé, `regions/{nom}` n'ajoute pas de données.
-- Les 15 régions sont écrites dans le HTML et le composant client n'en affiche qu'une : le contenu reste lisible par les moteurs de recherche.
+- Seule la région choisie est écrite dans le HTML (2026-12-20) : EcoIndex comptait 986 éléments quand les 15 régions y étaient (une seule affichée, les autres `hidden`). Contrepartie : les 14 autres régions ne sont plus lisibles par les moteurs de recherche, ce qui sera repris avec le SEO d'une autre version.
 - Sous 1280 px, le choix d'une région fait défiler jusqu'à ses informations et y déplace le focus clavier : sans cela, la touche Tab ramènerait à la liste.
 
 **Retrouver un objet depuis l'URL `/encyclopedia/[game]/[slug]`.**
@@ -146,7 +146,7 @@ Vérifié : les trois endpoints répondent en 200 (2026-12-10) ; le build passe 
 Décisions :
 - `app/encyclopedia/page.tsx` devient un composant **serveur** qui lit `game` et `category` dans l'adresse. La recherche par nom et la pagination vont dans un composant **client** (`components/EncyclopediaList.tsx`) qui reçoit la liste.
 - Les sélecteurs de jeu et de catégorie deviennent des `<Link>` (navigation par l'adresse). Raison : le serveur ne voit pas l'état gardé dans le navigateur (`useState`), seule l'adresse lui parvient.
-- Les appels API vivent dans `data/api.ts` (nouveau), pas dans les composants. Le dossier `data/` est gardé (le sujet parle de `lib/`, voir `docs/CURRENTS.md`).
+- Les appels API vivent dans `lib/api.ts` (nouveau), pas dans les composants. Le dossier a d'abord été nommé `data/`, puis renommé `lib/` le 2026-12-15 pour suivre le sujet.
 - Types : `Item` et `ApiItem` ne changent pas, on ajoute seulement `Game` et `Category`.
 - **Pas de code mis en commentaire** : le code devenu inutile dans un fichier utile est supprimé (le commit précédent le garde) ; un fichier entièrement inutile garde son code avec un commentaire en haut qui explique pourquoi.
 - Sémantique : seulement deux corrections validées, `role="toolbar"` en `role="group"` sur les catégories (le rôle `toolbar` promet une navigation aux flèches que le code n'a pas) et `<h3>` en `<h2>` dans `ItemCard`.
@@ -240,16 +240,33 @@ Le CSS Tailwind du serveur de dev peut être périmé après un changement de cl
   - Changer de catégorie garde `q` et revient à la page 1 ; changer de jeu garde `q` et `page` (`buttonCategory.tsx` et `gameSelection.tsx` lisent l'adresse avec `useSearchParams`).
   - Une page trop grande (ex. changement de jeu) est ramenée à la dernière page par `redirect` côté serveur. Elle ne donne donc **pas** de 404, sinon le changement de jeu serait impossible.
   - Le bouton `BackButton` utilise `router.back()` seulement si la liste a été visitée dans l'onglet (`sessionStorage`), sinon il mène à `/encyclopedia`. Limite : un lien direct tapé dans un onglet qui a déjà visité la liste fait un `router.back()` vers la page précédente.
-  - Le filtre par nom est dans `data/search.ts`, partagé par le serveur et la liste.
+  - Le filtre par nom est dans `lib/search.ts`, partagé par le serveur et la liste.
   - Le serveur répond `200` même pour la 404 (la page est diffusée en flux) ; la page affichée est bien la 404, avec `noindex`.
 
 ## 11. Barre de recherche : texte de 17,8 px sur téléphone (zoom automatique de Safari)
 
 - **Contexte** : sur iPhone, toucher la barre de recherche zoomait la page, qui restait agrandie et coupée à droite jusqu'à un pincement. Safari zoome quand le texte d'un champ fait moins de 16 px **à l'écran**. Or `html { zoom: 0.9 }` (`styles/global.css`) réduit tout le site : un champ à `text-[16px]` s'affichait à 14,4 px.
 - **Options** : (a) `text-[17.8px]` sous 768 px (16 ÷ 0,9 ≈ 17,8) ; (b) retirer le zoom de 90 % sous 768 px, ce qui change l'apparence de tout le site sur téléphone ; (c) interdire le zoom avec `maximum-scale=1` dans le viewport, écarté car cela bloque le zoom volontaire (accessibilité).
-- **Choix (Yann)** : (a), sans entrée d'`AI_LOG.md` (petite correction). Dans `components/EncyclopediaList.tsx`, le champ passe de `text-[16px]` à `text-[17.8px]` ; à partir de 768 px, `md:text-[18px]` ne change pas.
+- **Choix (Yann)** : (a). Dans `components/EncyclopediaList.tsx`, le champ passe de `text-[16px]` à `text-[17.8px]` ; à partir de 768 px, `md:text-[18px]` ne change pas.
 - **Conséquence** : si la valeur du `zoom` de `html` change, ce 17,8 px est à recalculer (16 ÷ zoom).
 - **Test** : validé par Yann (à rouvrir si le zoom revient sur iPhone).
+
+## 12. Images : dimensions, chargement différé, taille dans les cartes
+
+**Date :** 2026-12-19 — **Statut :** codé (commit `99dbf4e`). Lié à §5 (on garde les `<img>`).
+
+### Décisions
+- **`width={280} height={280}`** sur les images des cartes (`components/ItemCard.tsx`) et de la fiche (`app/encyclopedia/[game]/[slug]/page.tsx`). Valeur : les 8 images mesurées le 2026-12-11 font 280 × 280 px (§5). Le CSS fixe la taille affichée ; les attributs servent à réserver la place avant le chargement. `RegionMap` et `ZoomableImage` en avaient déjà.
+- **Cartes : `loading="eager"` pour les 8 premières, `"lazy"` ensuite** (`index < 8`). Le seuil 8 couvre le premier écran (2 colonnes sur mobile, 4 sur grand écran) ; il n'a pas été mesuré.
+- **Fiche : pas de `lazy`.** L'image est en haut de la page, donc c'est le plus gros élément affiché : le différer retarderait le LCP.
+- **`min-height: 100svh`** ajouté après `100vh` sur `body` (`styles/global.css`), comme dans `Footer.css`.
+- **Images de carte plus grandes** : marge intérieure de 16 % à 10 % au repos, de 12 % à 6 % au survol (`styles/ItemCard.css`).
+
+### Résultat mesuré
+- Lighthouse du 2026-12-19, après déploiement de ces changements (README §7) : le CLS de `/encyclopedia` sur mobile reste à **0,503**. Les dimensions manquantes n'étaient donc pas la cause, ou pas la seule.
+- Pistes non vérifiées : remplacement du texte « Loading... » du `Suspense` par la grille, animation d'apparition des cartes, changement de police. Le CLS de 0,189 de `/` et `/botw-regions` sur mobile n'est pas expliqué non plus. Il faut la section « Diagnostics » de PageSpeed pour trouver l'élément qui bouge.
+
+---
 
 ## Annexe — options de cache de Next 16 avec Cache Components
 
