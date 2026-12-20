@@ -1,6 +1,6 @@
 'use client';
 
-// Affiché quand l'API ne répond pas (voir data/api.ts, qui lève une erreur).
+// Affiché quand l'API ne répond pas (voir lib/api.ts, qui lève une erreur).
 function RegionsError() {
   return (
     <main className="mx-auto max-w-[1152px] px-[16px] py-[56px]">

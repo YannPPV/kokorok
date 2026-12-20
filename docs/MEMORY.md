@@ -1,6 +1,6 @@
 # MEMORY — journal des conversations
 
-Dernière mise à jour : 2026-12-15
+Dernière mise à jour : 2026-12-20
 
 Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions avec l'agent IA. Il ne recopie pas le contenu des autres fichiers, il renvoie vers eux (répartition dans `AGENTS.md`). Les tâches sont dans `docs/CURRENTS.md`, les décisions détaillées dans `docs/CHOIX_TECHNIQUES.md`, les tests dans `AI_LOG.md`.
 
@@ -20,7 +20,6 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 - **Mises en forme d'`AI_LOG.md`** : toute la mise en forme de l'entrée 1 (orthographe, reformulations) a été faite à la demande de Yann.
 - **Nettoyage des documents** : doublons supprimés entre `CURRENTS`, `CHOIX_TECHNIQUES`, `MEMORY`, `README` ; règles anti-doublon ajoutées à `AGENTS.md`.
 - **3e endpoint** : Yann valide une page à part pour les régions de BOTW (`/v3/regions/all`), sans lien avec les objets. Entrée 3 ouverte dans `AI_LOG.md`, spécification à écrire par Yann (`docs/CHOIX_TECHNIQUES.md` §2).
-- **Remarque** : le pourcentage de contexte donné en début de session est une estimation ; la ligne de statut de Yann fait foi.
 
 ## 2026-12-11 (suite) — Responsive en Tailwind
 
@@ -29,17 +28,16 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 
 ## 2026-12-13 — Reprise, journal restauré, navbar corrigée
 
-- **Bloc disparu d'`AI_LOG.md`** (fin de l'entrée 1, début de l'entrée 2) : restauré depuis le dernier commit et l'historique de session.
 - **Demandes de Yann** : remplir l'analyse de l'entrée 2 à partir de ses retours ; dans `AI_LOG.md`, reformuler ses propos en phrases structurées et claires au lieu de les recopier.
 - **Navbar** : noms des pages affichés sous 1280 px (`AI_LOG.md`, entrée 2).
 
 ## 2026-12-14 — Nettoyage du CSS, seuils, règle responsive
 
-- **Demande de Yann** : que le TypeScript pèse plus que le CSS sur GitHub. Styles répétés mis en commun, sans entrée d'`AI_LOG.md` à sa demande (nettoyage) : `docs/CHOIX_TECHNIQUES.md` §7.
+- **Demande de Yann** : que le TypeScript pèse plus que le CSS sur GitHub. Styles répétés mis en commun (nettoyage) : `docs/CHOIX_TECHNIQUES.md` §7.
 - **Seuils** harmonisés sur 768 et 1280 px ; boutons de la navbar et des catégories grands à partir de 768 px.
-- **Règle responsive** validée par Yann : `docs/CHOIX_TECHNIQUES.md` §6. Migration lancée puis arrêtée par Yann avant tout changement, pour passer la main : `docs/CURRENTS.md`, « En cours ».
-- **Migration faite** à la demande de Yann, avec comparaison des styles avant et après : `docs/CHOIX_TECHNIQUES.md` §6. Défauts antérieurs trouvés : `docs/CURRENTS.md`.
-- **Demande de Yann** : retirer la migration Tailwind d'`AI_LOG.md` (les choix restent dans `docs/CHOIX_TECHNIQUES.md` §6). Site déployé.
+- **Règle responsive** validée par Yann : `docs/CHOIX_TECHNIQUES.md` §6.
+- **Migration faite** à la demande de Yann, avec comparaison des styles avant et après : `docs/CHOIX_TECHNIQUES.md` §6.
+- **Site déployé.**
 - **Demande de Yann** : corriger les polices, la page active de la navbar et le CSS inutilisé du footer (polices : `docs/CHOIX_TECHNIQUES.md` §8).
 
 ## 2026-12-14 (suite) — Effets visuels
@@ -64,4 +62,20 @@ Journal bref et daté : ce que Yann a demandé et décidé pendant les sessions 
 ## 2026-12-15 (suite) — Retour de la fiche
 
 - **Demande de Yann** : après un clic sur « Back », retrouver la même page, catégorie, jeu et recherche. Il choisit `window.history.replaceState` et `router.back()` ; spécification : `AI_LOG.md`, entrée 5 ; choix : `docs/CHOIX_TECHNIQUES.md` §10.
-- **Zoom de la barre de recherche** : cause trouvée (`html { zoom: 0.9 }` réduit le texte à 14,4 px), corrigée à la demande de Yann sans entrée d'`AI_LOG.md` : `docs/CHOIX_TECHNIQUES.md` §11.
+- **Zoom de la barre de recherche** : cause trouvée (`html { zoom: 0.9 }` réduit le texte à 14,4 px), corrigée : `docs/CHOIX_TECHNIQUES.md` §11.
+
+## 2026-12-19 — Vérification du sujet, finitions, mesures, captures
+
+- **Demande de Yann** : vérifier la conformité du projet avec le nouveau `docs/EVALUATION.md`. Résultat : les 9 exigences obligatoires sont remplies ; restaient EcoIndex, captures, README (Tailwind, démarche) et `data/` → `lib/` dans les documents : `docs/CURRENTS.md`.
+- **README** : justification de Tailwind écrite par Yann (§2), démarche tirée de l'historique Git (§9), captures (§6), scores (§7).
+- **Nettoyage** (accord de Yann) : `lib/item.tsx` supprimé, code commenté de `script/fetch-items.mts` retiré.
+- **Images** : dimensions, `loading`, `svh`, images de carte agrandies : `docs/CHOIX_TECHNIQUES.md` §12.
+- **Lighthouse** relevé par Yann sur les 6 pages : README §7. `docs/CHOIX_TECHNIQUES.md` §12 pour le CLS non expliqué.
+- **Captures** : Yann a fourni 15 images (téléphone, DevTools à 768 px, ordinateur) ; renommées et allégées en PNG (15,5 Mo vers 2,4 Mo). Sans effet sur le site (`docs/` n'est pas servi).
+- **Git** : commits `d12a43c` et `99dbf4e` faits par Yann ; documents et captures restent à commiter (`docs/CURRENTS.md`).
+
+## 2026-12-20 — Page des régions plus légère
+
+- **EcoIndex** relevé par Yann sur les 6 pages (README §7). `/botw-regions` : D, 986 éléments, 0,418 Mo.
+- **Cartes des régions** converties en WebP à la demande de Yann (`docs/CHOIX_TECHNIQUES.md` §2). Lighthouse mobile de la page : 91.
+- **DOM de `/botw-regions`** : seule la région choisie est rendue, à la demande de Yann (`docs/CHOIX_TECHNIQUES.md` §2). À tester et à remesurer.

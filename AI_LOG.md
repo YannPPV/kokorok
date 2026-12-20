@@ -49,7 +49,7 @@ Décisions de Yann, justifiées dans `docs/CHOIX_TECHNIQUES.md` (sections indiqu
 
 | Élément proposé | Décision | Justification |
 | --- | --- | --- |
-| `data/api.ts` : appels `all` et `category`, `'use cache'` + `cacheLife('days')`, réponse typée, `game` et `slug` ajoutés | Conservé | Pas de back à héberger, cache pour la rapidité, données qui changent rarement (§2, §3). |
+| `lib/api.ts` : appels `all` et `category`, `'use cache'` + `cacheLife('days')`, réponse typée, `game` et `slug` ajoutés | Conservé | Pas de back à héberger, cache pour la rapidité, données qui changent rarement (§2, §3). |
 | Page de l'encyclopédie en composant serveur, recherche et pagination dans un composant client (`EncyclopediaList.tsx`) | Conservé | Le serveur ne voit que l'adresse : le jeu et la catégorie y sont, la pagination reste dans le navigateur (§2, §4). |
 | Jeux et catégories en `<Link>` (`aria-current`), `role="toolbar"` devenu `group` | Conservé | `toolbar` promet une navigation aux flèches que le code n'a pas (§4). |
 | Fiche en composant serveur (`generateStaticParams`, `find` par slug, `notFound()`) | Conservé | Pas d'appel en plus : l'objet est cherché dans la liste du jeu déjà en cache (§2). |
@@ -214,7 +214,7 @@ Pour le zoom (2026-12-15) : j'ai demandé à pouvoir zoomer dans la carte agrand
 | Élément proposé | Décision (conservé / corrigé / rejeté) | Justification |
 | --- | --- | --- |
 | Adresse `/botw-regions` et titre « Breath of the Wild Regions and Shrines » | Conservé | Une page à part : les lieux des objets ne portent pas les mêmes noms que les régions. Le titre indique que seul Breath of the Wild est couvert. |
-| `getRegions()` dans `data/api.ts` (`regions/all`, cache `days`) et types dans `types/regions.ts` | Conservé | C’est le 3e endpoint exigé par le devoir, avec une réponse typée comme pour les objets. |
+| `getRegions()` dans `lib/api.ts` (`regions/all`, cache `days`) et types dans `types/regions.ts` | Conservé | C’est le 3e endpoint exigé par le devoir, avec une réponse typée comme pour les objets. |
 | Page en composant serveur, choix de la région dans un composant client (`RegionExplorer.tsx`) | Conservé | Même structure que l’encyclopédie. La page est unique, le choix de la région reste dans le navigateur. |
 | Les 15 régions écrites dans le HTML, une seule affichée (référencement) | Conservé | Le contenu reste lisible par les moteurs de recherche. |
 | Première région affichée au chargement | Conservé | Conforme à la maquette. |
@@ -355,7 +355,7 @@ Pas de code généré, donc pas de spécification.
 | `BackButton` : vrai `<button>` avec `router.back()`, ou `router.push('/encyclopedia')` si la liste n'a pas été visitée dans l'onglet (`sessionStorage`) | Conservé | Répond au lien direct ; limite connue : `docs/CHOIX_TECHNIQUES.md` §10. |
 | Boutons de catégorie et de jeu rendus en composants clients qui lisent l'adresse (`useSearchParams`) | Conservé | Les liens doivent connaître la recherche et la page, qui changent sans passer par le serveur. |
 | Page invalide : 404 pour `abc` ou `0`, mais redirection vers la dernière page pour une page trop grande (au lieu de la 404 que j'avais demandée pour `?page=999`) | Conservé (validé par moi après test) | Je voulais une 404 pour `?page=999` et un basculement vers une page existante au changement de jeu. Le serveur ne peut pas distinguer les deux cas : j'ai gardé le basculement, qui est indispensable. |
-| Filtre par nom déplacé dans `data/search.ts`, partagé entre le serveur et la liste | Conservé | Une seule règle pour calculer la dernière page et pour afficher la liste. |
+| Filtre par nom déplacé dans `lib/search.ts`, partagé entre le serveur et la liste | Conservé | Une seule règle pour calculer la dernière page et pour afficher la liste. |
 | Reset du style du `<button>` dans `ItemDetail.css` | Conservé | Le bouton garde l'apparence de l'ancien lien. |
 
 ### 4. Vérification

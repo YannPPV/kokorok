@@ -1,6 +1,8 @@
 # SEO — état actuel
 
-Dernière mise à jour : 2026-12-15 (site passé en anglais)
+Dernière mise à jour : 2026-12-20 (page des régions : une seule région dans le HTML)
+
+**Le SEO est prévu pour une autre version du site** (décision de Yann, 2026-12-19) : il n'est pas traité pour le rendu du devoir.
 
 Ce fichier suit l'état du référencement de kokorok. Il est basé sur une lecture du code, pas sur un audit du site en ligne (site déployé, pas encore audité). À mettre à jour dès qu'un point change.
 
@@ -46,7 +48,7 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - Pas de balises Open Graph ni Twitter. Ajouter `openGraph` dans `metadata` (titre, description, image) pour un bel aperçu au partage.
 
 ### Performance (influence le SEO)
-- Les images des objets sont des `<img>` simples venant de l'API externe : pas d'optimisation, pas de `width`/`height`. Risque de décalage de mise en page. `next/image` n'est pas retenu : voir `docs/CHOIX_TECHNIQUES.md` §5.
+- Les images des objets sont des `<img>` simples venant de l'API externe : pas d'optimisation, mais `width` et `height` renseignés depuis le 2026-12-19 et chargement différé des cartes après la 8e (`docs/CHOIX_TECHNIQUES.md` §12). `next/image` n'est pas retenu : voir §5. Le CLS de `/encyclopedia` sur mobile reste élevé (README §7).
 
 - Les polices sont auto-hébergées (`docs/CHOIX_TECHNIQUES.md` §8).
 
@@ -62,13 +64,13 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 4. [ ] Définir `metadataBase` avec l'URL de production, après le déploiement.
 5. [ ] Ajouter Open Graph (titre, description, image).
 6. [ ] Ajouter du JSON-LD (par exemple `WebSite` sur l'accueil).
-7. [ ] Après la mise en ligne : lancer Lighthouse (SEO, performance, accessibilité) et noter les scores ci-dessous.
+7. [ ] Relancer Lighthouse après chaque correction (CLS de `/encyclopedia`) et mettre à jour les scores (README §7).
 
 ## Suivi des mesures
 
 | Date | Outil | SEO | Perf. | Accessibilité | Notes |
 |---|---|---|---|---|---|
-| — | — | — | — | — | Pas encore de mesure. |
+| 2026-12-19 | Lighthouse (PageSpeed Insights) | 91 sur `/`, `/about`, `/encyclopedia`, fiche ; 100 sur `/botw-regions`, `/mentions-legales` | voir README §7 | 100 partout | Les pages à 91 sont celles sans `description` (déduction d'après le code, pas une mesure : les deux pages à 100 sont celles qui en ont une). Scores détaillés : README §7. |
 
 ## Historique
 
@@ -79,3 +81,5 @@ Légende : ✅ fait · ⚠️ partiel ou à corriger · ❌ manquant
 - 2026-12-14 : page `/botw-regions` avec titre, description et les 15 régions dans le HTML.
 - 2026-12-15 : `next/image` non retenu, les images restent en `<img>`.
 - 2026-12-15 : site entièrement en anglais, `lang="en"`.
+- 2026-12-19 : premier relevé Lighthouse (README §7) ; dimensions des images ajoutées.
+- 2026-12-20 : `/botw-regions` n'écrit plus que la région choisie dans le HTML (au lieu des 15), pour réduire le DOM ; les 14 autres ne sont plus lisibles par les moteurs de recherche. À reprendre avec le SEO d'une autre version.
