@@ -48,9 +48,9 @@ function RegionExplorer({ regions }: { regions: Region[] }) {
       </nav>
 
       <div ref={panel} tabIndex={-1} className="panel px-[14px] py-[22px] md:px-[24px] md:py-[28px] xl:px-[34px] xl:py-[32px]">
-        {/* Toutes les régions sont dans le HTML (référencement), une seule est affichée. */}
-        {regions.map((region, index) => (
-          <section key={region.name} hidden={index !== selected} aria-label={region.name}>
+        {/* Seule la région choisie est dans le HTML : cela garde le DOM petit. */}
+        {regions.map((region, index) => index !== selected ? null : (
+          <section key={region.name} aria-label={region.name}>
             <h2 className="regions__title text-[24px] md:text-[28px]">{region.name}</h2>
 
             <RegionMap name={region.name} eager={index === 0} />
