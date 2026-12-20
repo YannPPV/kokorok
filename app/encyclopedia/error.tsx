@@ -2,7 +2,7 @@
 
 import '@/styles/Encyclopedia.css';
 
-// Affiché quand l'API ne répond pas (voir data/api.ts, qui lève une erreur).
+// Affiché quand l'API ne répond pas (voir lib/api.ts, qui lève une erreur).
 function EncyclopediaError() {
   return (
     <main className="encyclopedia">
